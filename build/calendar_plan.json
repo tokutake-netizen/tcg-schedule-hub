@@ -1,0 +1,434 @@
+[
+  {
+    "uid": "release-ygorush-kp26@tcg-schedule-hub",
+    "product_id": "ygorush-kp26",
+    "kind": "release",
+    "date": "2026-08-22",
+    "summary": "【ラッシュ/発売】君臨のヘッドライナー",
+    "description": "【発売】君臨のヘッドライナー\nタイトル: 遊戯王ラッシュデュエル\n種別: 基本パック\n希望小売価格: 1パック 税込198円 / 1BOX 30パック\n情報の確度: high\n備考: 全70種。PREMIUM BLACK Ver.のオーバーラッシュレアあり。\n出典: https://www.konami.com/yugioh/rushduel/products/kp26/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-sleeve16@tcg-schedule-hub",
+    "product_id": "op-sleeve16",
+    "kind": "release",
+    "date": "2026-08-22",
+    "summary": "【ワンピ/発売】オフィシャルカードスリーブ 16",
+    "description": "【発売】オフィシャルカードスリーブ 16\nタイトル: ONE PIECEカードゲーム\n種別: サプライ\n希望小売価格: 税込990円\n情報の確度: high\n備考: OP-17と同日。\n出典: https://www.onepiece-cardgame.com/products/sleeve042.html\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-op17@tcg-schedule-hub",
+    "product_id": "op-op17",
+    "kind": "release",
+    "date": "2026-08-22",
+    "summary": "【ワンピ/発売】ブースターパック 世界最強の戦士【OP-17】",
+    "description": "【発売】ブースターパック 世界最強の戦士【OP-17】\nタイトル: ONE PIECEカードゲーム\n種別: ブースターパック\n希望小売価格: 1パック 税込240円 / 1BOX 24パック\n情報の確度: high\n備考: 4周年弾。本弾よりパック価格 220円→240円に改定。テーマは「エルバフ」「四皇」。\n出典: https://www.onepiece-cardgame.com/products/op17.html\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ua-56bt-gurren@tcg-schedule-hub",
+    "product_id": "ua-56bt-gurren",
+    "kind": "release",
+    "date": "2026-08-28",
+    "summary": "【ユニアリ/発売】ブースターパック 天元突破グレンラガン【UA56BT】",
+    "description": "【発売】ブースターパック 天元突破グレンラガン【UA56BT】\nタイトル: UNION ARENA\n種別: ブースターパック\n希望小売価格: 1パック 税込385円\n情報の確度: high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-26lp@tcg-schedule-hub",
+    "product_id": "ygo-26lp",
+    "kind": "release",
+    "date": "2026-08-29",
+    "summary": "【遊戯王/発売】LIMITED PACK WORLD CHAMPIONSHIP 2026",
+    "description": "【発売】LIMITED PACK WORLD CHAMPIONSHIP 2026\nタイトル: 遊戯王OCG\n種別: スペシャルパック\n希望小売価格: 1パック 税込396円\n情報の確度: high\n備考: オフィシャルトーナメントストア(OTS)限定商品。特別イラスト「死者蘇生」収録。\n出典: https://www.yugioh-card.com/japan/products/26lp/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-cardcase005@tcg-schedule-hub",
+    "product_id": "op-cardcase005",
+    "kind": "release",
+    "date": "2026-09-04",
+    "summary": "【ワンピ/発売】BASE SHOPカードケース vol.1 -ボア・ハンコック-",
+    "description": "【発売】BASE SHOPカードケース vol.1 -ボア・ハンコック-\nタイトル: ONE PIECEカードゲーム\n種別: サプライ\n希望小売価格: 税込2,970円\n情報の確度: high\n備考: ONE PIECE BASE SHOP限定。一般卸なし。\n出典: https://www.onepiece-cardgame.com/products/cardcase005.html\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-dbgv@tcg-schedule-hub",
+    "product_id": "ygo-dbgv",
+    "kind": "release",
+    "date": "2026-09-05",
+    "summary": "【遊戯王/発売】デッキビルドパック グロリアス・ヴィクターズ",
+    "description": "【発売】デッキビルドパック グロリアス・ヴィクターズ\nタイトル: 遊戯王OCG\n種別: 基本パック\n希望小売価格: 1パック 税込198円\n情報の確度: high\n備考: 全45種。新テーマ「セネト」等3テーマ収録。\n出典: https://www.yugioh-card.com/japan/products/dbgv/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ua-bleach-vol3@tcg-schedule-hub",
+    "product_id": "ua-bleach-vol3",
+    "kind": "release",
+    "date": "2026-09-11",
+    "summary": "【ユニアリ/発売】ブースターパック BLEACH 千年血戦篇 Vol.3 ＋ アドバンスドデッキ",
+    "description": "【発売】ブースターパック BLEACH 千年血戦篇 Vol.3 ＋ アドバンスドデッキ\nタイトル: UNION ARENA\n種別: ブースターパック／構築済みデッキ\n希望小売価格: BP 1パック 税込385円 / ADデッキ 税込2,640円\n情報の確度: high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dbfw-fb11@tcg-schedule-hub",
+    "product_id": "dbfw-fb11",
+    "kind": "release",
+    "date": "2026-09-12",
+    "summary": "【DBFW/発売】ブースターパック BRIGHTNESS OF HOPE [FB11] ※要確認",
+    "description": "【発売】ブースターパック BRIGHTNESS OF HOPE [FB11]\nタイトル: ドラゴンボールSCG フュージョンワールド\n種別: ブースターパック\n希望小売価格: 1パック 税込240円 / 1BOX(24パック) 税込5,760円\n情報の確度: medium\n備考: FB11より価格改定（220円→240円）。\n出典: https://www.dbs-cardgame.com/fw/ja/products/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-vg-persona30@tcg-schedule-hub",
+    "product_id": "vg-persona30",
+    "kind": "release",
+    "date": "2026-09-12",
+    "summary": "【ヴァンガ/発売】タイトルブースタープレミアム「ペルソナ 30th Anniversary」 ※要確認",
+    "description": "【発売】タイトルブースタープレミアム「ペルソナ 30th Anniversary」\nタイトル: カードファイト!! ヴァンガード\n種別: ブースターパック\n希望小売価格: 1BOX 税込5,500円\n情報の確度: medium\n出典: https://bushiroad-store.com/collections/cf-vanguard-tcg_bp\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-pkm-futuristic-box@tcg-schedule-hub",
+    "product_id": "pkm-futuristic-box",
+    "kind": "release",
+    "date": "2026-09-16",
+    "summary": "【ポケカ/発売】MEGA 30th CELEBRATION FUTURISTIC BOX",
+    "description": "【発売】MEGA 30th CELEBRATION FUTURISTIC BOX\nタイトル: ポケモンカードゲーム\n種別: プレミアムBOX\n希望小売価格: 税込27,500円\n情報の確度: high\n備考: ポケモンセンターオンライン中心の抽選販売。一般流通枠は限定的。\n出典: https://www.30th.pokemon-card.com/product/furbox\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-pkm-mf-premium-deck@tcg-schedule-hub",
+    "product_id": "pkm-mf-premium-deck",
+    "kind": "release",
+    "date": "2026-09-16",
+    "summary": "【ポケカ/発売】MEGA 30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
+    "description": "【発売】MEGA 30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー\nタイトル: ポケモンカードゲーム\n種別: 構築済みデッキ\n希望小売価格: 税込6,200円\n情報の確度: high\n備考: 60枚デッキ2個、プレイマット、ブリキ製ダブルデッキケース等同梱。\n出典: https://www.30th.pokemon-card.com/product/mf\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-pkm-m6a@tcg-schedule-hub",
+    "product_id": "pkm-m6a",
+    "kind": "release",
+    "date": "2026-09-16",
+    "summary": "【ポケカ/発売】MEGA 拡張パック「30th CELEBRATION」(M6a)",
+    "description": "【発売】MEGA 拡張パック「30th CELEBRATION」(M6a)\nタイトル: ポケモンカードゲーム\n種別: 拡張パック\n希望小売価格: 1パック 税込360円 / 1BOX(20パック) 税込7,200円\n情報の確度: high\n備考: 30周年記念・世界同時発売。全カードキラ仕様、新レアリティFUR収録。\n出典: https://www.30th.pokemon-card.com/product/m6a\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dm-26rp3@tcg-schedule-hub",
+    "product_id": "dm-26rp3",
+    "kind": "release",
+    "date": "2026-09-19",
+    "summary": "【デュエマ/発売】DM26-RP3 逆札篇 第3弾 勝敵！逆転おこせ鬼の∞ディスペクター!!",
+    "description": "【発売】DM26-RP3 逆札篇 第3弾 勝敵！逆転おこせ鬼の∞ディスペクター!!\nタイトル: デュエル・マスターズ\n種別: 拡張パック\n希望小売価格: 1パック 税込200円 / 1BOX(30パック) 税込6,000円\n情報の確度: high\n出典: https://dm.takaratomy.co.jp/product/dm26rp3/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-sleeve-2026-09@tcg-schedule-hub",
+    "product_id": "ygo-sleeve-2026-09",
+    "kind": "release",
+    "date": "2026-09-19",
+    "summary": "【遊戯王/発売】デュエリストカードプロテクター 共通面 ゴールド／シルバー（ホログラムVer.）・ラージクリア",
+    "description": "【発売】デュエリストカードプロテクター 共通面 ゴールド／シルバー（ホログラムVer.）・ラージクリア\nタイトル: 遊戯王OCG\n種別: サプライ\n希望小売価格: 各 税込770円（70枚入）\n情報の確度: high\n備考: 3SKU同日。内面が黒に仕様変更。OCG／ラッシュ共用。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2593\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ua-madoka-exedra@tcg-schedule-hub",
+    "product_id": "ua-madoka-exedra",
+    "kind": "release",
+    "date": "2026-09-25",
+    "summary": "【ユニアリ/発売】ブースターパック 魔法少女まどか☆マギカ Magia Exedra",
+    "description": "【発売】ブースターパック 魔法少女まどか☆マギカ Magia Exedra\nタイトル: UNION ARENA\n種別: ブースターパック\n希望小売価格: 1パック 税込385円\n情報の確度: high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-yac1@tcg-schedule-hub",
+    "product_id": "ygo-yac1",
+    "kind": "release",
+    "date": "2026-09-26",
+    "summary": "【遊戯王/発売】遊☆戯☆王 ORIGINAL ARTWORK COLLECTION",
+    "description": "【発売】遊☆戯☆王 ORIGINAL ARTWORK COLLECTION\nタイトル: 遊戯王OCG\n種別: スペシャルパック\n希望小売価格: 1パック 税込396円 / 1BOX 15パック\n情報の確度: high\n備考: 全100種。MANGA-STYLE／グランドマスターレア／プリズマティックシークレットレア収録。需要高。\n出典: https://www.yugioh-card.com/japan/products/yac1/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-mtg-reality-fracture@tcg-schedule-hub",
+    "product_id": "mtg-reality-fracture",
+    "kind": "release",
+    "date": "2026-10-02",
+    "summary": "【MTG/発売】『リアリティ・フラクチャー』（プレイ／コレクター・ブースター、統率者デッキ、バンドル）",
+    "description": "【発売】『リアリティ・フラクチャー』（プレイ／コレクター・ブースター、統率者デッキ、バンドル）\nタイトル: マジック：ザ・ギャザリング\n種別: セット一式\n希望小売価格: オープン価格\n情報の確度: high\n備考: 日本語版あり。プレイB 1BOX30パック／コレクターB 1BOX12パック。Secret Lair Bundleは10/23（英語版のみ）。\n出典: https://mtg-jp.com/products/0000311/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-sve-over-the-calamity@tcg-schedule-hub",
+    "product_id": "sve-over-the-calamity",
+    "kind": "release",
+    "date": "2026-10-02",
+    "summary": "【シャドバE/発売】ブースターパック「Over the Calamity／オーバー・ザ・カラミティ」",
+    "description": "【発売】ブースターパック「Over the Calamity／オーバー・ザ・カラミティ」\nタイトル: Shadowverse EVOLVE\n種別: ブースターパック\n希望小売価格: 1パック 税込440円 / 1BOX 税込5,280円\n情報の確度: high\n出典: https://shadowverse-evolve.com/news/post-538\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-flame-event@tcg-schedule-hub",
+    "product_id": "op-flame-event",
+    "kind": "release",
+    "date": "2026-10-03",
+    "summary": "【ワンピ/発売】メラメラの実 争奪戦 会場物販（PCCメラメラED／プレイマット＆カードセット／スリーブ／ストレージ） ※要確認",
+    "description": "【発売】メラメラの実 争奪戦 会場物販（PCCメラメラED／プレイマット＆カードセット／スリーブ／ストレージ）\nタイトル: ONE PIECEカードゲーム\n種別: イベント限定\n希望小売価格: 税込660円〜4,730円\n情報の確度: medium\n備考: 2026/10/3(土)〜10/4(日) 幕張メッセ3-6ホール。会場限定のため仕入不可、相場影響のみ要注視。\n出典: https://cp.onepiece-cardgame.com/flame-flame-fruit\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-vg-dz-bt17@tcg-schedule-hub",
+    "product_id": "vg-dz-bt17",
+    "kind": "release",
+    "date": "2026-10-09",
+    "summary": "【ヴァンガ/発売】ブースターパック「運命星戦」【VG-DZ-BT17】 ※要確認",
+    "description": "【発売】ブースターパック「運命星戦」【VG-DZ-BT17】\nタイトル: カードファイト!! ヴァンガード\n種別: ブースターパック\n希望小売価格: 1パック 税込385円 / 1BOX(16パック) 税込6,160円\n情報の確度: medium\n出典: https://bushiroad-store.com/collections/cf-vanguard-tcg_bp\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygorush-cross-art@tcg-schedule-hub",
+    "product_id": "ygorush-cross-art",
+    "kind": "release",
+    "date": "2026-10-10",
+    "summary": "【ラッシュ/発売】CROSS ART COLLECTION",
+    "description": "【発売】CROSS ART COLLECTION\nタイトル: 遊戯王ラッシュデュエル\n種別: スペシャルパック\n希望小売価格: 1パック 税込396円 / 1BOX 15パック\n情報の確度: high\n備考: 全86種。全カードがスーパーレア以上。\n出典: https://www.konami.com/yugioh/rushduel/products/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-pkm-cardset-9set@tcg-schedule-hub",
+    "product_id": "pkm-cardset-9set",
+    "kind": "release",
+    "date": "2026-10-16",
+    "summary": "【ポケカ/発売】MEGA 30th CELEBRATION カードセット 全9種（御三家シリーズ）",
+    "description": "【発売】MEGA 30th CELEBRATION カードセット 全9種（御三家シリーズ）\nタイトル: ポケモンカードゲーム\n種別: プロモ同梱セット\n希望小売価格: 各 税込1,200円 / 9種セット 税込10,800円\n情報の確度: high\n備考: フシギダネ・ヒトカゲ・ゼニガメ／チコリータ・ヒノアラシ・ワニノコ／キモリ・アチャモ・ミズゴロウ／ナエトル・ヒコザル・ポッチャマ／ツタージャ・ポカブ・ミジュマル／ハリマロン・フォッコ・ケロマツ／モクロー・ニャビー・アシマリ／サルノリ・ヒバニー・メッソン／ニャオハ・ホゲータ・クワッス の全9SKU。POは9種一括の想定。\n出典: https://www.30th.pokemon-card.com/product/cardset\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ua-57bt-steinsgate@tcg-schedule-hub",
+    "product_id": "ua-57bt-steinsgate",
+    "kind": "release",
+    "date": "2026-10-16",
+    "summary": "【ユニアリ/発売】ブースターパック シュタインズ・ゲート【UA57BT】",
+    "description": "【発売】ブースターパック シュタインズ・ゲート【UA57BT】\nタイトル: UNION ARENA\n種別: ブースターパック\n希望小売価格: 1パック 税込385円 / 1BOX(16パック) 税込6,160円\n情報の確度: high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dm-26ex4@tcg-schedule-hub",
+    "product_id": "dm-26ex4",
+    "kind": "release",
+    "date": "2026-10-17",
+    "summary": "【デュエマ/発売】DM26-EX4 切札不滅!! デュエキング FOREVER 2026 ※要確認",
+    "description": "【発売】DM26-EX4 切札不滅!! デュエキング FOREVER 2026\nタイトル: デュエル・マスターズ\n種別: 拡張パック\n希望小売価格: 未発表\n情報の確度: medium\n備考: 公式X(@t2duema)で10/17(土)発売と告知。価格未発表。同日にラバープレイマット2種（各税込3,960円）。デュエキングは毎年需要大。\n出典: https://dm.takaratomy.co.jp/product/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ua-rezero-vol2@tcg-schedule-hub",
+    "product_id": "ua-rezero-vol2",
+    "kind": "release",
+    "date": "2026-10-30",
+    "summary": "【ユニアリ/発売】ブースターパック Re:ゼロから始める異世界生活 Vol.2",
+    "description": "【発売】ブースターパック Re:ゼロから始める異世界生活 Vol.2\nタイトル: UNION ARENA\n種別: ブースターパック\n希望小売価格: 1パック 税込385円\n情報の確度: high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dm-kamiart-03@tcg-schedule-hub",
+    "product_id": "dm-kamiart-03",
+    "kind": "release",
+    "date": "2026-10-31",
+    "summary": "【デュエマ/発売】神アート極-03 #日々是ニイカ ～The Days, Never LOST～ ※要確認",
+    "description": "【発売】神アート極-03 #日々是ニイカ ～The Days, Never LOST～\nタイトル: デュエル・マスターズ\n種別: コレクション商品\n希望小売価格: 税込6,600円\n情報の確度: medium\n備考: 公式一次ページ未確認。要裏取り。\n出典: https://dm.takaratomy.co.jp/product/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-eb05@tcg-schedule-hub",
+    "product_id": "op-eb05",
+    "kind": "release",
+    "date": "2026-10-31",
+    "summary": "【ワンピ/発売】エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】（月内・日付未確定） ※要確認",
+    "description": "【発売】エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】\nタイトル: ONE PIECEカードゲーム\n種別: ブースターパック\n希望小売価格: 1パック 税込240円\n情報の確度: medium（月内・日付未確定）\n備考: 公式表記は「2026.10」。10/31とする二次情報あり。日付は要確認（月末を仮置き）。\n出典: https://www.onepiece-cardgame.com/products/eb05.html\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-cg2142@tcg-schedule-hub",
+    "product_id": "ygo-cg2142",
+    "kind": "release",
+    "date": "2026-10-31",
+    "summary": "【遊戯王/発売】IMMORTAL PHOENIX",
+    "description": "【発売】IMMORTAL PHOENIX\nタイトル: 遊戯王OCG\n種別: 基本パック\n希望小売価格: 1パック 税込198円 / 1BOX(30パック) 約5,940円\n情報の確度: high\n備考: 2026年度第3弾。初回生産分にBOX購入特典「+1 ボーナスパック」付属。初回確保が重要。\n出典: https://www.yugioh-card.com/japan/products/include/information.php?id=cg2142\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-chronicles-sleeve@tcg-schedule-hub",
+    "product_id": "ygo-chronicles-sleeve",
+    "kind": "release",
+    "date": "2026-10-31",
+    "summary": "【遊戯王/発売】デュエリストカードプロテクター THE CHRONICLES 罪宝狩りの悪魔（仮） ※要確認",
+    "description": "【発売】デュエリストカードプロテクター THE CHRONICLES 罪宝狩りの悪魔（仮）\nタイトル: 遊戯王OCG\n種別: サプライ\n希望小売価格: 税込990円（100枚入）\n情報の確度: medium\n備考: OTS限定。商品名は発表時点で仮称。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2560\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-oa-duelset@tcg-schedule-hub",
+    "product_id": "ygo-oa-duelset",
+    "kind": "release",
+    "date": "2026-10-31",
+    "summary": "【遊戯王/発売】遊☆戯☆王 ORIGINAL ARTWORK DUEL SET（遊戯編／城之内編／海馬編）（月内・日付未確定） ※要確認",
+    "description": "【発売】遊☆戯☆王 ORIGINAL ARTWORK DUEL SET（遊戯編／城之内編／海馬編）\nタイトル: 遊戯王OCG\n種別: 受注生産セット\n希望小売価格: 各 税込4,950円\n情報の確度: medium（月内・日付未確定）\n備考: 公式表記は「2026年10月」。コナミスタイル・サテライトショップ限定の受注生産のため一般卸なし。日付は月末を仮置き。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2533\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dm-collab-plays@tcg-schedule-hub",
+    "product_id": "dm-collab-plays",
+    "kind": "release",
+    "date": "2026-11-07",
+    "summary": "【デュエマ/発売】デュエマプレイス・コラボパック「電脳対戦 WAR OF PLAY'S」 ※要確認",
+    "description": "【発売】デュエマプレイス・コラボパック「電脳対戦 WAR OF PLAY'S」\nタイトル: デュエル・マスターズ\n種別: コラボパック\n希望小売価格: 未発表\n情報の確度: medium\n備考: 2026/7/27公式生配信で発表。\n出典: https://dm.takaratomy.co.jp/product/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygorush-jointech@tcg-schedule-hub",
+    "product_id": "ygorush-jointech",
+    "kind": "release",
+    "date": "2026-11-07",
+    "summary": "【ラッシュ/発売】情熱のジョインテック（仮）",
+    "description": "【発売】情熱のジョインテック（仮）\nタイトル: 遊戯王ラッシュデュエル\n種別: 基本パック\n希望小売価格: 1パック 税込198円 / 1BOX 30パック\n情報の確度: high\n備考: 全70種。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2568\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-mtg-star-trek@tcg-schedule-hub",
+    "product_id": "mtg-star-trek",
+    "kind": "release",
+    "date": "2026-11-13",
+    "summary": "【MTG/発売】『マジック：ザ・ギャザリング｜スター・トレック』（各ブースター、統率者デッキ4種 ほか）",
+    "description": "【発売】『マジック：ザ・ギャザリング｜スター・トレック』（各ブースター、統率者デッキ4種 ほか）\nタイトル: マジック：ザ・ギャザリング\n種別: セット一式\n希望小売価格: オープン価格\n情報の確度: high\n備考: ユニバースビヨンド。日本語版あり。統率者デッキは惑星連邦宇宙艦隊／上陸班／クリンゴンの激情／我々はボーグ の4種。\n出典: https://mtg-jp.com/reading/publicity/0039603/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-vg-stride-deck-premium@tcg-schedule-hub",
+    "product_id": "vg-stride-deck-premium",
+    "kind": "release",
+    "date": "2026-11-20",
+    "summary": "【ヴァンガ/発売】ストライドデッキセット アーシャ PREMIUM ／ アルトマイル PREMIUM ※要確認",
+    "description": "【発売】ストライドデッキセット アーシャ PREMIUM ／ アルトマイル PREMIUM\nタイトル: カードファイト!! ヴァンガード\n種別: 構築済みデッキ\n希望小売価格: 各 税込20,900円\n情報の確度: medium\n備考: ブシロード公式ストア限定。一般卸なし。\n出典: https://bushiroad-store.com/collections/cf-vanguard\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dm-dream-bolmeteus@tcg-schedule-hub",
+    "product_id": "dm-dream-bolmeteus",
+    "kind": "release",
+    "date": "2026-11-21",
+    "summary": "【デュエマ/発売】ドリーム英雄譚デッキ ボルメテウスの書 ※要確認",
+    "description": "【発売】ドリーム英雄譚デッキ ボルメテウスの書\nタイトル: デュエル・マスターズ\n種別: 構築済みデッキ\n希望小売価格: 未発表\n情報の確度: medium\n備考: 公式Xで11/21(土)発売と告知。価格未発表。\n出典: https://dm.takaratomy.co.jp/product/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-revolution-booster@tcg-schedule-hub",
+    "product_id": "ygo-revolution-booster",
+    "kind": "release",
+    "date": "2026-11-21",
+    "summary": "【遊戯王/発売】REVOLUTION BOOSTER －方界・マリンセス・ゴーストリック－（仮）",
+    "description": "【発売】REVOLUTION BOOSTER －方界・マリンセス・ゴーストリック－（仮）\nタイトル: 遊戯王OCG\n種別: 基本パック\n希望小売価格: 1パック 税込264円 / 1BOX 15パック\n情報の確度: high\n備考: 3テーマに各7種の新規＋再録。キーカードはオーバーフレーム仕様。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2587\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-sve-granblue@tcg-schedule-hub",
+    "product_id": "sve-granblue",
+    "kind": "release",
+    "date": "2026-11-27",
+    "summary": "【シャドバE/発売】コラボパック「グランブルーファンタジー」",
+    "description": "【発売】コラボパック「グランブルーファンタジー」\nタイトル: Shadowverse EVOLVE\n種別: コラボパック\n希望小売価格: 1パック 税込440円\n情報の確度: high\n出典: https://shadowverse-evolve.com/products/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ua-1127@tcg-schedule-hub",
+    "product_id": "ua-1127",
+    "kind": "release",
+    "date": "2026-11-27",
+    "summary": "【ユニアリ/発売】ブースターパック D.Gray-man ／〈物語〉シリーズ Vol.2",
+    "description": "【発売】ブースターパック D.Gray-man ／〈物語〉シリーズ Vol.2\nタイトル: UNION ARENA\n種別: ブースターパック\n希望小売価格: 各 1パック 税込385円\n情報の確度: high\n備考: 2タイトル同日発売。\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-op18@tcg-schedule-hub",
+    "product_id": "op-op18",
+    "kind": "release",
+    "date": "2026-11-30",
+    "summary": "【ワンピ/発売】ブースターパック【OP-18】（名称未発表）（日付未定・仮） ※未確定情報",
+    "description": "【発売】ブースターパック【OP-18】（名称未発表）\nタイトル: ONE PIECEカードゲーム\n種別: ブースターパック\n希望小売価格: 未発表\n情報の確度: low（日付未定・仮）\n備考: 公式未発表。小売の予定表に「2026年11月」とあるのみ。日付は仮置き、公式発表後に要更新。\n出典: https://www.onepiece-cardgame.com/products/?view=normal\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ygo-chronicles-deck-dx@tcg-schedule-hub",
+    "product_id": "ygo-chronicles-deck-dx",
+    "kind": "release",
+    "date": "2026-12-05",
+    "summary": "【遊戯王/発売】THE CHRONICLES DECK DX マギストス（仮）",
+    "description": "【発売】THE CHRONICLES DECK DX マギストス（仮）\nタイトル: 遊戯王OCG\n種別: 構築済みデッキ\n希望小売価格: 税込1,980円\n情報の確度: high\n備考: デッキ55枚＋強化パック5枚、アクリル製パワーカウンター等同梱。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2588\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-ua-umamusume@tcg-schedule-hub",
+    "product_id": "ua-umamusume",
+    "kind": "release",
+    "date": "2026-12-11",
+    "summary": "【ユニアリ/発売】ブースターパック／スタートデッキ ウマ娘 プリティーダービー ＋ NEW CARD SELECTION 僕のヒーローアカデミア",
+    "description": "【発売】ブースターパック／スタートデッキ ウマ娘 プリティーダービー ＋ NEW CARD SELECTION 僕のヒーローアカデミア\nタイトル: UNION ARENA\n種別: ブースターパック／スタートデッキ\n希望小売価格: BP 税込385円 / スタートデッキ 税込1,650円 / NCS 税込2,640円\n情報の確度: high\n備考: ウマ娘は需要大の想定。早期発注推奨。\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-magazine-021@tcg-schedule-hub",
+    "product_id": "op-magazine-021",
+    "kind": "release",
+    "date": "2026-12-11",
+    "summary": "【ワンピ/発売】ONE PIECE magazine 特集ヒロインズ 021 カード付き同梱版",
+    "description": "【発売】ONE PIECE magazine 特集ヒロインズ 021 カード付き同梱版\nタイトル: ONE PIECEカードゲーム\n種別: 書籍同梱プロモ\n希望小売価格: 税込1,760円\n情報の確度: high\n備考: 当初2026/9/4予定だったが注文超過により12/11へ発売延期。書籍流通のため入荷ルートが別。\n出典: https://one-piece.com/news/81107/index.html\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dbfw-fb12@tcg-schedule-hub",
+    "product_id": "dbfw-fb12",
+    "kind": "release",
+    "date": "2026-12-12",
+    "summary": "【DBFW/発売】ブースターパック REACH THE GOD [FB12] ＋ スタートデッキ FS13／FS14 ※要確認",
+    "description": "【発売】ブースターパック REACH THE GOD [FB12] ＋ スタートデッキ FS13／FS14\nタイトル: ドラゴンボールSCG フュージョンワールド\n種別: ブースターパック／スタートデッキ\n希望小売価格: FB12 1パック 税込240円 / FS14 税込1,650円\n情報の確度: medium\n備考: FB12は全123種。スタートデッキ「サイヤ人の王子」「地球育ちのサイヤ人」同日。\n出典: https://www.dbs-cardgame.com/fw/ja/products/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-dm-26rp4@tcg-schedule-hub",
+    "product_id": "dm-26rp4",
+    "kind": "release",
+    "date": "2026-12-19",
+    "summary": "【デュエマ/発売】DM26-RP4 逆札篇 第4弾「邪神VS邪神Ⅲ ～ピース・オブ・ジ・アビス～」 ※要確認",
+    "description": "【発売】DM26-RP4 逆札篇 第4弾「邪神VS邪神Ⅲ ～ピース・オブ・ジ・アビス～」\nタイトル: デュエル・マスターズ\n種別: 拡張パック\n希望小売価格: 未発表\n情報の確度: medium\n備考: 商品名は公式発表済み。日付は二次情報が12/19で一致するが公式商品ページ未公開。\n出典: https://dm.takaratomy.co.jp/product/\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-mtg-nauctis@tcg-schedule-hub",
+    "product_id": "mtg-nauctis",
+    "kind": "release",
+    "date": "2027-02-05",
+    "summary": "【MTG/発売】『ノークティス：深淵の水府』",
+    "description": "【発売】『ノークティス：深淵の水府』\nタイトル: マジック：ザ・ギャザリング\n種別: セット一式\n希望小売価格: オープン価格\n情報の確度: high\n備考: 2027年スタンダードセット第1弾。日本語名は日本語報道ベース。\n出典: https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-op-4th-anniv-set@tcg-schedule-hub",
+    "product_id": "op-4th-anniv-set",
+    "kind": "release",
+    "date": "2027-02-28",
+    "summary": "【ワンピ/発売】ONE PIECE カードゲーム 4th ANNIVERSARY SET（月内・日付未確定） ※要確認",
+    "description": "【発売】ONE PIECE カードゲーム 4th ANNIVERSARY SET\nタイトル: ONE PIECEカードゲーム\n種別: アニバーサリーセット\n希望小売価格: 税込18,700円\n情報の確度: medium（月内・日付未確定）\n備考: プレミアムバンダイ抽選（申込 2026/8/3〜9/2、当選発表9月上旬、お届け2027年2月）。おひとり様1個。\n出典: https://animeanime.jp/article/2026/08/09/101876.html\nステータス: 情報収集",
+    "location": ""
+  },
+  {
+    "uid": "release-mtg-kamigawa-titanbreach@tcg-schedule-hub",
+    "product_id": "mtg-kamigawa-titanbreach",
+    "kind": "release",
+    "date": "2027-06-04",
+    "summary": "【MTG/発売】『神河：巨獣侵攻』",
+    "description": "【発売】『神河：巨獣侵攻』\nタイトル: マジック：ザ・ギャザリング\n種別: セット一式\n希望小売価格: オープン価格\n情報の確度: high\n備考: 2027年スタンダードセット第2弾。日本市場では需要大の想定。\n出典: https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027\nステータス: 情報収集",
+    "location": ""
+  }
+]

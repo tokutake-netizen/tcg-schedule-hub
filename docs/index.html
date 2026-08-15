@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCG 発売・再販・入荷スケジュール</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1c2024; --muted:#6b7280; --line:#e3e6ea;
+  --accent:#2f6df6; --warn:#d97706; --danger:#dc2626; --ok:#0f9d58;
+  --chip:#eef1f5; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12151a; --panel:#1a1e25; --ink:#e8eaed; --muted:#98a2b3; --line:#2a3038;
+         --chip:#232932; --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+button,select,input[type=text],input[type=date],input[type=number]{
+  font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--chip);padding:3px;border-radius:10px}
+.tabs button{border:none;background:transparent;border-radius:8px;padding:6px 14px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;user-select:none;background:var(--panel)}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip.off{opacity:.35}
+main{padding:14px 16px 60px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:132px;box-shadow:var(--shadow)}
+.kpi .n{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.kpi .l{font-size:11px;color:var(--muted)}
+
+/* board */
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+.col{flex:0 0 268px;background:var(--chip);border-radius:12px;padding:8px;min-height:120px}
+.col.drag{outline:2px dashed var(--accent);outline-offset:-2px}
+.colhead{display:flex;align-items:center;gap:8px;padding:2px 6px 8px;font-weight:700;font-size:13px}
+.count{background:var(--panel);border-radius:999px;font-size:11px;padding:1px 8px;color:var(--muted);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:10px;padding:9px 10px;margin-bottom:8px;box-shadow:var(--shadow);cursor:grab}
+.card:active{cursor:grabbing}
+.card .nm{font-weight:600;font-size:13px;margin:2px 0 4px;word-break:break-word}
+.card .meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;color:#fff}
+.pill{font-size:10px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.pill.dang{color:var(--danger);border-color:var(--danger)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.dcount{font-weight:700;font-size:11px}
+.dsoon{color:var(--danger)} .dnear{color:var(--warn)} .dpast{color:var(--muted)}
+.arr{font-size:11px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--muted)}
+.arr b{color:var(--ink);font-weight:600}
+
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+th{background:var(--chip);font-size:11px;color:var(--muted);position:sticky;top:96px;z-index:5}
+tr:hover td{background:rgba(47,109,246,.04)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* calendar */
+.calhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal .dow{background:var(--chip);padding:6px;text-align:center;font-size:11px;color:var(--muted);font-weight:700}
+.cell{background:var(--panel);min-height:104px;padding:5px 6px}
+.cell.other{background:var(--chip);opacity:.55}
+.cell .d{font-size:11px;color:var(--muted);font-weight:700}
+.cell.sat .d{color:#2f6df6} .cell.sun .d{color:#dc2626}
+.cell.today .d{background:var(--accent);color:#fff!important;border-radius:999px;padding:0 6px;display:inline-block}
+.ev{font-size:10.5px;border-radius:5px;padding:1px 5px;margin-top:3px;color:#fff;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.arrival{background:repeating-linear-gradient(135deg,rgba(0,0,0,.18) 0 5px,transparent 5px 10px)}
+
+/* detail drawer */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--panel);
+  border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:16px;overflow-y:auto;
+  transform:translateX(101%);transition:transform .18s ease;z-index:40}
+.drawer.on{transform:none}
+.backdrop{position:fixed;inset:0;background:rgba(16,24,40,.28);z-index:35;display:none}
+.backdrop.on{display:block}
+.drawer h2{font-size:15px;margin:.2em 0 .4em}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 10px;font-size:12.5px;margin:10px 0}
+.kv div:nth-child(odd){color:var(--muted)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.form label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.form label.wide{grid-column:1/-1}
+.form input,.form select{width:100%}
+.hint{font-size:11.5px;color:var(--muted);background:var(--chip);border-radius:8px;padding:8px 10px;margin-top:10px}
+.close{position:absolute;top:12px;right:14px;border:none;background:transparent;font-size:20px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.legend{font-size:11px;color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <h1>🃏 TCG 発売・再販・入荷スケジュール</h1>
+    <span class="sub" id="updated"></span>
+    <div class="spacer"></div>
+    <input type="text" id="q" placeholder="商品名で検索…" style="width:190px">
+    <div class="tabs" id="tabs">
+      <button data-v="board" class="on">ボード</button>
+      <button data-v="cal">カレンダー</button>
+      <button data-v="list">一覧</button>
+      <button data-v="proc">入荷</button>
+    </div>
+    <button id="export" title="変更した内容を schedule.json 形式で書き出します">JSON書き出し</button>
+  </div>
+</header>
+<div class="chips" id="chips"></div>
+
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div id="view"></div>
+</main>
+
+<div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="close" onclick="closeDrawer()">×</button>
+  <div id="dbody"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D = window.TCG_DATA;
+const TITLES = {}; D.meta.titles.forEach(t => TITLES[t.key] = t);
+const STATUSES = D.meta.statuses;
+const PROC_STATUSES = ["打診中","見積待ち","発注済","確定","入荷済","見送り"];
+const TODAY = new Date(new Date().toDateString());
+let view = "board";
+let hidden = new Set();
+let query = "";
+let dirty = false;
+let calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d2 = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+d2(d.getMonth()+1)+"-"+d2(d.getDate());
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const days = s => Math.round((parse(s) - TODAY) / 86400000);
+const yen = n => (n == null || isNaN(n)) ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
+const wd = ["日","月","火","水","木","金","土"];
+function fmt(s){ const d = parse(s); return (d.getMonth()+1)+"/"+d.getDate()+"("+wd[d.getDay()]+")"; }
+function dchip(s){
+  const n = days(s);
+  if (n < 0) return '<span class="dcount dpast">終了</span>';
+  if (n === 0) return '<span class="dcount dsoon">本日</span>';
+  const c = n <= 7 ? "dsoon" : n <= 21 ? "dnear" : "";
+  return '<span class="dcount '+c+'">D-'+n+'</span>';
+}
+function firstArrival(p){
+  const a = (p.procurements||[]).filter(x=>x.arrival_date).sort((x,y)=>x.arrival_date<y.arrival_date?-1:1);
+  return a[0] || null;
+}
+function procTotal(pr){
+  return (pr.unit_cost != null && pr.quantity != null) ? pr.unit_cost * pr.quantity : null;
+}
+function visible(){
+  const q = query.trim().toLowerCase();
+  return D.products.filter(p => !hidden.has(p.title_key) &&
+    (!q || (p.product_name+" "+(TITLES[p.title_key]||{}).name+" "+(p.note||"")+" "+(p.category||"")).toLowerCase().includes(q)));
+}
+
+/* ---------- chips / kpis ---------- */
+function renderChips(){
+  $("#chips").innerHTML = D.meta.titles.map(t =>
+    `<span class="chip ${hidden.has(t.key)?'off':''}" data-k="${t.key}">
+       <span class="dot" style="background:${t.color}"></span>${esc(t.name)}
+       <span style="color:var(--muted)">${D.products.filter(p=>p.title_key===t.key).length}</span>
+     </span>`).join("")
+    + `<span class="chip" id="allon" style="border-style:dashed">すべて表示</span>`;
+  $("#chips").querySelectorAll(".chip[data-k]").forEach(c => c.onclick = () => {
+    const k = c.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); render();
+  });
+  $("#allon").onclick = () => { hidden.clear(); render(); };
+}
+function renderKpis(){
+  const v = visible();
+  const in7 = v.filter(p => days(p.release_date) >= 0 && days(p.release_date) <= 7).length;
+  const in30 = v.filter(p => days(p.release_date) >= 0 && days(p.release_date) <= 30).length;
+  let arr = 0, cost = 0, arrSoon = 0;
+  v.forEach(p => (p.procurements||[]).forEach(pr => {
+    arr++;
+    const t = procTotal(pr); if (t && pr.status !== "見送り") cost += t;
+    if (days(pr.arrival_date) >= 0 && days(pr.arrival_date) <= 14) arrSoon++;
+  }));
+  const tbd = v.filter(p => p.date_precision !== "day" || p.confidence === "low").length;
+  const K = [["登録商品", v.length, ""],["7日以内の発売", in7, ""],["30日以内の発売", in30, ""],
+             ["14日以内の入荷", arrSoon, ""],["入荷予定 件数", arr, ""],
+             ["想定仕入総額", yen(cost), ""],["日付未確定・要確認", tbd, ""]];
+  $("#kpis").innerHTML = K.map(([l,n]) => `<div class="kpi"><div class="n">${typeof n==="number"?n:n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+/* ---------- board ---------- */
+function cardHtml(p){
+  const t = TITLES[p.title_key] || {color:"#888", short:p.title_key};
+  const a = firstArrival(p);
+  const prec = p.date_precision === "day" ? "" : `<span class="pill warn">${p.date_precision==="month"?"日付未確定":"日付未定"}</span>`;
+  const conf = p.confidence === "low" ? `<span class="pill dang">未確定情報</span>` :
+               p.confidence === "medium" ? `<span class="pill warn">要確認</span>` : "";
+  const rs = p.event_type === "restock" ? `<span class="pill ok">再販</span>` : "";
+  return `<div class="card" draggable="true" data-id="${p.id}" style="border-left-color:${t.color}">
+    <div class="meta"><span class="badge" style="background:${t.color}">${esc(t.short)}</span>
+      <span>${fmt(p.release_date)}</span>${dchip(p.release_date)}</div>
+    <div class="nm">${esc(p.product_name)}</div>
+    <div class="meta">${rs}${prec}${conf}<span class="pill">${esc(p.category||"")}</span></div>
+    ${a ? `<div class="arr">🚚 入荷 <b>${fmt(a.arrival_date)}</b> ＠${esc(a.supplier)}
+        ${a.quantity!=null?` / ${a.quantity}${esc(a.unit||"")}`:""}${a.unit_cost!=null?` / ${yen(a.unit_cost)}`:""}
+        <span class="pill">${esc(a.status||"")}</span></div>` : ""}
+  </div>`;
+}
+let groupBy = "status";
+function renderBoard(){
+  const v = visible();
+  let cols;
+  if (groupBy === "status"){
+    cols = STATUSES.map(s => [s, v.filter(p => p.status === s), s]);
+  } else {
+    const months = [...new Set(v.map(p => p.release_date.slice(0,7)))].sort();
+    cols = months.map(m => [m.slice(0,4)+"年"+Number(m.slice(5,7))+"月", v.filter(p => p.release_date.startsWith(m)), null]);
+  }
+  $("#view").innerHTML =
+    `<div style="margin-bottom:10px;display:flex;gap:8px;align-items:center">
+       <span class="sub">列の並び</span>
+       <div class="tabs"><button data-g="status" class="${groupBy==="status"?"on":""}">ステータス別</button>
+         <button data-g="month" class="${groupBy==="month"?"on":""}">発売月別</button></div></div>` +
+    `<div class="board">` + cols.map(([label, items, dropKey]) => {
+      items = items.slice().sort((a,b)=>a.release_date<b.release_date?-1:1);
+      return `<div class="col" ${dropKey!==null?`data-s="${esc(dropKey)}"`:""}>
+        <div class="colhead">${esc(label)}<span class="count">${items.length}</span></div>
+        ${items.map(cardHtml).join("") || '<div style="font-size:11px;color:var(--muted);padding:6px">なし</div>'}
+      </div>`;
+    }).join("") + `</div>` +
+    (groupBy === "status"
+      ? `<p class="legend">カードはドラッグして列を移動できます。移動後は右上の「JSON書き出し」で保存し、リポジトリの data/schedule.json を差し替えてください。</p>`
+      : `<p class="legend">発売月別ビューではドラッグ移動はできません（ステータス別に切り替えてください）。</p>`);
+  $("#view").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { groupBy = b.dataset.g; renderBoard(); });
+  wireBoard();
+}
+function wireBoard(){
+  let dragId = null;
+  document.querySelectorAll(".card").forEach(c => {
+    c.addEventListener("dragstart", e => { dragId = c.dataset.id; e.dataTransfer.effectAllowed = "move"; });
+    c.addEventListener("click", () => openDrawer(c.dataset.id));
+  });
+  document.querySelectorAll(".col").forEach(col => {
+    col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("drag"); });
+    col.addEventListener("dragleave", () => col.classList.remove("drag"));
+    col.addEventListener("drop", e => {
+      e.preventDefault(); col.classList.remove("drag");
+      const p = D.products.find(x => x.id === dragId);
+      if (p && p.status !== col.dataset.s){ p.status = col.dataset.s; dirty = true; render(); }
+    });
+  });
+}
+
+/* ---------- list ---------- */
+function renderList(){
+  const v = visible().slice().sort((a,b)=>a.release_date<b.release_date?-1:1);
+  $("#view").innerHTML = `<table><thead><tr>
+    <th>発売日</th><th></th><th>タイトル</th><th>商品名</th><th>種別</th>
+    <th>希望小売価格</th><th>入荷予定</th><th>状況</th><th>出典</th></tr></thead><tbody>` +
+    v.map(p => { const t = TITLES[p.title_key]||{}; const a = firstArrival(p);
+      return `<tr data-id="${p.id}" style="cursor:pointer">
+        <td style="white-space:nowrap">${p.release_date}${p.date_precision!=="day"?' <span class="pill warn">仮</span>':''}</td>
+        <td>${dchip(p.release_date)}</td>
+        <td><span class="badge" style="background:${t.color}">${esc(t.short||"")}</span></td>
+        <td>${esc(p.product_name)}${p.event_type==="restock"?' <span class="pill ok">再販</span>':''}</td>
+        <td>${esc(p.category||"")}</td>
+        <td>${esc(p.msrp||"—")}</td>
+        <td>${a?`${a.arrival_date}<br><span class="pill">${esc(a.supplier)}</span>`:"—"}</td>
+        <td>${esc(p.status)}</td>
+        <td>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式</a>`:""}</td>
+      </tr>`}).join("") + `</tbody></table>`;
+  document.querySelectorAll("tbody tr").forEach(r => r.onclick = e => {
+    if (e.target.tagName !== "A") openDrawer(r.dataset.id);
+  });
+}
+
+/* ---------- procurement ---------- */
+function renderProc(){
+  const rows = [];
+  visible().forEach(p => (p.procurements||[]).forEach(pr => rows.push({p, pr})));
+  rows.sort((a,b)=>a.pr.arrival_date<b.pr.arrival_date?-1:1);
+  const bySup = {};
+  rows.forEach(({pr}) => { if (pr.status === "見送り") return;
+    bySup[pr.supplier] = (bySup[pr.supplier]||0) + (procTotal(pr)||0); });
+  const sup = Object.entries(bySup).sort((a,b)=>b[1]-a[1]);
+
+  $("#view").innerHTML = (rows.length === 0 ? `<div class="empty">
+      入荷予定はまだ登録されていません。<br>
+      商品カードを開いて「入荷予定を追加」するか、<code>templates/入荷予定_テンプレート.csv</code> を埋めて<br>
+      <code>python3 tools/import_csv.py 入荷予定.csv</code> で一括取り込みしてください。</div>` :
+    `<table><thead><tr><th>入荷予定日</th><th></th><th>正規発売日</th><th>前倒し</th><th>タイトル</th>
+      <th>商品名</th><th>仕入先</th><th class="n">数量</th><th class="n">仕入単価</th><th class="n">仕入額</th><th>状況</th><th>備考</th>
+      </tr></thead><tbody>` +
+    rows.map(({p,pr}) => { const t = TITLES[p.title_key]||{};
+      const lead = Math.round((parse(p.release_date)-parse(pr.arrival_date))/86400000);
+      return `<tr data-id="${p.id}" style="cursor:pointer">
+        <td style="white-space:nowrap">${pr.arrival_date}</td><td>${dchip(pr.arrival_date)}</td>
+        <td style="white-space:nowrap;color:var(--muted)">${p.release_date}</td>
+        <td>${lead>0?`<span class="pill ok">${lead}日前</span>`:lead===0?'<span class="pill">当日</span>':`<span class="pill dang">${-lead}日後</span>`}</td>
+        <td><span class="badge" style="background:${t.color}">${esc(t.short||"")}</span></td>
+        <td>${esc(p.product_name)}</td><td>${esc(pr.supplier)}</td>
+        <td class="n">${pr.quantity!=null?pr.quantity+esc(pr.unit||""):"—"}</td>
+        <td class="n">${yen(pr.unit_cost)}</td><td class="n">${yen(procTotal(pr))}</td>
+        <td>${esc(pr.status||"")}</td><td style="color:var(--muted)">${esc(pr.note||"")}</td></tr>`;
+    }).join("") + `</tbody></table>`)
+    + (sup.length ? `<h3 style="font-size:13px;margin:18px 0 6px">仕入先別 想定仕入額（見送りを除く）</h3>
+       <table><tbody>` + sup.map(([s,v]) =>
+        `<tr><td>${esc(s)}</td><td class="n">${yen(v)}</td></tr>`).join("") +
+        `<tr style="font-weight:700"><td>合計</td><td class="n">${yen(sup.reduce((a,b)=>a+b[1],0))}</td></tr></tbody></table>` : "");
+  document.querySelectorAll("tbody tr[data-id]").forEach(r => r.onclick = () => openDrawer(r.dataset.id));
+}
+
+/* ---------- calendar ---------- */
+function calEvents(){
+  const map = {};
+  visible().forEach(p => {
+    (map[p.release_date] = map[p.release_date]||[]).push({p, kind:"release", label:p.event_type==="restock"?"再販":"発売"});
+    (p.procurements||[]).forEach(pr => {
+      if (!pr.arrival_date) return;
+      (map[pr.arrival_date] = map[pr.arrival_date]||[]).push({p, kind:"arrival", label:"入荷", pr});
+    });
+  });
+  return map;
+}
+function renderCal(){
+  const map = calEvents();
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  const first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
+  let html = `<div class="calhead"><button id="prev">◀</button>
+    <strong style="font-size:15px">${y}年${m+1}月</strong>
+    <button id="next">▶</button><button id="tdy">今月</button>
+    <span class="legend">■=発売/再販　斜線=入荷（法人先行入荷）</span></div><div class="cal">`;
+  html += wd.map(d=>`<div class="dow">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++){
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i);
+    const k = iso(d), evs = map[k] || [];
+    const cls = ["cell", d.getMonth()!==m?"other":"", iso(d)===iso(TODAY)?"today":"",
+                 d.getDay()===0?"sun":"", d.getDay()===6?"sat":""].filter(Boolean).join(" ");
+    html += `<div class="${cls}"><div class="d">${d.getDate()}</div>` + evs.map(e => {
+      const t = TITLES[e.p.title_key]||{color:"#888",short:""};
+      const txt = e.kind === "arrival"
+        ? `🚚 ${e.p.product_name}＠${e.pr.supplier}`
+        : `${t.short} ${e.p.product_name}`;
+      return `<div class="ev ${e.kind}" data-id="${e.p.id}" style="background-color:${t.color}" title="${esc(e.label+"｜"+txt)}">${esc(txt)}</div>`;
+    }).join("") + `</div>`;
+  }
+  html += `</div>`;
+  $("#view").innerHTML = html;
+  $("#prev").onclick = () => { calCursor = new Date(y, m-1, 1); renderCal(); };
+  $("#next").onclick = () => { calCursor = new Date(y, m+1, 1); renderCal(); };
+  $("#tdy").onclick = () => { calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); renderCal(); };
+  document.querySelectorAll(".ev").forEach(e => e.onclick = () => openDrawer(e.dataset.id));
+}
+
+/* ---------- drawer ---------- */
+let openId = null;
+function openDrawer(id){
+  const p = D.products.find(x => x.id === id); if (!p) return;
+  openId = id;
+  const t = TITLES[p.title_key]||{};
+  const prs = (p.procurements||[]).slice().sort((a,b)=>a.arrival_date<b.arrival_date?-1:1);
+  $("#dbody").innerHTML = `
+    <span class="badge" style="background:${t.color}">${esc(t.name||"")}</span>
+    <h2>${esc(p.product_name)}</h2>
+    <div class="kv">
+      <div>発売日</div><div>${p.release_date} ${dchip(p.release_date)} ${p.date_precision!=="day"?'<span class="pill warn">日付未確定</span>':''}</div>
+      <div>区分</div><div>${p.event_type==="restock"?"再販":"発売"} / ${esc(p.category||"")}</div>
+      <div>希望小売価格</div><div>${esc(p.msrp||"未発表")}</div>
+      <div>確度</div><div>${p.confidence}</div>
+      <div>ステータス</div><div><select id="st">${STATUSES.map(s=>`<option ${s===p.status?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
+      <div>備考</div><div>${esc(p.note||"—")}</div>
+      <div>出典</div><div>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式ページ</a>`:"—"}</div>
+    </div>
+    <h3 style="font-size:13px;margin:14px 0 4px">入荷（仕入）予定</h3>
+    ${prs.length ? prs.map((pr,i)=>{
+      const lead = Math.round((parse(p.release_date)-parse(pr.arrival_date))/86400000);
+      return `<div class="card" style="border-left-color:${t.color};cursor:default">
+        <div class="meta"><b>${pr.arrival_date}</b> ${dchip(pr.arrival_date)}
+          ${lead>0?`<span class="pill ok">発売${lead}日前</span>`:""}
+          <span class="pill">${esc(pr.status||"")}</span></div>
+        <div class="nm">${esc(pr.supplier)}</div>
+        <div class="meta">${pr.quantity!=null?pr.quantity+esc(pr.unit||""):"数量未定"}
+          ・単価 ${yen(pr.unit_cost)}・計 ${yen(procTotal(pr))}</div>
+        ${pr.note?`<div class="arr">${esc(pr.note)}</div>`:""}
+        <div style="margin-top:6px"><button data-del="${i}" style="font-size:11px;padding:2px 8px">削除</button></div>
+      </div>`}).join("") : `<div style="font-size:12px;color:var(--muted)">未登録</div>`}
+    <h3 style="font-size:13px;margin:14px 0 4px">入荷予定を追加</h3>
+    <div class="form">
+      <label class="wide">仕入先<input type="text" id="f_sup" placeholder="〇〇卸(株)"></label>
+      <label>入荷予定日<input type="date" id="f_date" value="${p.release_date}"></label>
+      <label>単位<select id="f_unit"><option>BOX</option><option>CT</option><option>個</option><option>パック</option></select></label>
+      <label>数量<input type="number" id="f_qty" min="0" step="1"></label>
+      <label>仕入単価(円)<input type="number" id="f_cost" min="0" step="1"></label>
+      <label class="wide">ステータス<select id="f_st">${PROC_STATUSES.map(s=>`<option>${s}</option>`).join("")}</select></label>
+      <label class="wide">備考<input type="text" id="f_note" placeholder="1CT=24BOX / 着荷後即検品 など"></label>
+    </div>
+    <button id="f_add" style="margin-top:8px;width:100%;font-weight:700">この入荷予定を追加</button>
+    <div class="hint">追加・変更はこの画面上（メモリ内）に保持されます。作業が終わったら右上の
+      <b>「JSON書き出し」</b>でファイルを保存し、リポジトリの <code>data/schedule.json</code> を差し替えて
+      <code>python3 tools/build.py</code> を実行 → Googleカレンダーに反映されます。</div>`;
+  $("#drawer").classList.add("on"); $("#backdrop").classList.add("on");
+  $("#st").onchange = e => { p.status = e.target.value; dirty = true; render(); openDrawer(id); };
+  $("#f_add").onclick = () => {
+    const sup = $("#f_sup").value.trim(), dt = $("#f_date").value;
+    if (!sup || !dt){ alert("仕入先と入荷予定日は必須です"); return; }
+    p.procurements = p.procurements || [];
+    p.procurements.push({supplier:sup, arrival_date:dt, unit:$("#f_unit").value,
+      quantity: $("#f_qty").value===""?null:Number($("#f_qty").value),
+      unit_cost: $("#f_cost").value===""?null:Number($("#f_cost").value),
+      status: $("#f_st").value, note: $("#f_note").value.trim()});
+    if (p.status === "情報収集") p.status = "発注検討";
+    dirty = true; render(); openDrawer(id);
+  };
+  $("#dbody").querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    p.procurements.splice(Number(b.dataset.del), 1); dirty = true; render(); openDrawer(id);
+  });
+}
+function closeDrawer(){ $("#drawer").classList.remove("on"); $("#backdrop").classList.remove("on"); openId = null; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+/* ---------- export ---------- */
+$("#export").onclick = () => {
+  const sup = new Set();
+  D.products.forEach(p => (p.procurements||[]).forEach(pr => pr.supplier && sup.add(pr.supplier)));
+  D.meta.suppliers = [...sup].sort();
+  const blob = new Blob([JSON.stringify(D, null, 2) + "\n"], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "schedule.json"; a.click();
+  URL.revokeObjectURL(a.href); dirty = false;
+};
+window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- boot ---------- */
+$("#tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  view = b.dataset.v;
+  [...$("#tabs").children].forEach(x => x.classList.toggle("on", x === b));
+  render();
+};
+$("#q").oninput = e => { query = e.target.value; render(); };
+function render(){
+  renderKpis();
+  if (view === "board") renderBoard();
+  else if (view === "cal") renderCal();
+  else if (view === "list") renderList();
+  else renderProc();
+}
+$("#updated").textContent = "データ更新日 " + D.meta.updated_at + "／商品 " + D.products.length + "件";
+renderChips(); render();
+</script>
+</body>
+</html>

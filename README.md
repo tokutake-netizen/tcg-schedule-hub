@@ -1,0 +1,114 @@
+# TCG 発売・再販・入荷スケジュール共有ツール
+
+カードゲーム（TCG）商品の **発売日・再販日** に加えて、法人卸で発生する **正規発売日より前の入荷（仕入）予定** までを一元管理し、
+**Googleカレンダーへの記帳** と **社内共有ビュアー** をワンソースで回すためのツールです。
+
+- 📋 **ビュアー（GitHub Pages）** … カンバンボード／カレンダー／一覧／入荷集計の4ビュー
+- 📅 **Googleカレンダー連携** … 発売・再販・入荷を終日予定として登録（ICS購読 or 直接登録）
+- 🗂 **シングルソース** … すべて `data/schedule.json` が正。CSVからの一括取り込みにも対応
+
+---
+
+## 1. ディレクトリ構成
+
+```
+data/schedule.json              ← ★ 唯一の正データ（これを編集する）
+docs/index.html                 ← ビュアー本体（GitHub Pages で公開）
+docs/data.js                    ← 自動生成（ビュアーが読む）
+docs/tcg-schedule.ics           ← 自動生成（Googleカレンダーが購読する）
+tools/build.py                  ← data.js と .ics を生成＋バリデーション
+tools/import_csv.py             ← CSVから一括取り込み
+templates/入荷予定_テンプレート.csv
+templates/商品_テンプレート.csv
+build/calendar_plan.json        ← 自動生成（カレンダー登録用の中間データ）
+```
+
+## 2. 毎回の運用フロー
+
+```
+① 情報を追加・修正
+     ├─ ビュアー上で入力 →「JSON書き出し」→ data/schedule.json を差し替え
+     ├─ CSVで一括 → python3 tools/import_csv.py 入荷予定.csv
+     └─ 直接 data/schedule.json を編集
+
+② python3 tools/build.py     ← バリデーション＋ docs/ の再生成
+
+③ git add -A && git commit -m "update" && git push
+     └─ GitHub Pages のビュアーと ICS が自動更新 → 社内全員に反映
+```
+
+## 3. Googleカレンダーへの取り込み（推奨：ICS購読）
+
+一度設定すれば **以後は push するだけで全員のカレンダーが自動更新** されます。
+
+1. Googleカレンダー左メニューの「他のカレンダー」→ **＋ → URLで追加**
+2. 次のURLを貼り付け（下記はこのリポジトリの場合）
+
+   ```
+   https://tokutake-netizen.github.io/tcg-schedule-hub/tcg-schedule.ics
+   ```
+
+3. 追加後、そのカレンダーを社内メンバーに共有（設定 → 特定のユーザーとの共有）
+
+> Google側の取り込み間隔は数時間〜1日程度です。即時反映が必要な予定は手動で追加してください。
+
+**直接登録したい場合**は `build/calendar_plan.json` に登録用データ（終日イベント）が出力されるので、
+これを Google Calendar API / Apps Script / Claude 経由でそのまま登録できます。
+
+## 4. データの書き方
+
+### 商品（発売・再販）
+
+| フィールド | 説明 |
+|---|---|
+| `id` | 一意のID（英数字とハイフン） |
+| `title_key` | `meta.titles` のキー（`pokemon` / `yugioh` / `onepiece` / `mtg` …） |
+| `product_name` | 商品名 |
+| `category` | 拡張パック／構築済みデッキ／サプライ など |
+| `release_date` | `YYYY-MM-DD`（正規発売日） |
+| `date_precision` | `day`＝確定 / `month`＝月内・日未定 / `tbd`＝未定（仮置き） |
+| `event_type` | `release`＝新発売 / `restock`＝再販・再出荷 |
+| `msrp` | 希望小売価格 |
+| `source_url` | 出典（公式ページ推奨） |
+| `confidence` | `high`＝公式一次情報 / `medium`＝要確認 / `low`＝未確定情報 |
+| `status` | 情報収集／発注検討／発注済／入荷待ち／入荷済／発売済 |
+
+### 入荷（仕入）予定 — `procurements[]`
+
+| フィールド | 説明 |
+|---|---|
+| `supplier` | 仕入先（どこで） |
+| `arrival_date` | 入荷予定日（いつ）※発売日より前が通常 |
+| `unit` / `quantity` | 単位（BOX / CT / 個 …）と数量 |
+| `unit_cost` | 仕入単価（円・数値のみ／いくらで） |
+| `status` | 打診中／見積待ち／発注済／確定／入荷済／見送り |
+| `note` | 備考（例: 1CT=24BOX、着荷後即検品） |
+
+ビュアーの「入荷」タブで **発売日との前倒し日数・仕入額・仕入先別合計** が自動集計されます。
+
+## 5. CSVで一括入力
+
+```bash
+# 入荷予定
+cp templates/入荷予定_テンプレート.csv 入荷予定.csv   # 編集してから
+python3 tools/import_csv.py 入荷予定.csv
+
+# 商品（再販情報の追加など）
+python3 tools/import_csv.py 商品.csv
+
+python3 tools/build.py
+```
+
+Excel / Googleスプレッドシートで編集したものをそのまま読み込めます（UTF-8・Shift_JIS 両対応）。
+
+## 6. 注意（データの確度について）
+
+- 収録データは各メーカー公式サイトの一次情報を優先して収集していますが、
+  `confidence: medium / low` および `date_precision: month / tbd` の項目は **発注前に必ず一次情報で再確認** してください。
+- 調査時点（2026-08-15）で、**公式に日付付きで告知された「再販」は0件** でした。
+  ポケカ・ワンピカードの再供給は抽選販売や随時入荷の形で行われるため、
+  再販枠は問屋からの連絡ベースで手入力する運用を想定しています。
+
+## ライセンス
+
+社内利用を想定した MIT ライセンスです。収録している商品情報の権利は各権利者に帰属します。

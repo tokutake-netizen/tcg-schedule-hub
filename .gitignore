@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# ローカル作業用のCSV（仕入価格などを含む可能性があるため）
+/入荷予定.csv
+/商品.csv
+/*.local.csv

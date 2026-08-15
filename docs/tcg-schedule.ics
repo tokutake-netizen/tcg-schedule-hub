@@ -1,0 +1,745 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//tcg-schedule-hub//JP//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:カードゲーム 発売・再販・入荷スケジュール
+X-WR-TIMEZONE:Asia/Tokyo
+BEGIN:VEVENT
+UID:release-ygorush-kp26@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260822
+DTEND;VALUE=DATE:20260823
+SUMMARY:【ラッシュ/発売】君臨のヘッドライナー
+DESCRIPTION:【発売】君臨のヘッドライナー\nタイトル: 遊
+ 戯王ラッシュデュエル\n種別: 基本パック\n希望小売価
+ 格: 1パック 税込198円 / 1BOX 30パック\n情報の確度: high\n
+ 備考: 全70種。PREMIUM BLACK Ver.のオーバーラッシュレア
+ あり。\n出典: https://www.konami.com/yugioh/rushduel/products/kp26/
+ \nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-sleeve16@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260822
+DTEND;VALUE=DATE:20260823
+SUMMARY:【ワンピ/発売】オフィシャルカードスリーブ 16
+DESCRIPTION:【発売】オフィシャルカードスリーブ 16\nタ
+ イトル: ONE PIECEカードゲーム\n種別: サプライ\n希望小
+ 売価格: 税込990円\n情報の確度: high\n備考: OP-17と同日
+ 。\n出典: https://www.onepiece-cardgame.com/products/sleeve042.html\n
+ ステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-op17@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260822
+DTEND;VALUE=DATE:20260823
+SUMMARY:【ワンピ/発売】ブースターパック 世界最強の戦
+ 士【OP-17】
+DESCRIPTION:【発売】ブースターパック 世界最強の戦士【
+ OP-17】\nタイトル: ONE PIECEカードゲーム\n種別: ブース
+ ターパック\n希望小売価格: 1パック 税込240円 / 1BOX 24
+ パック\n情報の確度: high\n備考: 4周年弾。本弾よりパ
+ ック価格 220円→240円に改定。テーマは「エルバフ」
+ 「四皇」。\n出典: https://www.onepiece-cardgame.com/products/op17
+ .html\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ua-56bt-gurren@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:【ユニアリ/発売】ブースターパック 天元突破グ
+ レンラガン【UA56BT】
+DESCRIPTION:【発売】ブースターパック 天元突破グレンラ
+ ガン【UA56BT】\nタイトル: UNION ARENA\n種別: ブースター
+ パック\n希望小売価格: 1パック 税込385円\n情報の確度:
+  high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\nス
+ テータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-26lp@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+SUMMARY:【遊戯王/発売】LIMITED PACK WORLD CHAMPIONSHIP 2026
+DESCRIPTION:【発売】LIMITED PACK WORLD CHAMPIONSHIP 2026\nタイト
+ ル: 遊戯王OCG\n種別: スペシャルパック\n希望小売価格:
+  1パック 税込396円\n情報の確度: high\n備考: オフィシャ
+ ルトーナメントストア(OTS)限定商品。特別イラスト「
+ 死者蘇生」収録。\n出典: https://www.yugioh-card.com/japan/prod
+ ucts/26lp/\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-cardcase005@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+SUMMARY:【ワンピ/発売】BASE SHOPカードケース vol.1 -ボア
+ ・ハンコック-
+DESCRIPTION:【発売】BASE SHOPカードケース vol.1 -ボア・ハ
+ ンコック-\nタイトル: ONE PIECEカードゲーム\n種別: サプ
+ ライ\n希望小売価格: 税込2\,970円\n情報の確度: high\n備
+ 考: ONE PIECE BASE SHOP限定。一般卸なし。\n出典: https://www
+ .onepiece-cardgame.com/products/cardcase005.html\nステータス: 情
+ 報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-dbgv@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+SUMMARY:【遊戯王/発売】デッキビルドパック グロリアス
+ ・ヴィクターズ
+DESCRIPTION:【発売】デッキビルドパック グロリアス・ヴ
+ ィクターズ\nタイトル: 遊戯王OCG\n種別: 基本パック\n
+ 希望小売価格: 1パック 税込198円\n情報の確度: high\n備
+ 考: 全45種。新テーマ「セネト」等3テーマ収録。\n出
+ 典: https://www.yugioh-card.com/japan/products/dbgv/\nステータス: 
+ 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ua-bleach-vol3@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:【ユニアリ/発売】ブースターパック BLEACH 千年
+ 血戦篇 Vol.3 ＋ アドバンスドデッキ
+DESCRIPTION:【発売】ブースターパック BLEACH 千年血戦篇 V
+ ol.3 ＋ アドバンスドデッキ\nタイトル: UNION ARENA\n種別:
+  ブースターパック／構築済みデッキ\n希望小売価格: B
+ P 1パック 税込385円 / ADデッキ 税込2\,640円\n情報の確度
+ : high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\n
+ ステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dbfw-fb11@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:【DBFW/発売】ブースターパック BRIGHTNESS OF HOPE [FB1
+ 1] ※要確認
+DESCRIPTION:【発売】ブースターパック BRIGHTNESS OF HOPE [FB11
+ ]\nタイトル: ドラゴンボールSCG フュージョンワールド
+ \n種別: ブースターパック\n希望小売価格: 1パック 税
+ 込240円 / 1BOX(24パック) 税込5\,760円\n情報の確度: medium\n
+ 備考: FB11より価格改定（220円→240円）。\n出典: https://
+ www.dbs-cardgame.com/fw/ja/products/\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-vg-persona30@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:【ヴァンガ/発売】タイトルブースタープレミア
+ ム「ペルソナ 30th Anniversary」 ※要確認
+DESCRIPTION:【発売】タイトルブースタープレミアム「ペ
+ ルソナ 30th Anniversary」\nタイトル: カードファイト!! ヴ
+ ァンガード\n種別: ブースターパック\n希望小売価格: 1
+ BOX 税込5\,500円\n情報の確度: medium\n出典: https://bushiroad-
+ store.com/collections/cf-vanguard-tcg_bp\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-pkm-futuristic-box@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260916
+DTEND;VALUE=DATE:20260917
+SUMMARY:【ポケカ/発売】MEGA 30th CELEBRATION FUTURISTIC BOX
+DESCRIPTION:【発売】MEGA 30th CELEBRATION FUTURISTIC BOX\nタイト
+ ル: ポケモンカードゲーム\n種別: プレミアムBOX\n希望
+ 小売価格: 税込27\,500円\n情報の確度: high\n備考: ポケモ
+ ンセンターオンライン中心の抽選販売。一般流通枠は
+ 限定的。\n出典: https://www.30th.pokemon-card.com/product/furbox\n
+ ステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-pkm-mf-premium-deck@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260916
+DTEND;VALUE=DATE:20260917
+SUMMARY:【ポケカ/発売】MEGA 30th CELEBRATION プレミアムデッ
+ キセット エーフィ・ブラッキー
+DESCRIPTION:【発売】MEGA 30th CELEBRATION プレミアムデッキセ
+ ット エーフィ・ブラッキー\nタイトル: ポケモンカー
+ ドゲーム\n種別: 構築済みデッキ\n希望小売価格: 税込6
+ \,200円\n情報の確度: high\n備考: 60枚デッキ2個、プレイ
+ マット、ブリキ製ダブルデッキケース等同梱。\n出典:
+  https://www.30th.pokemon-card.com/product/mf\nステータス: 情報
+ 収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-pkm-m6a@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260916
+DTEND;VALUE=DATE:20260917
+SUMMARY:【ポケカ/発売】MEGA 拡張パック「30th CELEBRATION」(
+ M6a)
+DESCRIPTION:【発売】MEGA 拡張パック「30th CELEBRATION」(M6a)\n
+ タイトル: ポケモンカードゲーム\n種別: 拡張パック\n
+ 希望小売価格: 1パック 税込360円 / 1BOX(20パック) 税込7\
+ ,200円\n情報の確度: high\n備考: 30周年記念・世界同時発
+ 売。全カードキラ仕様、新レアリティFUR収録。\n出典:
+  https://www.30th.pokemon-card.com/product/m6a\nステータス: 情報
+ 収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dm-26rp3@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:【デュエマ/発売】DM26-RP3 逆札篇 第3弾 勝敵！逆
+ 転おこせ鬼の∞ディスペクター!!
+DESCRIPTION:【発売】DM26-RP3 逆札篇 第3弾 勝敵！逆転おこ
+ せ鬼の∞ディスペクター!!\nタイトル: デュエル・マス
+ ターズ\n種別: 拡張パック\n希望小売価格: 1パック 税
+ 込200円 / 1BOX(30パック) 税込6\,000円\n情報の確度: high\n
+ 出典: https://dm.takaratomy.co.jp/product/dm26rp3/\nステータス: 
+ 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-sleeve-2026-09@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:【遊戯王/発売】デュエリストカードプロテクタ
+ ー 共通面 ゴールド／シルバー（ホログラムVer.）・ラ
+ ージクリア
+DESCRIPTION:【発売】デュエリストカードプロテクター 共
+ 通面 ゴールド／シルバー（ホログラムVer.）・ラージ
+ クリア\nタイトル: 遊戯王OCG\n種別: サプライ\n希望小
+ 売価格: 各 税込770円（70枚入）\n情報の確度: high\n備考
+ : 3SKU同日。内面が黒に仕様変更。OCG／ラッシュ共用。
+ \n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2593\nス
+ テータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ua-madoka-exedra@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260926
+SUMMARY:【ユニアリ/発売】ブースターパック 魔法少女ま
+ どか☆マギカ Magia Exedra
+DESCRIPTION:【発売】ブースターパック 魔法少女まどか☆
+ マギカ Magia Exedra\nタイトル: UNION ARENA\n種別: ブースタ
+ ーパック\n希望小売価格: 1パック 税込385円\n情報の確
+ 度: high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\
+ nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-yac1@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+SUMMARY:【遊戯王/発売】遊☆戯☆王 ORIGINAL ARTWORK COLLECTION
+DESCRIPTION:【発売】遊☆戯☆王 ORIGINAL ARTWORK COLLECTION\nタ
+ イトル: 遊戯王OCG\n種別: スペシャルパック\n希望小売
+ 価格: 1パック 税込396円 / 1BOX 15パック\n情報の確度: hig
+ h\n備考: 全100種。MANGA-STYLE／グランドマスターレア／
+ プリズマティックシークレットレア収録。需要高。\n
+ 出典: https://www.yugioh-card.com/japan/products/yac1/\nステータ
+ ス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-mtg-reality-fracture@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261003
+SUMMARY:【MTG/発売】『リアリティ・フラクチャー』（プ
+ レイ／コレクター・ブースター、統率者デッキ、バン
+ ドル）
+DESCRIPTION:【発売】『リアリティ・フラクチャー』（プ
+ レイ／コレクター・ブースター、統率者デッキ、バン
+ ドル）\nタイトル: マジック：ザ・ギャザリング\n種別
+ : セット一式\n希望小売価格: オープン価格\n情報の確
+ 度: high\n備考: 日本語版あり。プレイB 1BOX30パック／コ
+ レクターB 1BOX12パック。Secret Lair Bundleは10/23（英語版
+ のみ）。\n出典: https://mtg-jp.com/products/0000311/\nステータ
+ ス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-sve-over-the-calamity@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261003
+SUMMARY:【シャドバE/発売】ブースターパック「Over the Cal
+ amity／オーバー・ザ・カラミティ」
+DESCRIPTION:【発売】ブースターパック「Over the Calamity／
+ オーバー・ザ・カラミティ」\nタイトル: Shadowverse EVOLV
+ E\n種別: ブースターパック\n希望小売価格: 1パック 税
+ 込440円 / 1BOX 税込5\,280円\n情報の確度: high\n出典: https:/
+ /shadowverse-evolve.com/news/post-538\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-flame-event@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:【ワンピ/発売】メラメラの実 争奪戦 会場物販
+ （PCCメラメラED／プレイマット＆カードセット／スリ
+ ーブ／ストレージ） ※要確認
+DESCRIPTION:【発売】メラメラの実 争奪戦 会場物販（PCC
+ メラメラED／プレイマット＆カードセット／スリーブ
+ ／ストレージ）\nタイトル: ONE PIECEカードゲーム\n種別
+ : イベント限定\n希望小売価格: 税込660円〜4\,730円\n情
+ 報の確度: medium\n備考: 2026/10/3(土)〜10/4(日) 幕張メッセ
+ 3-6ホール。会場限定のため仕入不可、相場影響のみ要
+ 注視。\n出典: https://cp.onepiece-cardgame.com/flame-flame-fruit\n
+ ステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-vg-dz-bt17@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261010
+SUMMARY:【ヴァンガ/発売】ブースターパック「運命星戦
+ 」【VG-DZ-BT17】 ※要確認
+DESCRIPTION:【発売】ブースターパック「運命星戦」【VG-D
+ Z-BT17】\nタイトル: カードファイト!! ヴァンガード\n種
+ 別: ブースターパック\n希望小売価格: 1パック 税込385
+ 円 / 1BOX(16パック) 税込6\,160円\n情報の確度: medium\n出典
+ : https://bushiroad-store.com/collections/cf-vanguard-tcg_bp\nステー
+ タス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygorush-cross-art@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:【ラッシュ/発売】CROSS ART COLLECTION
+DESCRIPTION:【発売】CROSS ART COLLECTION\nタイトル: 遊戯王ラ
+ ッシュデュエル\n種別: スペシャルパック\n希望小売価
+ 格: 1パック 税込396円 / 1BOX 15パック\n情報の確度: high\n
+ 備考: 全86種。全カードがスーパーレア以上。\n出典: h
+ ttps://www.konami.com/yugioh/rushduel/products/\nステータス: 情報
+ 収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-pkm-cardset-9set@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261016
+DTEND;VALUE=DATE:20261017
+SUMMARY:【ポケカ/発売】MEGA 30th CELEBRATION カードセット 
+ 全9種（御三家シリーズ）
+DESCRIPTION:【発売】MEGA 30th CELEBRATION カードセット 全9種
+ （御三家シリーズ）\nタイトル: ポケモンカードゲー
+ ム\n種別: プロモ同梱セット\n希望小売価格: 各 税込1\,
+ 200円 / 9種セット 税込10\,800円\n情報の確度: high\n備考: 
+ フシギダネ・ヒトカゲ・ゼニガメ／チコリータ・ヒノ
+ アラシ・ワニノコ／キモリ・アチャモ・ミズゴロウ／
+ ナエトル・ヒコザル・ポッチャマ／ツタージャ・ポカ
+ ブ・ミジュマル／ハリマロン・フォッコ・ケロマツ／
+ モクロー・ニャビー・アシマリ／サルノリ・ヒバニー
+ ・メッソン／ニャオハ・ホゲータ・クワッス の全9SKU
+ 。POは9種一括の想定。\n出典: https://www.30th.pokemon-card.co
+ m/product/cardset\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ua-57bt-steinsgate@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261016
+DTEND;VALUE=DATE:20261017
+SUMMARY:【ユニアリ/発売】ブースターパック シュタイン
+ ズ・ゲート【UA57BT】
+DESCRIPTION:【発売】ブースターパック シュタインズ・ゲ
+ ート【UA57BT】\nタイトル: UNION ARENA\n種別: ブースター
+ パック\n希望小売価格: 1パック 税込385円 / 1BOX(16パッ
+ ク) 税込6\,160円\n情報の確度: high\n出典: https://www.unionar
+ ena-tcg.com/jp/products/index.php\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dm-26ex4@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:【デュエマ/発売】DM26-EX4 切札不滅!! デュエキン
+ グ FOREVER 2026 ※要確認
+DESCRIPTION:【発売】DM26-EX4 切札不滅!! デュエキング FOREVE
+ R 2026\nタイトル: デュエル・マスターズ\n種別: 拡張パ
+ ック\n希望小売価格: 未発表\n情報の確度: medium\n備考: 
+ 公式X(@t2duema)で10/17(土)発売と告知。価格未発表。同日
+ にラバープレイマット2種（各税込3\,960円）。デュエ
+ キングは毎年需要大。\n出典: https://dm.takaratomy.co.jp/prod
+ uct/\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ua-rezero-vol2@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:【ユニアリ/発売】ブースターパック Re:ゼロから
+ 始める異世界生活 Vol.2
+DESCRIPTION:【発売】ブースターパック Re:ゼロから始める
+ 異世界生活 Vol.2\nタイトル: UNION ARENA\n種別: ブースタ
+ ーパック\n希望小売価格: 1パック 税込385円\n情報の確
+ 度: high\n出典: https://www.unionarena-tcg.com/jp/products/index.php\
+ nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dm-kamiart-03@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:【デュエマ/発売】神アート極-03 #日々是ニイカ 
+ ～The Days\, Never LOST～ ※要確認
+DESCRIPTION:【発売】神アート極-03 #日々是ニイカ ～The Day
+ s\, Never LOST～\nタイトル: デュエル・マスターズ\n種別:
+  コレクション商品\n希望小売価格: 税込6\,600円\n情報
+ の確度: medium\n備考: 公式一次ページ未確認。要裏取り
+ 。\n出典: https://dm.takaratomy.co.jp/product/\nステータス: 情
+ 報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-eb05@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:【ワンピ/発売】エクストラブースター ONE PIECE He
+ roines Edition vol.2【EB-05】（月内・日付未確定） ※要確
+ 認
+DESCRIPTION:【発売】エクストラブースター ONE PIECE Heroines
+  Edition vol.2【EB-05】\nタイトル: ONE PIECEカードゲーム\n
+ 種別: ブースターパック\n希望小売価格: 1パック 税込2
+ 40円\n情報の確度: medium（月内・日付未確定）\n備考: 
+ 公式表記は「2026.10」。10/31とする二次情報あり。日付
+ は要確認（月末を仮置き）。\n出典: https://www.onepiece-ca
+ rdgame.com/products/eb05.html\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-cg2142@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:【遊戯王/発売】IMMORTAL PHOENIX
+DESCRIPTION:【発売】IMMORTAL PHOENIX\nタイトル: 遊戯王OCG\n種
+ 別: 基本パック\n希望小売価格: 1パック 税込198円 / 1BOX
+ (30パック) 約5\,940円\n情報の確度: high\n備考: 2026年度第
+ 3弾。初回生産分にBOX購入特典「+1 ボーナスパック」
+ 付属。初回確保が重要。\n出典: https://www.yugioh-card.com/j
+ apan/products/include/information.php?id=cg2142\nステータス: 情報
+ 収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-chronicles-sleeve@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:【遊戯王/発売】デュエリストカードプロテクタ
+ ー THE CHRONICLES 罪宝狩りの悪魔（仮） ※要確認
+DESCRIPTION:【発売】デュエリストカードプロテクター THE
+  CHRONICLES 罪宝狩りの悪魔（仮）\nタイトル: 遊戯王OCG\n
+ 種別: サプライ\n希望小売価格: 税込990円（100枚入）\n
+ 情報の確度: medium\n備考: OTS限定。商品名は発表時点で
+ 仮称。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2
+ 560\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-oa-duelset@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:【遊戯王/発売】遊☆戯☆王 ORIGINAL ARTWORK DUEL SET
+ （遊戯編／城之内編／海馬編）（月内・日付未確定）
+  ※要確認
+DESCRIPTION:【発売】遊☆戯☆王 ORIGINAL ARTWORK DUEL SET（遊
+ 戯編／城之内編／海馬編）\nタイトル: 遊戯王OCG\n種別
+ : 受注生産セット\n希望小売価格: 各 税込4\,950円\n情報
+ の確度: medium（月内・日付未確定）\n備考: 公式表記は
+ 「2026年10月」。コナミスタイル・サテライトショップ
+ 限定の受注生産のため一般卸なし。日付は月末を仮置
+ き。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2533
+ \nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dm-collab-plays@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:【デュエマ/発売】デュエマプレイス・コラボパ
+ ック「電脳対戦 WAR OF PLAY'S」 ※要確認
+DESCRIPTION:【発売】デュエマプレイス・コラボパック「
+ 電脳対戦 WAR OF PLAY'S」\nタイトル: デュエル・マスター
+ ズ\n種別: コラボパック\n希望小売価格: 未発表\n情報
+ の確度: medium\n備考: 2026/7/27公式生配信で発表。\n出典:
+  https://dm.takaratomy.co.jp/product/\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygorush-jointech@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:【ラッシュ/発売】情熱のジョインテック（仮）
+DESCRIPTION:【発売】情熱のジョインテック（仮）\nタイ
+ トル: 遊戯王ラッシュデュエル\n種別: 基本パック\n希
+ 望小売価格: 1パック 税込198円 / 1BOX 30パック\n情報の
+ 確度: high\n備考: 全70種。\n出典: https://yu-gi-oh.jp/news_deta
+ il.php?page=details&id=2568\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-mtg-star-trek@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+SUMMARY:【MTG/発売】『マジック：ザ・ギャザリング｜ス
+ ター・トレック』（各ブースター、統率者デッキ4種 
+ ほか）
+DESCRIPTION:【発売】『マジック：ザ・ギャザリング｜ス
+ ター・トレック』（各ブースター、統率者デッキ4種 
+ ほか）\nタイトル: マジック：ザ・ギャザリング\n種別
+ : セット一式\n希望小売価格: オープン価格\n情報の確
+ 度: high\n備考: ユニバースビヨンド。日本語版あり。
+ 統率者デッキは惑星連邦宇宙艦隊／上陸班／クリンゴ
+ ンの激情／我々はボーグ の4種。\n出典: https://mtg-jp.com
+ /reading/publicity/0039603/\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-vg-stride-deck-premium@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:【ヴァンガ/発売】ストライドデッキセット アー
+ シャ PREMIUM ／ アルトマイル PREMIUM ※要確認
+DESCRIPTION:【発売】ストライドデッキセット アーシャ PR
+ EMIUM ／ アルトマイル PREMIUM\nタイトル: カードファイ
+ ト!! ヴァンガード\n種別: 構築済みデッキ\n希望小売価
+ 格: 各 税込20\,900円\n情報の確度: medium\n備考: ブシロー
+ ド公式ストア限定。一般卸なし。\n出典: https://bushiroad
+ -store.com/collections/cf-vanguard\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dm-dream-bolmeteus@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:【デュエマ/発売】ドリーム英雄譚デッキ ボルメ
+ テウスの書 ※要確認
+DESCRIPTION:【発売】ドリーム英雄譚デッキ ボルメテウス
+ の書\nタイトル: デュエル・マスターズ\n種別: 構築済
+ みデッキ\n希望小売価格: 未発表\n情報の確度: medium\n
+ 備考: 公式Xで11/21(土)発売と告知。価格未発表。\n出典
+ : https://dm.takaratomy.co.jp/product/\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-revolution-booster@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:【遊戯王/発売】REVOLUTION BOOSTER －方界・マリンセ
+ ス・ゴーストリック－（仮）
+DESCRIPTION:【発売】REVOLUTION BOOSTER －方界・マリンセス・
+ ゴーストリック－（仮）\nタイトル: 遊戯王OCG\n種別: 
+ 基本パック\n希望小売価格: 1パック 税込264円 / 1BOX 15
+ パック\n情報の確度: high\n備考: 3テーマに各7種の新規
+ ＋再録。キーカードはオーバーフレーム仕様。\n出典:
+  https://yu-gi-oh.jp/news_detail.php?page=details&id=2587\nステータ
+ ス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-sve-granblue@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:【シャドバE/発売】コラボパック「グランブルー
+ ファンタジー」
+DESCRIPTION:【発売】コラボパック「グランブルーファン
+ タジー」\nタイトル: Shadowverse EVOLVE\n種別: コラボパッ
+ ク\n希望小売価格: 1パック 税込440円\n情報の確度: high\
+ n出典: https://shadowverse-evolve.com/products/\nステータス: 情
+ 報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ua-1127@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:【ユニアリ/発売】ブースターパック D.Gray-man ／
+ 〈物語〉シリーズ Vol.2
+DESCRIPTION:【発売】ブースターパック D.Gray-man ／〈物語
+ 〉シリーズ Vol.2\nタイトル: UNION ARENA\n種別: ブースタ
+ ーパック\n希望小売価格: 各 1パック 税込385円\n情報の
+ 確度: high\n備考: 2タイトル同日発売。\n出典: https://www.
+ unionarena-tcg.com/jp/products/index.php\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-op18@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:【ワンピ/発売】ブースターパック【OP-18】（名
+ 称未発表）（日付未定・仮） ※未確定情報
+DESCRIPTION:【発売】ブースターパック【OP-18】（名称未
+ 発表）\nタイトル: ONE PIECEカードゲーム\n種別: ブース
+ ターパック\n希望小売価格: 未発表\n情報の確度: low（
+ 日付未定・仮）\n備考: 公式未発表。小売の予定表に
+ 「2026年11月」とあるのみ。日付は仮置き、公式発表後
+ に要更新。\n出典: https://www.onepiece-cardgame.com/products/?vie
+ w=normal\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ygo-chronicles-deck-dx@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:【遊戯王/発売】THE CHRONICLES DECK DX マギストス（
+ 仮）
+DESCRIPTION:【発売】THE CHRONICLES DECK DX マギストス（仮）\n
+ タイトル: 遊戯王OCG\n種別: 構築済みデッキ\n希望小売
+ 価格: 税込1\,980円\n情報の確度: high\n備考: デッキ55枚
+ ＋強化パック5枚、アクリル製パワーカウンター等同
+ 梱。\n出典: https://yu-gi-oh.jp/news_detail.php?page=details&id=2588
+ \nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-ua-umamusume@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:【ユニアリ/発売】ブースターパック／スタート
+ デッキ ウマ娘 プリティーダービー ＋ NEW CARD SELECTION 
+ 僕のヒーローアカデミア
+DESCRIPTION:【発売】ブースターパック／スタートデッキ 
+ ウマ娘 プリティーダービー ＋ NEW CARD SELECTION 僕のヒ
+ ーローアカデミア\nタイトル: UNION ARENA\n種別: ブース
+ ターパック／スタートデッキ\n希望小売価格: BP 税込38
+ 5円 / スタートデッキ 税込1\,650円 / NCS 税込2\,640円\n情
+ 報の確度: high\n備考: ウマ娘は需要大の想定。早期発
+ 注推奨。\n出典: https://www.unionarena-tcg.com/jp/products/index.p
+ hp\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-magazine-021@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:【ワンピ/発売】ONE PIECE magazine 特集ヒロインズ 02
+ 1 カード付き同梱版
+DESCRIPTION:【発売】ONE PIECE magazine 特集ヒロインズ 021 カ
+ ード付き同梱版\nタイトル: ONE PIECEカードゲーム\n種別
+ : 書籍同梱プロモ\n希望小売価格: 税込1\,760円\n情報の
+ 確度: high\n備考: 当初2026/9/4予定だったが注文超過によ
+ り12/11へ発売延期。書籍流通のため入荷ルートが別。\
+ n出典: https://one-piece.com/news/81107/index.html\nステータス: 
+ 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dbfw-fb12@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:【DBFW/発売】ブースターパック REACH THE GOD [FB12] 
+ ＋ スタートデッキ FS13／FS14 ※要確認
+DESCRIPTION:【発売】ブースターパック REACH THE GOD [FB12] ＋
+  スタートデッキ FS13／FS14\nタイトル: ドラゴンボールS
+ CG フュージョンワールド\n種別: ブースターパック／
+ スタートデッキ\n希望小売価格: FB12 1パック 税込240円 
+ / FS14 税込1\,650円\n情報の確度: medium\n備考: FB12は全123
+ 種。スタートデッキ「サイヤ人の王子」「地球育ちの
+ サイヤ人」同日。\n出典: https://www.dbs-cardgame.com/fw/ja/pro
+ ducts/\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-dm-26rp4@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:【デュエマ/発売】DM26-RP4 逆札篇 第4弾「邪神VS邪
+ 神Ⅲ ～ピース・オブ・ジ・アビス～」 ※要確認
+DESCRIPTION:【発売】DM26-RP4 逆札篇 第4弾「邪神VS邪神Ⅲ 
+ ～ピース・オブ・ジ・アビス～」\nタイトル: デュエ
+ ル・マスターズ\n種別: 拡張パック\n希望小売価格: 未
+ 発表\n情報の確度: medium\n備考: 商品名は公式発表済み
+ 。日付は二次情報が12/19で一致するが公式商品ページ
+ 未公開。\n出典: https://dm.takaratomy.co.jp/product/\nステータ
+ ス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-mtg-nauctis@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:【MTG/発売】『ノークティス：深淵の水府』
+DESCRIPTION:【発売】『ノークティス：深淵の水府』\nタ
+ イトル: マジック：ザ・ギャザリング\n種別: セット一
+ 式\n希望小売価格: オープン価格\n情報の確度: high\n備
+ 考: 2027年スタンダードセット第1弾。日本語名は日本
+ 語報道ベース。\n出典: https://magic.wizards.com/en/news/announc
+ ements/everything-announced-for-the-magic-multiverse-in-2027\nステー
+ タス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-op-4th-anniv-set@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:【ワンピ/発売】ONE PIECE カードゲーム 4th ANNIVERSAR
+ Y SET（月内・日付未確定） ※要確認
+DESCRIPTION:【発売】ONE PIECE カードゲーム 4th ANNIVERSARY SET\
+ nタイトル: ONE PIECEカードゲーム\n種別: アニバーサリ
+ ーセット\n希望小売価格: 税込18\,700円\n情報の確度: med
+ ium（月内・日付未確定）\n備考: プレミアムバンダイ
+ 抽選（申込 2026/8/3〜9/2、当選発表9月上旬、お届け2027
+ 年2月）。おひとり様1個。\n出典: https://animeanime.jp/artic
+ le/2026/08/09/101876.html\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:release-mtg-kamigawa-titanbreach@tcg-schedule-hub
+DTSTAMP:20260815T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:【MTG/発売】『神河：巨獣侵攻』
+DESCRIPTION:【発売】『神河：巨獣侵攻』\nタイトル: マジ
+ ック：ザ・ギャザリング\n種別: セット一式\n希望小売
+ 価格: オープン価格\n情報の確度: high\n備考: 2027年スタ
+ ンダードセット第2弾。日本市場では需要大の想定。\n
+ 出典: https://magic.wizards.com/en/news/announcements/everything-annou
+ nced-for-the-magic-multiverse-in-2027\nステータス: 情報収集
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

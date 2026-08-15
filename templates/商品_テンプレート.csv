@@ -1,0 +1,2 @@
+id,title_key,product_name,category,release_date,date_precision,event_type,msrp,source_url,confidence,note,status
+pkm-sample-restock,pokemon,〇〇 再販分,拡張パック,2026-12-05,day,restock,1パック 税込360円,https://www.pokemon-card.com/,medium,問屋からの再出荷連絡ベース,情報収集

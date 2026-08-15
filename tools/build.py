@@ -64,7 +64,8 @@ def validate(data):
                 errors.append("%s: supplier(仕入先) がありません" % tag)
             if not DATE_RE.match(pr.get("arrival_date") or ""):
                 errors.append("%s: arrival_date が YYYY-MM-DD ではありません: %r" % (tag, pr.get("arrival_date")))
-            if pr.get("arrival_date") and p.get("release_date") and pr["arrival_date"] > p["release_date"]:
+            if (not p.get("archived") and pr.get("arrival_date") and p.get("release_date")
+                    and pr["arrival_date"] > p["release_date"]):
                 errors.append("%s: 入荷日が発売日より後です（要確認）" % tag)
     return errors
 
@@ -95,6 +96,36 @@ def fold(line):
     return "\r\n".join(out)
 
 
+def _arrival_event(p, pr, short):
+    qty = pr.get("quantity")
+    unit = pr.get("unit") or ""
+    cost = pr.get("unit_cost")
+    amount = None
+    if isinstance(cost, (int, float)) and isinstance(qty, (int, float)):
+        amount = int(round(cost * qty))
+    lines = [
+        "【入荷予定】%s" % p["product_name"],
+        "仕入先: %s" % pr["supplier"],
+        "入荷予定日: %s（正規発売日: %s）" % (pr["arrival_date"], p["release_date"]),
+        "数量: %s%s" % (qty if qty is not None else "未定", unit),
+        "仕入単価: %s" % ("%s円" % format(int(cost), ",") if isinstance(cost, (int, float)) else "未定"),
+        "想定仕入総額: %s" % ("%s円" % format(amount, ",") if amount is not None else "未定"),
+        "ステータス: %s" % (pr.get("status") or ""),
+    ]
+    if pr.get("note"):
+        lines.append("備考: %s" % pr["note"])
+    return {
+        "uid": "arrival-%s-%s@tcg-schedule-hub" % (
+            p["id"], hashlib.md5(("%s|%s" % (pr["supplier"], pr["arrival_date"])).encode("utf-8")).hexdigest()[:8]),
+        "product_id": p["id"],
+        "kind": "arrival",
+        "date": pr["arrival_date"],
+        "summary": "【%s/入荷】%s ＠%s" % (short, p["product_name"], pr["supplier"]),
+        "description": "\n".join(lines),
+        "location": pr["supplier"],
+    }
+
+
 def build_events(data):
     """カレンダー登録用イベント一覧を作る（発売/再販イベント＋入荷イベント）"""
     titles = {t["key"]: t for t in data["meta"]["titles"]}
@@ -102,6 +133,12 @@ def build_events(data):
     for p in data["products"]:
         t = titles.get(p["title_key"], {})
         short = t.get("short", p["title_key"])
+        # 過去商品（マスター用アーカイブ）は発売イベントをカレンダーに出さない。
+        # ただし入荷予定が入っていればそれは出す。
+        if p.get("archived") and p.get("event_type") != "restock":
+            for pr in p.get("procurements") or []:
+                events.append(_arrival_event(p, pr, short))
+            continue
         kind = "発売" if p["event_type"] == "release" else "再販"
         prec = {"day": "", "month": "（月内・日付未確定）", "tbd": "（日付未定・仮）"}[p["date_precision"]]
         conf = {"high": "", "medium": " ※要確認", "low": " ※未確定情報"}[p["confidence"]]
@@ -130,34 +167,7 @@ def build_events(data):
         })
 
         for pr in p.get("procurements") or []:
-            qty = pr.get("quantity")
-            unit = pr.get("unit") or ""
-            cost = pr.get("unit_cost")
-            amount = None
-            if isinstance(cost, (int, float)) and isinstance(qty, (int, float)):
-                amount = int(round(cost * qty))
-            head = "【%s/入荷】%s ＠%s" % (short, p["product_name"], pr["supplier"])
-            lines = [
-                "【入荷予定】%s" % p["product_name"],
-                "仕入先: %s" % pr["supplier"],
-                "入荷予定日: %s（正規発売日: %s）" % (pr["arrival_date"], p["release_date"]),
-                "数量: %s%s" % (qty if qty is not None else "未定", unit),
-                "仕入単価: %s" % ("%s円" % format(int(cost), ",") if isinstance(cost, (int, float)) else "未定"),
-                "想定仕入総額: %s" % ("%s円" % format(amount, ",") if amount is not None else "未定"),
-                "ステータス: %s" % (pr.get("status") or ""),
-            ]
-            if pr.get("note"):
-                lines.append("備考: %s" % pr["note"])
-            events.append({
-                "uid": "arrival-%s-%s@tcg-schedule-hub" % (
-                    p["id"], hashlib.md5(("%s|%s" % (pr["supplier"], pr["arrival_date"])).encode("utf-8")).hexdigest()[:8]),
-                "product_id": p["id"],
-                "kind": "arrival",
-                "date": pr["arrival_date"],
-                "summary": head,
-                "description": "\n".join(lines),
-                "location": pr["supplier"],
-            })
+            events.append(_arrival_event(p, pr, short))
     events.sort(key=lambda e: (e["date"], e["kind"], e["summary"]))
     return events
 

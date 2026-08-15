@@ -55,7 +55,7 @@ main{padding:14px 16px 60px}
 .card .nm{font-weight:600;font-size:13px;margin:2px 0 4px;word-break:break-word}
 .card .meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .badge{font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;color:#fff}
-.pill{font-size:10px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted)}
+.pill{font-size:10px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted);white-space:nowrap;display:inline-block}
 .pill.warn{color:var(--warn);border-color:var(--warn)}
 .pill.dang{color:var(--danger);border-color:var(--danger)}
 .pill.ok{color:var(--ok);border-color:var(--ok)}
@@ -67,7 +67,7 @@ main{padding:14px 16px 60px}
 /* table */
 table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
-th{background:var(--chip);font-size:11px;color:var(--muted);position:sticky;top:96px;z-index:5}
+th{background:var(--chip);font-size:11px;color:var(--muted);white-space:nowrap}
 tr:hover td{background:rgba(47,109,246,.04)}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
@@ -117,7 +117,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <button data-v="cal">カレンダー</button>
       <button data-v="list">一覧</button>
       <button data-v="proc">入荷</button>
+      <button data-v="master">商品マスター</button>
     </div>
+    <button id="addRestock" style="font-weight:700;border-color:var(--accent);color:var(--accent)">＋ 再販を登録</button>
     <button id="export" title="変更した内容を schedule.json 形式で書き出します">JSON書き出し</button>
   </div>
 </header>
@@ -171,18 +173,22 @@ function firstArrival(p){
 function procTotal(pr){
   return (pr.unit_cost != null && pr.quantity != null) ? pr.unit_cost * pr.quantity : null;
 }
-function visible(){
+function match(p){
   const q = query.trim().toLowerCase();
-  return D.products.filter(p => !hidden.has(p.title_key) &&
-    (!q || (p.product_name+" "+(TITLES[p.title_key]||{}).name+" "+(p.note||"")+" "+(p.category||"")).toLowerCase().includes(q)));
+  return !hidden.has(p.title_key) && (!q ||
+    (p.product_name+" "+(TITLES[p.title_key]||{}).name+" "+(p.note||"")+" "+(p.category||"")+" "+(p.code||""))
+      .toLowerCase().includes(q));
 }
+// 予定系ビューでは過去商品（マスター用アーカイブ）を除外する
+function visible(){ return D.products.filter(p => !p.archived && match(p)); }
+function allProducts(){ return D.products.filter(match); }
 
 /* ---------- chips / kpis ---------- */
 function renderChips(){
   $("#chips").innerHTML = D.meta.titles.map(t =>
     `<span class="chip ${hidden.has(t.key)?'off':''}" data-k="${t.key}">
        <span class="dot" style="background:${t.color}"></span>${esc(t.name)}
-       <span style="color:var(--muted)">${D.products.filter(p=>p.title_key===t.key).length}</span>
+       <span style="color:var(--muted)" title="今後の予定 / マスター総数">${D.products.filter(p=>p.title_key===t.key&&!p.archived).length}<span style="opacity:.5">/${D.products.filter(p=>p.title_key===t.key).length}</span></span>
      </span>`).join("")
     + `<span class="chip" id="allon" style="border-style:dashed">すべて表示</span>`;
   $("#chips").querySelectorAll(".chip[data-k]").forEach(c => c.onclick = () => {
@@ -329,6 +335,120 @@ function renderProc(){
   document.querySelectorAll("tbody tr[data-id]").forEach(r => r.onclick = () => openDrawer(r.dataset.id));
 }
 
+/* ---------- 商品マスター ---------- */
+function renderMaster(){
+  const v = allProducts().slice().sort((a,b)=>a.release_date>b.release_date?-1:1);
+  $("#view").innerHTML = `<p class="legend" style="margin:0 0 8px">
+      過去に発売された商品を含む全 ${v.length} 件のマスターです。ここから「再販を登録」で対象商品を選べます。</p>
+    <table><thead><tr><th>発売日</th><th>タイトル</th><th>型番</th><th>商品名</th><th>種別</th>
+      <th>希望小売価格</th><th>区分</th><th>出典</th></tr></thead><tbody>` +
+    v.map(p => { const t = TITLES[p.title_key]||{};
+      return `<tr><td style="white-space:nowrap">${p.release_date}</td>
+        <td><span class="badge" style="background:${t.color}">${esc(t.short||"")}</span></td>
+        <td style="color:var(--muted)">${esc(p.code||"")}</td>
+        <td>${esc(p.product_name)}</td><td>${esc(p.category||"")}</td>
+        <td>${esc(p.msrp||"—")}</td>
+        <td>${p.event_type==="restock"?'<span class="pill ok">再販</span>':p.archived?'<span class="pill">発売済</span>':'<span class="pill warn">今後発売</span>'}</td>
+        <td>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式</a>`:""}</td></tr>`;
+    }).join("") + `</tbody></table>`;
+}
+
+/* ---------- 再販の手入力（ドロップダウン方式） ---------- */
+function openRestock(){
+  const titlesWith = D.meta.titles.filter(t => D.products.some(p => p.title_key === t.key));
+  $("#dbody").innerHTML = `
+    <span class="badge" style="background:var(--ok)">再販の登録</span>
+    <h2>再販スケジュールを追加</h2>
+    <p class="legend" style="margin-top:0">どの商品が・いつ再販されるかを、登録済みの商品マスター（過去商品を含む）から選んで登録します。</p>
+    <div class="form">
+      <label class="wide">① タイトル
+        <select id="r_title"><option value="">— 選択してください —</option>
+          ${titlesWith.map(t=>`<option value="${t.key}">${esc(t.name)}</option>`).join("")}</select></label>
+      <label class="wide">② 再販される商品
+        <select id="r_prod" disabled><option value="">先にタイトルを選択</option></select></label>
+      <label class="wide" id="r_newwrap" style="display:none">商品名（マスターに無い場合はこちらに入力）
+        <input type="text" id="r_new" placeholder="例: ブースターパック 〇〇【OP-XX】 再販分"></label>
+      <label>③ 再販日<input type="date" id="r_date"></label>
+      <label>日付の確度
+        <select id="r_prec"><option value="day">確定（日付まで）</option>
+          <option value="month">月内・日未定</option><option value="tbd">未定（仮置き）</option></select></label>
+      <label class="wide">情報の確度
+        <select id="r_conf"><option value="high">公式発表</option>
+          <option value="medium" selected>問屋・流通からの連絡</option>
+          <option value="low">未確定の噂ベース</option></select></label>
+      <label class="wide">情報ソース（任意）<input type="text" id="r_src" placeholder="公式URL や「〇〇卸 田中さん 8/15 TEL」など"></label>
+      <label class="wide">備考（任意）<input type="text" id="r_note" placeholder="数量限定 / 初回のみ特典なし など"></label>
+    </div>
+    <h3 style="font-size:13px;margin:16px 0 4px">入荷（仕入）予定も同時に登録する（任意）</h3>
+    <div class="form">
+      <label class="wide">仕入先<input type="text" id="r_sup" list="suplist" placeholder="〇〇卸(株)">
+        <datalist id="suplist">${(D.meta.suppliers||[]).map(s=>`<option value="${esc(s)}">`).join("")}</datalist></label>
+      <label>入荷予定日<input type="date" id="r_adate"></label>
+      <label>単位<select id="r_unit"><option>BOX</option><option>CT</option><option>個</option><option>パック</option></select></label>
+      <label>数量<input type="number" id="r_qty" min="0" step="1"></label>
+      <label>仕入単価(円)<input type="number" id="r_cost" min="0" step="1"></label>
+    </div>
+    <button id="r_add" style="margin-top:10px;width:100%;font-weight:700">再販スケジュールを登録</button>
+    <div class="hint">登録後、右上の<b>「JSON書き出し」</b>→ リポジトリの <code>data/schedule.json</code> を差し替え →
+      <code>python3 tools/build.py</code> → push で、ビュアーとGoogleカレンダーの両方に反映されます。</div>`;
+  $("#drawer").classList.add("on"); $("#backdrop").classList.add("on"); openId = null;
+
+  const sel = $("#r_prod");
+  $("#r_title").onchange = e => {
+    const k = e.target.value;
+    if (!k){ sel.disabled = true; sel.innerHTML = `<option value="">先にタイトルを選択</option>`; return; }
+    const items = D.products.filter(p => p.title_key === k && p.event_type !== "restock")
+      .sort((a,b)=>a.release_date>b.release_date?-1:1);
+    sel.disabled = false;
+    sel.innerHTML = `<option value="">— 商品を選択 —</option>` + items.map(p =>
+      `<option value="${p.id}">${esc(p.release_date)}　${esc(p.code?"["+p.code+"] ":"")}${esc(p.product_name)}</option>`
+    ).join("") + `<option value="__new__">＋ マスターに無い商品を手入力</option>`;
+    $("#r_newwrap").style.display = "none";
+  };
+  sel.onchange = () => { $("#r_newwrap").style.display = sel.value === "__new__" ? "" : "none"; };
+
+  $("#r_add").onclick = () => {
+    const tk = $("#r_title").value, base = sel.value, dt = $("#r_date").value;
+    if (!tk || !base || !dt){ alert("タイトル・商品・再販日は必須です"); return; }
+    const src = D.products.find(p => p.id === base);
+    const name = base === "__new__" ? $("#r_new").value.trim() : (src ? src.product_name : "");
+    if (!name){ alert("商品名を入力してください"); return; }
+
+    let id = "restock-" + (base === "__new__" ? tk : base) + "-" + dt.replace(/-/g,"");
+    let n = 2; while (D.products.some(p => p.id === id)) id = id + "-" + (n++);
+    const rec = {
+      id, title_key: tk,
+      product_name: name + "（再販）",
+      code: src ? src.code : null,
+      category: src ? src.category : "再販",
+      release_date: dt,
+      date_precision: $("#r_prec").value,
+      event_type: "restock",
+      msrp: src ? src.msrp : null,
+      source_url: $("#r_src").value.trim(),
+      confidence: $("#r_conf").value,
+      note: [$("#r_note").value.trim(), src ? "初回発売日: " + src.release_date : ""].filter(Boolean).join(" / "),
+      status: "情報収集",
+      procurements: [],
+    };
+    const sup = $("#r_sup").value.trim(), adt = $("#r_adate").value;
+    if (sup && adt){
+      rec.procurements.push({supplier: sup, arrival_date: adt, unit: $("#r_unit").value,
+        quantity: $("#r_qty").value===""?null:Number($("#r_qty").value),
+        unit_cost: $("#r_cost").value===""?null:Number($("#r_cost").value),
+        status: "打診中", note: ""});
+      rec.status = "発注検討";
+    }
+    D.products.push(rec);
+    D.products.sort((a,b)=>a.release_date<b.release_date?-1:1);
+    dirty = true; closeDrawer();
+    view = "list"; [...$("#tabs").children].forEach(x => x.classList.toggle("on", x.dataset.v === "list"));
+    render();
+    alert("再販「" + rec.product_name + "」を " + dt + " で登録しました。\n右上の「JSON書き出し」で保存してください。");
+  };
+}
+$("#addRestock").onclick = openRestock;
+
 /* ---------- calendar ---------- */
 function calEvents(){
   const map = {};
@@ -462,9 +582,12 @@ function render(){
   if (view === "board") renderBoard();
   else if (view === "cal") renderCal();
   else if (view === "list") renderList();
+  else if (view === "master") renderMaster();
   else renderProc();
 }
-$("#updated").textContent = "データ更新日 " + D.meta.updated_at + "／商品 " + D.products.length + "件";
+$("#updated").textContent = "データ更新日 " + D.meta.updated_at
+  + "／今後の予定 " + D.products.filter(p=>!p.archived).length + "件"
+  + "・商品マスター " + D.products.length + "件";
 renderChips(); render();
 </script>
 </body>

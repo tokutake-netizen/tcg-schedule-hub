@@ -117,3 +117,21 @@ Excel / Googleスプレッドシートで編集したものをそのまま読み
 
 `python3 tools/build.py` を実行すると `build/viewer_standalone.html` が生成されます。
 データを埋め込んだ単体HTMLなので、メール添付・チャット共有・オフライン閲覧に使えます。
+
+## 7. Notion 商品マスターへの自動同期
+
+Notionデータベース **「TCG 商品マスター」** に `data/schedule.json` の内容を upsert（重複なし更新）します。
+突合キーは各商品の `管理ID`（＝ schedule.json の `id`）です。
+
+```bash
+export NOTION_TOKEN=ntn_xxxxxxxx            # https://www.notion.so/my-integrations で発行
+export NOTION_DATA_SOURCE_ID=84020cb5-89d5-482d-a55f-edf9b3ab1c75
+
+python3 tools/sync_notion.py --dry-run      # 差分の確認だけ
+python3 tools/sync_notion.py                # 実行
+```
+
+事前に Notion 側で DBページ右上の「…」→ **接続** から作成したインテグレーションを追加してください。
+
+Notion側のプロパティ: 商品名／タイトル／型番／発売日／区分（発売・再販）／商品種別／希望小売価格／
+ステータス／日付確度／情報確度／過去商品／仕入先／入荷予定日／仕入単価／数量／想定仕入額／出典URL／備考／管理ID

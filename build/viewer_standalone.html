@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCG 発売・再販・入荷スケジュール</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1c2024; --muted:#6b7280; --line:#e3e6ea;
+  --accent:#2f6df6; --warn:#d97706; --danger:#dc2626; --ok:#0f9d58;
+  --chip:#eef1f5; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12151a; --panel:#1a1e25; --ink:#e8eaed; --muted:#98a2b3; --line:#2a3038;
+         --chip:#232932; --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+button,select,input[type=text],input[type=date],input[type=number]{
+  font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--chip);padding:3px;border-radius:10px}
+.tabs button{border:none;background:transparent;border-radius:8px;padding:6px 14px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;user-select:none;background:var(--panel)}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip.off{opacity:.35}
+main{padding:14px 16px 60px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:132px;box-shadow:var(--shadow)}
+.kpi .n{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.kpi .l{font-size:11px;color:var(--muted)}
+
+/* board */
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+.col{flex:0 0 268px;background:var(--chip);border-radius:12px;padding:8px;min-height:120px}
+.col.drag{outline:2px dashed var(--accent);outline-offset:-2px}
+.colhead{display:flex;align-items:center;gap:8px;padding:2px 6px 8px;font-weight:700;font-size:13px}
+.count{background:var(--panel);border-radius:999px;font-size:11px;padding:1px 8px;color:var(--muted);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:10px;padding:9px 10px;margin-bottom:8px;box-shadow:var(--shadow);cursor:grab}
+.card:active{cursor:grabbing}
+.card .nm{font-weight:600;font-size:13px;margin:2px 0 4px;word-break:break-word}
+.card .meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;color:#fff}
+.pill{font-size:10px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.pill.dang{color:var(--danger);border-color:var(--danger)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.dcount{font-weight:700;font-size:11px}
+.dsoon{color:var(--danger)} .dnear{color:var(--warn)} .dpast{color:var(--muted)}
+.arr{font-size:11px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--muted)}
+.arr b{color:var(--ink);font-weight:600}
+
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+th{background:var(--chip);font-size:11px;color:var(--muted);position:sticky;top:96px;z-index:5}
+tr:hover td{background:rgba(47,109,246,.04)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* calendar */
+.calhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal .dow{background:var(--chip);padding:6px;text-align:center;font-size:11px;color:var(--muted);font-weight:700}
+.cell{background:var(--panel);min-height:104px;padding:5px 6px}
+.cell.other{background:var(--chip);opacity:.55}
+.cell .d{font-size:11px;color:var(--muted);font-weight:700}
+.cell.sat .d{color:#2f6df6} .cell.sun .d{color:#dc2626}
+.cell.today .d{background:var(--accent);color:#fff!important;border-radius:999px;padding:0 6px;display:inline-block}
+.ev{font-size:10.5px;border-radius:5px;padding:1px 5px;margin-top:3px;color:#fff;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.arrival{background:repeating-linear-gradient(135deg,rgba(0,0,0,.18) 0 5px,transparent 5px 10px)}
+
+/* detail drawer */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--panel);
+  border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:16px;overflow-y:auto;
+  transform:translateX(101%);transition:transform .18s ease;z-index:40}
+.drawer.on{transform:none}
+.backdrop{position:fixed;inset:0;background:rgba(16,24,40,.28);z-index:35;display:none}
+.backdrop.on{display:block}
+.drawer h2{font-size:15px;margin:.2em 0 .4em}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 10px;font-size:12.5px;margin:10px 0}
+.kv div:nth-child(odd){color:var(--muted)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.form label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.form label.wide{grid-column:1/-1}
+.form input,.form select{width:100%}
+.hint{font-size:11.5px;color:var(--muted);background:var(--chip);border-radius:8px;padding:8px 10px;margin-top:10px}
+.close{position:absolute;top:12px;right:14px;border:none;background:transparent;font-size:20px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.legend{font-size:11px;color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <h1>🃏 TCG 発売・再販・入荷スケジュール</h1>
+    <span class="sub" id="updated"></span>
+    <div class="spacer"></div>
+    <input type="text" id="q" placeholder="商品名で検索…" style="width:190px">
+    <div class="tabs" id="tabs">
+      <button data-v="board" class="on">ボード</button>
+      <button data-v="cal">カレンダー</button>
+      <button data-v="list">一覧</button>
+      <button data-v="proc">入荷</button>
+    </div>
+    <button id="export" title="変更した内容を schedule.json 形式で書き出します">JSON書き出し</button>
+  </div>
+</header>
+<div class="chips" id="chips"></div>
+
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div id="view"></div>
+</main>
+
+<div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="close" onclick="closeDrawer()">×</button>
+  <div id="dbody"></div>
+</div>
+
+<script>window.TCG_DATA = {"meta": {"name": "カードゲーム 発売・再販・入荷スケジュール", "description": "TCG各タイトルの発売日／再販日と、法人仕入（入荷）予定を一元管理するデータ。schedule.json がシングルソース。", "updated_at": "2026-08-15", "timezone": "Asia/Tokyo", "statuses": ["情報収集", "発注検討", "発注済", "入荷待ち", "入荷済", "発売済"], "titles": [{"key": "pokemon", "name": "ポケモンカードゲーム", "short": "ポケカ", "color": "#e8a33d"}, {"key": "yugioh", "name": "遊戯王OCG", "short": "遊戯王", "color": "#8b5cf6"}, {"key": "yugioh-rush", "name": "遊戯王ラッシュデュエル", "short": "ラッシュ", "color": "#a78bfa"}, {"key": "onepiece", "name": "ONE PIECEカードゲーム", "short": "ワンピ", "color": "#e35d5d"}, {"key": "mtg", "name": "マジック：ザ・ギャザリング", "short": "MTG", "color": "#5b8def"}, {"key": "duelmasters", "name": "デュエル・マスターズ", "short": "デュエマ", "color": "#38a3a5"}, {"key": "dbfw", "name": "ドラゴンボールSCG フュージョンワールド", "short": "DBFW", "color": "#f0803c"}, {"key": "unionarena", "name": "UNION ARENA", "short": "ユニアリ", "color": "#4c9f70"}, {"key": "shadowverse", "name": "Shadowverse EVOLVE", "short": "シャドバE", "color": "#6b7fd7"}, {"key": "vanguard", "name": "カードファイト!! ヴァンガード", "short": "ヴァンガ", "color": "#c05299"}], "suppliers": []}, "products": [{"id": "pkm-m6a", "title_key": "pokemon", "product_name": "MEGA 拡張パック「30th CELEBRATION」(M6a)", "category": "拡張パック", "release_date": "2026-09-16", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込360円 / 1BOX(20パック) 税込7,200円", "source_url": "https://www.30th.pokemon-card.com/product/m6a", "confidence": "high", "note": "30周年記念・世界同時発売。全カードキラ仕様、新レアリティFUR収録。", "status": "情報収集", "procurements": []}, {"id": "pkm-mf-premium-deck", "title_key": "pokemon", "product_name": "MEGA 30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー", "category": "構築済みデッキ", "release_date": "2026-09-16", "date_precision": "day", "event_type": "release", "msrp": "税込6,200円", "source_url": "https://www.30th.pokemon-card.com/product/mf", "confidence": "high", "note": "60枚デッキ2個、プレイマット、ブリキ製ダブルデッキケース等同梱。", "status": "情報収集", "procurements": []}, {"id": "pkm-futuristic-box", "title_key": "pokemon", "product_name": "MEGA 30th CELEBRATION FUTURISTIC BOX", "category": "プレミアムBOX", "release_date": "2026-09-16", "date_precision": "day", "event_type": "release", "msrp": "税込27,500円", "source_url": "https://www.30th.pokemon-card.com/product/furbox", "confidence": "high", "note": "ポケモンセンターオンライン中心の抽選販売。一般流通枠は限定的。", "status": "情報収集", "procurements": []}, {"id": "pkm-cardset-9set", "title_key": "pokemon", "product_name": "MEGA 30th CELEBRATION カードセット 全9種（御三家シリーズ）", "category": "プロモ同梱セット", "release_date": "2026-10-16", "date_precision": "day", "event_type": "release", "msrp": "各 税込1,200円 / 9種セット 税込10,800円", "source_url": "https://www.30th.pokemon-card.com/product/cardset", "confidence": "high", "note": "フシギダネ・ヒトカゲ・ゼニガメ／チコリータ・ヒノアラシ・ワニノコ／キモリ・アチャモ・ミズゴロウ／ナエトル・ヒコザル・ポッチャマ／ツタージャ・ポカブ・ミジュマル／ハリマロン・フォッコ・ケロマツ／モクロー・ニャビー・アシマリ／サルノリ・ヒバニー・メッソン／ニャオハ・ホゲータ・クワッス の全9SKU。POは9種一括の想定。", "status": "情報収集", "procurements": []}, {"id": "ygo-26lp", "title_key": "yugioh", "product_name": "LIMITED PACK WORLD CHAMPIONSHIP 2026", "category": "スペシャルパック", "release_date": "2026-08-29", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込396円", "source_url": "https://www.yugioh-card.com/japan/products/26lp/", "confidence": "high", "note": "オフィシャルトーナメントストア(OTS)限定商品。特別イラスト「死者蘇生」収録。", "status": "情報収集", "procurements": []}, {"id": "ygo-dbgv", "title_key": "yugioh", "product_name": "デッキビルドパック グロリアス・ヴィクターズ", "category": "基本パック", "release_date": "2026-09-05", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込198円", "source_url": "https://www.yugioh-card.com/japan/products/dbgv/", "confidence": "high", "note": "全45種。新テーマ「セネト」等3テーマ収録。", "status": "情報収集", "procurements": []}, {"id": "ygo-sleeve-2026-09", "title_key": "yugioh", "product_name": "デュエリストカードプロテクター 共通面 ゴールド／シルバー（ホログラムVer.）・ラージクリア", "category": "サプライ", "release_date": "2026-09-19", "date_precision": "day", "event_type": "release", "msrp": "各 税込770円（70枚入）", "source_url": "https://yu-gi-oh.jp/news_detail.php?page=details&id=2593", "confidence": "high", "note": "3SKU同日。内面が黒に仕様変更。OCG／ラッシュ共用。", "status": "情報収集", "procurements": []}, {"id": "ygo-yac1", "title_key": "yugioh", "product_name": "遊☆戯☆王 ORIGINAL ARTWORK COLLECTION", "category": "スペシャルパック", "release_date": "2026-09-26", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込396円 / 1BOX 15パック", "source_url": "https://www.yugioh-card.com/japan/products/yac1/", "confidence": "high", "note": "全100種。MANGA-STYLE／グランドマスターレア／プリズマティックシークレットレア収録。需要高。", "status": "情報収集", "procurements": []}, {"id": "ygo-oa-duelset", "title_key": "yugioh", "product_name": "遊☆戯☆王 ORIGINAL ARTWORK DUEL SET（遊戯編／城之内編／海馬編）", "category": "受注生産セット", "release_date": "2026-10-31", "date_precision": "month", "event_type": "release", "msrp": "各 税込4,950円", "source_url": "https://yu-gi-oh.jp/news_detail.php?page=details&id=2533", "confidence": "medium", "note": "公式表記は「2026年10月」。コナミスタイル・サテライトショップ限定の受注生産のため一般卸なし。日付は月末を仮置き。", "status": "情報収集", "procurements": []}, {"id": "ygo-cg2142", "title_key": "yugioh", "product_name": "IMMORTAL PHOENIX", "category": "基本パック", "release_date": "2026-10-31", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込198円 / 1BOX(30パック) 約5,940円", "source_url": "https://www.yugioh-card.com/japan/products/include/information.php?id=cg2142", "confidence": "high", "note": "2026年度第3弾。初回生産分にBOX購入特典「+1 ボーナスパック」付属。初回確保が重要。", "status": "情報収集", "procurements": []}, {"id": "ygo-chronicles-sleeve", "title_key": "yugioh", "product_name": "デュエリストカードプロテクター THE CHRONICLES 罪宝狩りの悪魔（仮）", "category": "サプライ", "release_date": "2026-10-31", "date_precision": "day", "event_type": "release", "msrp": "税込990円（100枚入）", "source_url": "https://yu-gi-oh.jp/news_detail.php?page=details&id=2560", "confidence": "medium", "note": "OTS限定。商品名は発表時点で仮称。", "status": "情報収集", "procurements": []}, {"id": "ygo-revolution-booster", "title_key": "yugioh", "product_name": "REVOLUTION BOOSTER －方界・マリンセス・ゴーストリック－（仮）", "category": "基本パック", "release_date": "2026-11-21", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込264円 / 1BOX 15パック", "source_url": "https://yu-gi-oh.jp/news_detail.php?page=details&id=2587", "confidence": "high", "note": "3テーマに各7種の新規＋再録。キーカードはオーバーフレーム仕様。", "status": "情報収集", "procurements": []}, {"id": "ygo-chronicles-deck-dx", "title_key": "yugioh", "product_name": "THE CHRONICLES DECK DX マギストス（仮）", "category": "構築済みデッキ", "release_date": "2026-12-05", "date_precision": "day", "event_type": "release", "msrp": "税込1,980円", "source_url": "https://yu-gi-oh.jp/news_detail.php?page=details&id=2588", "confidence": "high", "note": "デッキ55枚＋強化パック5枚、アクリル製パワーカウンター等同梱。", "status": "情報収集", "procurements": []}, {"id": "ygorush-kp26", "title_key": "yugioh-rush", "product_name": "君臨のヘッドライナー", "category": "基本パック", "release_date": "2026-08-22", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込198円 / 1BOX 30パック", "source_url": "https://www.konami.com/yugioh/rushduel/products/kp26/", "confidence": "high", "note": "全70種。PREMIUM BLACK Ver.のオーバーラッシュレアあり。", "status": "情報収集", "procurements": []}, {"id": "ygorush-cross-art", "title_key": "yugioh-rush", "product_name": "CROSS ART COLLECTION", "category": "スペシャルパック", "release_date": "2026-10-10", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込396円 / 1BOX 15パック", "source_url": "https://www.konami.com/yugioh/rushduel/products/", "confidence": "high", "note": "全86種。全カードがスーパーレア以上。", "status": "情報収集", "procurements": []}, {"id": "ygorush-jointech", "title_key": "yugioh-rush", "product_name": "情熱のジョインテック（仮）", "category": "基本パック", "release_date": "2026-11-07", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込198円 / 1BOX 30パック", "source_url": "https://yu-gi-oh.jp/news_detail.php?page=details&id=2568", "confidence": "high", "note": "全70種。", "status": "情報収集", "procurements": []}, {"id": "op-op17", "title_key": "onepiece", "product_name": "ブースターパック 世界最強の戦士【OP-17】", "category": "ブースターパック", "release_date": "2026-08-22", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込240円 / 1BOX 24パック", "source_url": "https://www.onepiece-cardgame.com/products/op17.html", "confidence": "high", "note": "4周年弾。本弾よりパック価格 220円→240円に改定。テーマは「エルバフ」「四皇」。", "status": "情報収集", "procurements": []}, {"id": "op-sleeve16", "title_key": "onepiece", "product_name": "オフィシャルカードスリーブ 16", "category": "サプライ", "release_date": "2026-08-22", "date_precision": "day", "event_type": "release", "msrp": "税込990円", "source_url": "https://www.onepiece-cardgame.com/products/sleeve042.html", "confidence": "high", "note": "OP-17と同日。", "status": "情報収集", "procurements": []}, {"id": "op-cardcase005", "title_key": "onepiece", "product_name": "BASE SHOPカードケース vol.1 -ボア・ハンコック-", "category": "サプライ", "release_date": "2026-09-04", "date_precision": "day", "event_type": "release", "msrp": "税込2,970円", "source_url": "https://www.onepiece-cardgame.com/products/cardcase005.html", "confidence": "high", "note": "ONE PIECE BASE SHOP限定。一般卸なし。", "status": "情報収集", "procurements": []}, {"id": "op-flame-event", "title_key": "onepiece", "product_name": "メラメラの実 争奪戦 会場物販（PCCメラメラED／プレイマット＆カードセット／スリーブ／ストレージ）", "category": "イベント限定", "release_date": "2026-10-03", "date_precision": "day", "event_type": "release", "msrp": "税込660円〜4,730円", "source_url": "https://cp.onepiece-cardgame.com/flame-flame-fruit", "confidence": "medium", "note": "2026/10/3(土)〜10/4(日) 幕張メッセ3-6ホール。会場限定のため仕入不可、相場影響のみ要注視。", "status": "情報収集", "procurements": []}, {"id": "op-eb05", "title_key": "onepiece", "product_name": "エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】", "category": "ブースターパック", "release_date": "2026-10-31", "date_precision": "month", "event_type": "release", "msrp": "1パック 税込240円", "source_url": "https://www.onepiece-cardgame.com/products/eb05.html", "confidence": "medium", "note": "公式表記は「2026.10」。10/31とする二次情報あり。日付は要確認（月末を仮置き）。", "status": "情報収集", "procurements": []}, {"id": "op-magazine-021", "title_key": "onepiece", "product_name": "ONE PIECE magazine 特集ヒロインズ 021 カード付き同梱版", "category": "書籍同梱プロモ", "release_date": "2026-12-11", "date_precision": "day", "event_type": "release", "msrp": "税込1,760円", "source_url": "https://one-piece.com/news/81107/index.html", "confidence": "high", "note": "当初2026/9/4予定だったが注文超過により12/11へ発売延期。書籍流通のため入荷ルートが別。", "status": "情報収集", "procurements": []}, {"id": "op-op18", "title_key": "onepiece", "product_name": "ブースターパック【OP-18】（名称未発表）", "category": "ブースターパック", "release_date": "2026-11-30", "date_precision": "tbd", "event_type": "release", "msrp": null, "source_url": "https://www.onepiece-cardgame.com/products/?view=normal", "confidence": "low", "note": "公式未発表。小売の予定表に「2026年11月」とあるのみ。日付は仮置き、公式発表後に要更新。", "status": "情報収集", "procurements": []}, {"id": "op-4th-anniv-set", "title_key": "onepiece", "product_name": "ONE PIECE カードゲーム 4th ANNIVERSARY SET", "category": "アニバーサリーセット", "release_date": "2027-02-28", "date_precision": "month", "event_type": "release", "msrp": "税込18,700円", "source_url": "https://animeanime.jp/article/2026/08/09/101876.html", "confidence": "medium", "note": "プレミアムバンダイ抽選（申込 2026/8/3〜9/2、当選発表9月上旬、お届け2027年2月）。おひとり様1個。", "status": "情報収集", "procurements": []}, {"id": "mtg-reality-fracture", "title_key": "mtg", "product_name": "『リアリティ・フラクチャー』（プレイ／コレクター・ブースター、統率者デッキ、バンドル）", "category": "セット一式", "release_date": "2026-10-02", "date_precision": "day", "event_type": "release", "msrp": "オープン価格", "source_url": "https://mtg-jp.com/products/0000311/", "confidence": "high", "note": "日本語版あり。プレイB 1BOX30パック／コレクターB 1BOX12パック。Secret Lair Bundleは10/23（英語版のみ）。", "status": "情報収集", "procurements": []}, {"id": "mtg-star-trek", "title_key": "mtg", "product_name": "『マジック：ザ・ギャザリング｜スター・トレック』（各ブースター、統率者デッキ4種 ほか）", "category": "セット一式", "release_date": "2026-11-13", "date_precision": "day", "event_type": "release", "msrp": "オープン価格", "source_url": "https://mtg-jp.com/reading/publicity/0039603/", "confidence": "high", "note": "ユニバースビヨンド。日本語版あり。統率者デッキは惑星連邦宇宙艦隊／上陸班／クリンゴンの激情／我々はボーグ の4種。", "status": "情報収集", "procurements": []}, {"id": "mtg-nauctis", "title_key": "mtg", "product_name": "『ノークティス：深淵の水府』", "category": "セット一式", "release_date": "2027-02-05", "date_precision": "day", "event_type": "release", "msrp": "オープン価格", "source_url": "https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027", "confidence": "high", "note": "2027年スタンダードセット第1弾。日本語名は日本語報道ベース。", "status": "情報収集", "procurements": []}, {"id": "mtg-kamigawa-titanbreach", "title_key": "mtg", "product_name": "『神河：巨獣侵攻』", "category": "セット一式", "release_date": "2027-06-04", "date_precision": "day", "event_type": "release", "msrp": "オープン価格", "source_url": "https://magic.wizards.com/en/news/announcements/everything-announced-for-the-magic-multiverse-in-2027", "confidence": "high", "note": "2027年スタンダードセット第2弾。日本市場では需要大の想定。", "status": "情報収集", "procurements": []}, {"id": "dm-26rp3", "title_key": "duelmasters", "product_name": "DM26-RP3 逆札篇 第3弾 勝敵！逆転おこせ鬼の∞ディスペクター!!", "category": "拡張パック", "release_date": "2026-09-19", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込200円 / 1BOX(30パック) 税込6,000円", "source_url": "https://dm.takaratomy.co.jp/product/dm26rp3/", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "dm-26ex4", "title_key": "duelmasters", "product_name": "DM26-EX4 切札不滅!! デュエキング FOREVER 2026", "category": "拡張パック", "release_date": "2026-10-17", "date_precision": "day", "event_type": "release", "msrp": null, "source_url": "https://dm.takaratomy.co.jp/product/", "confidence": "medium", "note": "公式X(@t2duema)で10/17(土)発売と告知。価格未発表。同日にラバープレイマット2種（各税込3,960円）。デュエキングは毎年需要大。", "status": "情報収集", "procurements": []}, {"id": "dm-kamiart-03", "title_key": "duelmasters", "product_name": "神アート極-03 #日々是ニイカ ～The Days, Never LOST～", "category": "コレクション商品", "release_date": "2026-10-31", "date_precision": "day", "event_type": "release", "msrp": "税込6,600円", "source_url": "https://dm.takaratomy.co.jp/product/", "confidence": "medium", "note": "公式一次ページ未確認。要裏取り。", "status": "情報収集", "procurements": []}, {"id": "dm-collab-plays", "title_key": "duelmasters", "product_name": "デュエマプレイス・コラボパック「電脳対戦 WAR OF PLAY'S」", "category": "コラボパック", "release_date": "2026-11-07", "date_precision": "day", "event_type": "release", "msrp": null, "source_url": "https://dm.takaratomy.co.jp/product/", "confidence": "medium", "note": "2026/7/27公式生配信で発表。", "status": "情報収集", "procurements": []}, {"id": "dm-dream-bolmeteus", "title_key": "duelmasters", "product_name": "ドリーム英雄譚デッキ ボルメテウスの書", "category": "構築済みデッキ", "release_date": "2026-11-21", "date_precision": "day", "event_type": "release", "msrp": null, "source_url": "https://dm.takaratomy.co.jp/product/", "confidence": "medium", "note": "公式Xで11/21(土)発売と告知。価格未発表。", "status": "情報収集", "procurements": []}, {"id": "dm-26rp4", "title_key": "duelmasters", "product_name": "DM26-RP4 逆札篇 第4弾「邪神VS邪神Ⅲ ～ピース・オブ・ジ・アビス～」", "category": "拡張パック", "release_date": "2026-12-19", "date_precision": "day", "event_type": "release", "msrp": null, "source_url": "https://dm.takaratomy.co.jp/product/", "confidence": "medium", "note": "商品名は公式発表済み。日付は二次情報が12/19で一致するが公式商品ページ未公開。", "status": "情報収集", "procurements": []}, {"id": "dbfw-fb11", "title_key": "dbfw", "product_name": "ブースターパック BRIGHTNESS OF HOPE [FB11]", "category": "ブースターパック", "release_date": "2026-09-12", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込240円 / 1BOX(24パック) 税込5,760円", "source_url": "https://www.dbs-cardgame.com/fw/ja/products/", "confidence": "medium", "note": "FB11より価格改定（220円→240円）。", "status": "情報収集", "procurements": []}, {"id": "dbfw-fb12", "title_key": "dbfw", "product_name": "ブースターパック REACH THE GOD [FB12] ＋ スタートデッキ FS13／FS14", "category": "ブースターパック／スタートデッキ", "release_date": "2026-12-12", "date_precision": "day", "event_type": "release", "msrp": "FB12 1パック 税込240円 / FS14 税込1,650円", "source_url": "https://www.dbs-cardgame.com/fw/ja/products/", "confidence": "medium", "note": "FB12は全123種。スタートデッキ「サイヤ人の王子」「地球育ちのサイヤ人」同日。", "status": "情報収集", "procurements": []}, {"id": "ua-56bt-gurren", "title_key": "unionarena", "product_name": "ブースターパック 天元突破グレンラガン【UA56BT】", "category": "ブースターパック", "release_date": "2026-08-28", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込385円", "source_url": "https://www.unionarena-tcg.com/jp/products/index.php", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "ua-bleach-vol3", "title_key": "unionarena", "product_name": "ブースターパック BLEACH 千年血戦篇 Vol.3 ＋ アドバンスドデッキ", "category": "ブースターパック／構築済みデッキ", "release_date": "2026-09-11", "date_precision": "day", "event_type": "release", "msrp": "BP 1パック 税込385円 / ADデッキ 税込2,640円", "source_url": "https://www.unionarena-tcg.com/jp/products/index.php", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "ua-madoka-exedra", "title_key": "unionarena", "product_name": "ブースターパック 魔法少女まどか☆マギカ Magia Exedra", "category": "ブースターパック", "release_date": "2026-09-25", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込385円", "source_url": "https://www.unionarena-tcg.com/jp/products/index.php", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "ua-57bt-steinsgate", "title_key": "unionarena", "product_name": "ブースターパック シュタインズ・ゲート【UA57BT】", "category": "ブースターパック", "release_date": "2026-10-16", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込385円 / 1BOX(16パック) 税込6,160円", "source_url": "https://www.unionarena-tcg.com/jp/products/index.php", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "ua-rezero-vol2", "title_key": "unionarena", "product_name": "ブースターパック Re:ゼロから始める異世界生活 Vol.2", "category": "ブースターパック", "release_date": "2026-10-30", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込385円", "source_url": "https://www.unionarena-tcg.com/jp/products/index.php", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "ua-1127", "title_key": "unionarena", "product_name": "ブースターパック D.Gray-man ／〈物語〉シリーズ Vol.2", "category": "ブースターパック", "release_date": "2026-11-27", "date_precision": "day", "event_type": "release", "msrp": "各 1パック 税込385円", "source_url": "https://www.unionarena-tcg.com/jp/products/index.php", "confidence": "high", "note": "2タイトル同日発売。", "status": "情報収集", "procurements": []}, {"id": "ua-umamusume", "title_key": "unionarena", "product_name": "ブースターパック／スタートデッキ ウマ娘 プリティーダービー ＋ NEW CARD SELECTION 僕のヒーローアカデミア", "category": "ブースターパック／スタートデッキ", "release_date": "2026-12-11", "date_precision": "day", "event_type": "release", "msrp": "BP 税込385円 / スタートデッキ 税込1,650円 / NCS 税込2,640円", "source_url": "https://www.unionarena-tcg.com/jp/products/index.php", "confidence": "high", "note": "ウマ娘は需要大の想定。早期発注推奨。", "status": "情報収集", "procurements": []}, {"id": "sve-over-the-calamity", "title_key": "shadowverse", "product_name": "ブースターパック「Over the Calamity／オーバー・ザ・カラミティ」", "category": "ブースターパック", "release_date": "2026-10-02", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込440円 / 1BOX 税込5,280円", "source_url": "https://shadowverse-evolve.com/news/post-538", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "sve-granblue", "title_key": "shadowverse", "product_name": "コラボパック「グランブルーファンタジー」", "category": "コラボパック", "release_date": "2026-11-27", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込440円", "source_url": "https://shadowverse-evolve.com/products/", "confidence": "high", "note": "", "status": "情報収集", "procurements": []}, {"id": "vg-persona30", "title_key": "vanguard", "product_name": "タイトルブースタープレミアム「ペルソナ 30th Anniversary」", "category": "ブースターパック", "release_date": "2026-09-12", "date_precision": "day", "event_type": "release", "msrp": "1BOX 税込5,500円", "source_url": "https://bushiroad-store.com/collections/cf-vanguard-tcg_bp", "confidence": "medium", "note": "", "status": "情報収集", "procurements": []}, {"id": "vg-dz-bt17", "title_key": "vanguard", "product_name": "ブースターパック「運命星戦」【VG-DZ-BT17】", "category": "ブースターパック", "release_date": "2026-10-09", "date_precision": "day", "event_type": "release", "msrp": "1パック 税込385円 / 1BOX(16パック) 税込6,160円", "source_url": "https://bushiroad-store.com/collections/cf-vanguard-tcg_bp", "confidence": "medium", "note": "", "status": "情報収集", "procurements": []}, {"id": "vg-stride-deck-premium", "title_key": "vanguard", "product_name": "ストライドデッキセット アーシャ PREMIUM ／ アルトマイル PREMIUM", "category": "構築済みデッキ", "release_date": "2026-11-20", "date_precision": "day", "event_type": "release", "msrp": "各 税込20,900円", "source_url": "https://bushiroad-store.com/collections/cf-vanguard", "confidence": "medium", "note": "ブシロード公式ストア限定。一般卸なし。", "status": "情報収集", "procurements": []}]};</script>
+<script>
+const D = window.TCG_DATA;
+const TITLES = {}; D.meta.titles.forEach(t => TITLES[t.key] = t);
+const STATUSES = D.meta.statuses;
+const PROC_STATUSES = ["打診中","見積待ち","発注済","確定","入荷済","見送り"];
+const TODAY = new Date(new Date().toDateString());
+let view = "board";
+let hidden = new Set();
+let query = "";
+let dirty = false;
+let calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d2 = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+d2(d.getMonth()+1)+"-"+d2(d.getDate());
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const days = s => Math.round((parse(s) - TODAY) / 86400000);
+const yen = n => (n == null || isNaN(n)) ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
+const wd = ["日","月","火","水","木","金","土"];
+function fmt(s){ const d = parse(s); return (d.getMonth()+1)+"/"+d.getDate()+"("+wd[d.getDay()]+")"; }
+function dchip(s){
+  const n = days(s);
+  if (n < 0) return '<span class="dcount dpast">終了</span>';
+  if (n === 0) return '<span class="dcount dsoon">本日</span>';
+  const c = n <= 7 ? "dsoon" : n <= 21 ? "dnear" : "";
+  return '<span class="dcount '+c+'">D-'+n+'</span>';
+}
+function firstArrival(p){
+  const a = (p.procurements||[]).filter(x=>x.arrival_date).sort((x,y)=>x.arrival_date<y.arrival_date?-1:1);
+  return a[0] || null;
+}
+function procTotal(pr){
+  return (pr.unit_cost != null && pr.quantity != null) ? pr.unit_cost * pr.quantity : null;
+}
+function visible(){
+  const q = query.trim().toLowerCase();
+  return D.products.filter(p => !hidden.has(p.title_key) &&
+    (!q || (p.product_name+" "+(TITLES[p.title_key]||{}).name+" "+(p.note||"")+" "+(p.category||"")).toLowerCase().includes(q)));
+}
+
+/* ---------- chips / kpis ---------- */
+function renderChips(){
+  $("#chips").innerHTML = D.meta.titles.map(t =>
+    `<span class="chip ${hidden.has(t.key)?'off':''}" data-k="${t.key}">
+       <span class="dot" style="background:${t.color}"></span>${esc(t.name)}
+       <span style="color:var(--muted)">${D.products.filter(p=>p.title_key===t.key).length}</span>
+     </span>`).join("")
+    + `<span class="chip" id="allon" style="border-style:dashed">すべて表示</span>`;
+  $("#chips").querySelectorAll(".chip[data-k]").forEach(c => c.onclick = () => {
+    const k = c.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); render();
+  });
+  $("#allon").onclick = () => { hidden.clear(); render(); };
+}
+function renderKpis(){
+  const v = visible();
+  const in7 = v.filter(p => days(p.release_date) >= 0 && days(p.release_date) <= 7).length;
+  const in30 = v.filter(p => days(p.release_date) >= 0 && days(p.release_date) <= 30).length;
+  let arr = 0, cost = 0, arrSoon = 0;
+  v.forEach(p => (p.procurements||[]).forEach(pr => {
+    arr++;
+    const t = procTotal(pr); if (t && pr.status !== "見送り") cost += t;
+    if (days(pr.arrival_date) >= 0 && days(pr.arrival_date) <= 14) arrSoon++;
+  }));
+  const tbd = v.filter(p => p.date_precision !== "day" || p.confidence === "low").length;
+  const K = [["登録商品", v.length, ""],["7日以内の発売", in7, ""],["30日以内の発売", in30, ""],
+             ["14日以内の入荷", arrSoon, ""],["入荷予定 件数", arr, ""],
+             ["想定仕入総額", yen(cost), ""],["日付未確定・要確認", tbd, ""]];
+  $("#kpis").innerHTML = K.map(([l,n]) => `<div class="kpi"><div class="n">${typeof n==="number"?n:n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+/* ---------- board ---------- */
+function cardHtml(p){
+  const t = TITLES[p.title_key] || {color:"#888", short:p.title_key};
+  const a = firstArrival(p);
+  const prec = p.date_precision === "day" ? "" : `<span class="pill warn">${p.date_precision==="month"?"日付未確定":"日付未定"}</span>`;
+  const conf = p.confidence === "low" ? `<span class="pill dang">未確定情報</span>` :
+               p.confidence === "medium" ? `<span class="pill warn">要確認</span>` : "";
+  const rs = p.event_type === "restock" ? `<span class="pill ok">再販</span>` : "";
+  return `<div class="card" draggable="true" data-id="${p.id}" style="border-left-color:${t.color}">
+    <div class="meta"><span class="badge" style="background:${t.color}">${esc(t.short)}</span>
+      <span>${fmt(p.release_date)}</span>${dchip(p.release_date)}</div>
+    <div class="nm">${esc(p.product_name)}</div>
+    <div class="meta">${rs}${prec}${conf}<span class="pill">${esc(p.category||"")}</span></div>
+    ${a ? `<div class="arr">🚚 入荷 <b>${fmt(a.arrival_date)}</b> ＠${esc(a.supplier)}
+        ${a.quantity!=null?` / ${a.quantity}${esc(a.unit||"")}`:""}${a.unit_cost!=null?` / ${yen(a.unit_cost)}`:""}
+        <span class="pill">${esc(a.status||"")}</span></div>` : ""}
+  </div>`;
+}
+let groupBy = "status";
+function renderBoard(){
+  const v = visible();
+  let cols;
+  if (groupBy === "status"){
+    cols = STATUSES.map(s => [s, v.filter(p => p.status === s), s]);
+  } else {
+    const months = [...new Set(v.map(p => p.release_date.slice(0,7)))].sort();
+    cols = months.map(m => [m.slice(0,4)+"年"+Number(m.slice(5,7))+"月", v.filter(p => p.release_date.startsWith(m)), null]);
+  }
+  $("#view").innerHTML =
+    `<div style="margin-bottom:10px;display:flex;gap:8px;align-items:center">
+       <span class="sub">列の並び</span>
+       <div class="tabs"><button data-g="status" class="${groupBy==="status"?"on":""}">ステータス別</button>
+         <button data-g="month" class="${groupBy==="month"?"on":""}">発売月別</button></div></div>` +
+    `<div class="board">` + cols.map(([label, items, dropKey]) => {
+      items = items.slice().sort((a,b)=>a.release_date<b.release_date?-1:1);
+      return `<div class="col" ${dropKey!==null?`data-s="${esc(dropKey)}"`:""}>
+        <div class="colhead">${esc(label)}<span class="count">${items.length}</span></div>
+        ${items.map(cardHtml).join("") || '<div style="font-size:11px;color:var(--muted);padding:6px">なし</div>'}
+      </div>`;
+    }).join("") + `</div>` +
+    (groupBy === "status"
+      ? `<p class="legend">カードはドラッグして列を移動できます。移動後は右上の「JSON書き出し」で保存し、リポジトリの data/schedule.json を差し替えてください。</p>`
+      : `<p class="legend">発売月別ビューではドラッグ移動はできません（ステータス別に切り替えてください）。</p>`);
+  $("#view").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { groupBy = b.dataset.g; renderBoard(); });
+  wireBoard();
+}
+function wireBoard(){
+  let dragId = null;
+  document.querySelectorAll(".card").forEach(c => {
+    c.addEventListener("dragstart", e => { dragId = c.dataset.id; e.dataTransfer.effectAllowed = "move"; });
+    c.addEventListener("click", () => openDrawer(c.dataset.id));
+  });
+  document.querySelectorAll(".col").forEach(col => {
+    col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("drag"); });
+    col.addEventListener("dragleave", () => col.classList.remove("drag"));
+    col.addEventListener("drop", e => {
+      e.preventDefault(); col.classList.remove("drag");
+      const p = D.products.find(x => x.id === dragId);
+      if (p && p.status !== col.dataset.s){ p.status = col.dataset.s; dirty = true; render(); }
+    });
+  });
+}
+
+/* ---------- list ---------- */
+function renderList(){
+  const v = visible().slice().sort((a,b)=>a.release_date<b.release_date?-1:1);
+  $("#view").innerHTML = `<table><thead><tr>
+    <th>発売日</th><th></th><th>タイトル</th><th>商品名</th><th>種別</th>
+    <th>希望小売価格</th><th>入荷予定</th><th>状況</th><th>出典</th></tr></thead><tbody>` +
+    v.map(p => { const t = TITLES[p.title_key]||{}; const a = firstArrival(p);
+      return `<tr data-id="${p.id}" style="cursor:pointer">
+        <td style="white-space:nowrap">${p.release_date}${p.date_precision!=="day"?' <span class="pill warn">仮</span>':''}</td>
+        <td>${dchip(p.release_date)}</td>
+        <td><span class="badge" style="background:${t.color}">${esc(t.short||"")}</span></td>
+        <td>${esc(p.product_name)}${p.event_type==="restock"?' <span class="pill ok">再販</span>':''}</td>
+        <td>${esc(p.category||"")}</td>
+        <td>${esc(p.msrp||"—")}</td>
+        <td>${a?`${a.arrival_date}<br><span class="pill">${esc(a.supplier)}</span>`:"—"}</td>
+        <td>${esc(p.status)}</td>
+        <td>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式</a>`:""}</td>
+      </tr>`}).join("") + `</tbody></table>`;
+  document.querySelectorAll("tbody tr").forEach(r => r.onclick = e => {
+    if (e.target.tagName !== "A") openDrawer(r.dataset.id);
+  });
+}
+
+/* ---------- procurement ---------- */
+function renderProc(){
+  const rows = [];
+  visible().forEach(p => (p.procurements||[]).forEach(pr => rows.push({p, pr})));
+  rows.sort((a,b)=>a.pr.arrival_date<b.pr.arrival_date?-1:1);
+  const bySup = {};
+  rows.forEach(({pr}) => { if (pr.status === "見送り") return;
+    bySup[pr.supplier] = (bySup[pr.supplier]||0) + (procTotal(pr)||0); });
+  const sup = Object.entries(bySup).sort((a,b)=>b[1]-a[1]);
+
+  $("#view").innerHTML = (rows.length === 0 ? `<div class="empty">
+      入荷予定はまだ登録されていません。<br>
+      商品カードを開いて「入荷予定を追加」するか、<code>templates/入荷予定_テンプレート.csv</code> を埋めて<br>
+      <code>python3 tools/import_csv.py 入荷予定.csv</code> で一括取り込みしてください。</div>` :
+    `<table><thead><tr><th>入荷予定日</th><th></th><th>正規発売日</th><th>前倒し</th><th>タイトル</th>
+      <th>商品名</th><th>仕入先</th><th class="n">数量</th><th class="n">仕入単価</th><th class="n">仕入額</th><th>状況</th><th>備考</th>
+      </tr></thead><tbody>` +
+    rows.map(({p,pr}) => { const t = TITLES[p.title_key]||{};
+      const lead = Math.round((parse(p.release_date)-parse(pr.arrival_date))/86400000);
+      return `<tr data-id="${p.id}" style="cursor:pointer">
+        <td style="white-space:nowrap">${pr.arrival_date}</td><td>${dchip(pr.arrival_date)}</td>
+        <td style="white-space:nowrap;color:var(--muted)">${p.release_date}</td>
+        <td>${lead>0?`<span class="pill ok">${lead}日前</span>`:lead===0?'<span class="pill">当日</span>':`<span class="pill dang">${-lead}日後</span>`}</td>
+        <td><span class="badge" style="background:${t.color}">${esc(t.short||"")}</span></td>
+        <td>${esc(p.product_name)}</td><td>${esc(pr.supplier)}</td>
+        <td class="n">${pr.quantity!=null?pr.quantity+esc(pr.unit||""):"—"}</td>
+        <td class="n">${yen(pr.unit_cost)}</td><td class="n">${yen(procTotal(pr))}</td>
+        <td>${esc(pr.status||"")}</td><td style="color:var(--muted)">${esc(pr.note||"")}</td></tr>`;
+    }).join("") + `</tbody></table>`)
+    + (sup.length ? `<h3 style="font-size:13px;margin:18px 0 6px">仕入先別 想定仕入額（見送りを除く）</h3>
+       <table><tbody>` + sup.map(([s,v]) =>
+        `<tr><td>${esc(s)}</td><td class="n">${yen(v)}</td></tr>`).join("") +
+        `<tr style="font-weight:700"><td>合計</td><td class="n">${yen(sup.reduce((a,b)=>a+b[1],0))}</td></tr></tbody></table>` : "");
+  document.querySelectorAll("tbody tr[data-id]").forEach(r => r.onclick = () => openDrawer(r.dataset.id));
+}
+
+/* ---------- calendar ---------- */
+function calEvents(){
+  const map = {};
+  visible().forEach(p => {
+    (map[p.release_date] = map[p.release_date]||[]).push({p, kind:"release", label:p.event_type==="restock"?"再販":"発売"});
+    (p.procurements||[]).forEach(pr => {
+      if (!pr.arrival_date) return;
+      (map[pr.arrival_date] = map[pr.arrival_date]||[]).push({p, kind:"arrival", label:"入荷", pr});
+    });
+  });
+  return map;
+}
+function renderCal(){
+  const map = calEvents();
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  const first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
+  let html = `<div class="calhead"><button id="prev">◀</button>
+    <strong style="font-size:15px">${y}年${m+1}月</strong>
+    <button id="next">▶</button><button id="tdy">今月</button>
+    <span class="legend">■=発売/再販　斜線=入荷（法人先行入荷）</span></div><div class="cal">`;
+  html += wd.map(d=>`<div class="dow">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++){
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i);
+    const k = iso(d), evs = map[k] || [];
+    const cls = ["cell", d.getMonth()!==m?"other":"", iso(d)===iso(TODAY)?"today":"",
+                 d.getDay()===0?"sun":"", d.getDay()===6?"sat":""].filter(Boolean).join(" ");
+    html += `<div class="${cls}"><div class="d">${d.getDate()}</div>` + evs.map(e => {
+      const t = TITLES[e.p.title_key]||{color:"#888",short:""};
+      const txt = e.kind === "arrival"
+        ? `🚚 ${e.p.product_name}＠${e.pr.supplier}`
+        : `${t.short} ${e.p.product_name}`;
+      return `<div class="ev ${e.kind}" data-id="${e.p.id}" style="background-color:${t.color}" title="${esc(e.label+"｜"+txt)}">${esc(txt)}</div>`;
+    }).join("") + `</div>`;
+  }
+  html += `</div>`;
+  $("#view").innerHTML = html;
+  $("#prev").onclick = () => { calCursor = new Date(y, m-1, 1); renderCal(); };
+  $("#next").onclick = () => { calCursor = new Date(y, m+1, 1); renderCal(); };
+  $("#tdy").onclick = () => { calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); renderCal(); };
+  document.querySelectorAll(".ev").forEach(e => e.onclick = () => openDrawer(e.dataset.id));
+}
+
+/* ---------- drawer ---------- */
+let openId = null;
+function openDrawer(id){
+  const p = D.products.find(x => x.id === id); if (!p) return;
+  openId = id;
+  const t = TITLES[p.title_key]||{};
+  const prs = (p.procurements||[]).slice().sort((a,b)=>a.arrival_date<b.arrival_date?-1:1);
+  $("#dbody").innerHTML = `
+    <span class="badge" style="background:${t.color}">${esc(t.name||"")}</span>
+    <h2>${esc(p.product_name)}</h2>
+    <div class="kv">
+      <div>発売日</div><div>${p.release_date} ${dchip(p.release_date)} ${p.date_precision!=="day"?'<span class="pill warn">日付未確定</span>':''}</div>
+      <div>区分</div><div>${p.event_type==="restock"?"再販":"発売"} / ${esc(p.category||"")}</div>
+      <div>希望小売価格</div><div>${esc(p.msrp||"未発表")}</div>
+      <div>確度</div><div>${p.confidence}</div>
+      <div>ステータス</div><div><select id="st">${STATUSES.map(s=>`<option ${s===p.status?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
+      <div>備考</div><div>${esc(p.note||"—")}</div>
+      <div>出典</div><div>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式ページ</a>`:"—"}</div>
+    </div>
+    <h3 style="font-size:13px;margin:14px 0 4px">入荷（仕入）予定</h3>
+    ${prs.length ? prs.map((pr,i)=>{
+      const lead = Math.round((parse(p.release_date)-parse(pr.arrival_date))/86400000);
+      return `<div class="card" style="border-left-color:${t.color};cursor:default">
+        <div class="meta"><b>${pr.arrival_date}</b> ${dchip(pr.arrival_date)}
+          ${lead>0?`<span class="pill ok">発売${lead}日前</span>`:""}
+          <span class="pill">${esc(pr.status||"")}</span></div>
+        <div class="nm">${esc(pr.supplier)}</div>
+        <div class="meta">${pr.quantity!=null?pr.quantity+esc(pr.unit||""):"数量未定"}
+          ・単価 ${yen(pr.unit_cost)}・計 ${yen(procTotal(pr))}</div>
+        ${pr.note?`<div class="arr">${esc(pr.note)}</div>`:""}
+        <div style="margin-top:6px"><button data-del="${i}" style="font-size:11px;padding:2px 8px">削除</button></div>
+      </div>`}).join("") : `<div style="font-size:12px;color:var(--muted)">未登録</div>`}
+    <h3 style="font-size:13px;margin:14px 0 4px">入荷予定を追加</h3>
+    <div class="form">
+      <label class="wide">仕入先<input type="text" id="f_sup" placeholder="〇〇卸(株)"></label>
+      <label>入荷予定日<input type="date" id="f_date" value="${p.release_date}"></label>
+      <label>単位<select id="f_unit"><option>BOX</option><option>CT</option><option>個</option><option>パック</option></select></label>
+      <label>数量<input type="number" id="f_qty" min="0" step="1"></label>
+      <label>仕入単価(円)<input type="number" id="f_cost" min="0" step="1"></label>
+      <label class="wide">ステータス<select id="f_st">${PROC_STATUSES.map(s=>`<option>${s}</option>`).join("")}</select></label>
+      <label class="wide">備考<input type="text" id="f_note" placeholder="1CT=24BOX / 着荷後即検品 など"></label>
+    </div>
+    <button id="f_add" style="margin-top:8px;width:100%;font-weight:700">この入荷予定を追加</button>
+    <div class="hint">追加・変更はこの画面上（メモリ内）に保持されます。作業が終わったら右上の
+      <b>「JSON書き出し」</b>でファイルを保存し、リポジトリの <code>data/schedule.json</code> を差し替えて
+      <code>python3 tools/build.py</code> を実行 → Googleカレンダーに反映されます。</div>`;
+  $("#drawer").classList.add("on"); $("#backdrop").classList.add("on");
+  $("#st").onchange = e => { p.status = e.target.value; dirty = true; render(); openDrawer(id); };
+  $("#f_add").onclick = () => {
+    const sup = $("#f_sup").value.trim(), dt = $("#f_date").value;
+    if (!sup || !dt){ alert("仕入先と入荷予定日は必須です"); return; }
+    p.procurements = p.procurements || [];
+    p.procurements.push({supplier:sup, arrival_date:dt, unit:$("#f_unit").value,
+      quantity: $("#f_qty").value===""?null:Number($("#f_qty").value),
+      unit_cost: $("#f_cost").value===""?null:Number($("#f_cost").value),
+      status: $("#f_st").value, note: $("#f_note").value.trim()});
+    if (p.status === "情報収集") p.status = "発注検討";
+    dirty = true; render(); openDrawer(id);
+  };
+  $("#dbody").querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    p.procurements.splice(Number(b.dataset.del), 1); dirty = true; render(); openDrawer(id);
+  });
+}
+function closeDrawer(){ $("#drawer").classList.remove("on"); $("#backdrop").classList.remove("on"); openId = null; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+/* ---------- export ---------- */
+$("#export").onclick = () => {
+  const sup = new Set();
+  D.products.forEach(p => (p.procurements||[]).forEach(pr => pr.supplier && sup.add(pr.supplier)));
+  D.meta.suppliers = [...sup].sort();
+  const blob = new Blob([JSON.stringify(D, null, 2) + "\n"], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "schedule.json"; a.click();
+  URL.revokeObjectURL(a.href); dirty = false;
+};
+window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- boot ---------- */
+$("#tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  view = b.dataset.v;
+  [...$("#tabs").children].forEach(x => x.classList.toggle("on", x === b));
+  render();
+};
+$("#q").oninput = e => { query = e.target.value; render(); };
+function render(){
+  renderKpis();
+  if (view === "board") renderBoard();
+  else if (view === "cal") renderCal();
+  else if (view === "list") renderList();
+  else renderProc();
+}
+$("#updated").textContent = "データ更新日 " + D.meta.updated_at + "／商品 " + D.products.length + "件";
+renderChips(); render();
+</script>
+</body>
+</html>

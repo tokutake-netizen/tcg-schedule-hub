@@ -205,6 +205,13 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write(";\n")
 
+    # 単体配布用（データを埋め込んだ1ファイル版。メール添付やローカル閲覧用）
+    with open(os.path.join(DOCS, "index.html"), encoding="utf-8") as f:
+        html = f.read()
+    inline = "<script>window.TCG_DATA = %s;</script>" % json.dumps(data, ensure_ascii=False)
+    with open(os.path.join(BUILD, "viewer_standalone.html"), "w", encoding="utf-8") as f:
+        f.write(html.replace('<script src="data.js"></script>', inline))
+
     events = build_events(data)
     write_ics(events, os.path.join(DOCS, "tcg-schedule.ics"))
     with open(os.path.join(BUILD, "calendar_plan.json"), "w", encoding="utf-8") as f:

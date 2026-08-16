@@ -30,7 +30,16 @@ fi
 
 if ! gh auth status >/dev/null 2>&1; then
   say "GitHub にログインします（ブラウザが開きます）"
-  gh auth login --web --git-protocol https
+  gh auth login --web --git-protocol https -s workflow
+fi
+
+# .github/workflows/ を含むリポジトリの push には 'workflow' 権限が必要
+if [ -d .github/workflows ] && ! gh auth status 2>&1 | grep -q "workflow"; then
+  say "GitHub Actions の設定ファイルを含むため、'workflow' 権限を追加します"
+  echo "  ブラウザが開きます。表示される8桁のコードを貼り付けて承認してください。"
+  gh auth refresh -h github.com -s workflow
+  # git が古い認証情報をキャッシュしている場合に備えて更新
+  gh auth setup-git >/dev/null 2>&1 || true
 fi
 
 # ---------------------------------------------------------------- 安全確認

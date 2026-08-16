@@ -1,0 +1,4 @@
+product_id,supplier,arrival_date,unit,quantity,unit_cost,status,note
+op-op17,〇〇卸(株),2026-08-19,BOX,50,3600,発注済,発売3日前フライング入荷。着荷後即検品
+op-op17,△△商事,2026-08-20,CT,2,86400,打診中,1CT=24BOX。単価は要交渉
+ygo-cg2142,〇〇卸(株),2026-10-28,BOX,30,4200,見積待ち,初回特典+1ボーナスパック付き分を確保したい

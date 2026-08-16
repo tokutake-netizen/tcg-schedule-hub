@@ -168,8 +168,57 @@ def build_events(data):
 
         for pr in p.get("procurements") or []:
             events.append(_arrival_event(p, pr, short))
+    events = _merge_restock_batches(data, events, titles)
     events.sort(key=lambda e: (e["date"], e["kind"], e["summary"]))
     return events
+
+
+def _merge_restock_batches(data, events, titles):
+    """同じ再販ロット(batch)で merge_calendar=true のものは、カレンダー上1件にまとめる。"""
+    batches = {}
+    for p in data["products"]:
+        if p.get("event_type") == "restock" and p.get("batch") and p.get("merge_calendar"):
+            batches.setdefault(p["batch"], []).append(p)
+
+    drop, add = set(), []
+    for batch, items in batches.items():
+        if len(items) < 2:
+            continue
+        items.sort(key=lambda p: (p["title_key"], p["product_name"]))
+        for p in items:
+            drop.add("release-%s@tcg-schedule-hub" % p["id"])
+
+        head = items[0]
+        shorts = []
+        for p in items:
+            s = titles.get(p["title_key"], {}).get("short", p["title_key"])
+            if s not in shorts:
+                shorts.append(s)
+        prec = {"day": "", "month": "（月内・日付未確定）", "tbd": "（日付未定・仮）"}[head["date_precision"]]
+        conf = {"high": "", "medium": " ※要確認", "low": " ※未確定情報"}[head["confidence"]]
+
+        lines = ["【再販】%d点（%s）" % (len(items), "/".join(shorts)), ""]
+        for p in items:
+            s = titles.get(p["title_key"], {}).get("short", p["title_key"])
+            lines.append("・[%s] %s%s" % (s, p["product_name"],
+                                         "（%s）" % p["msrp"] if p.get("msrp") else ""))
+        if head.get("note"):
+            lines += ["", "備考: %s" % head["note"]]
+        if head.get("source_url"):
+            lines.append("出典: %s" % head["source_url"])
+
+        add.append({
+            "uid": "restock-batch-%s@tcg-schedule-hub" % batch,
+            "product_id": head["id"],
+            "kind": "release",
+            "date": head["release_date"],
+            "summary": "【%s/再販】%d点まとめ（%s ほか）%s%s"
+                       % ("/".join(shorts), len(items), items[0]["product_name"], prec, conf),
+            "description": "\n".join(lines),
+            "location": "",
+        })
+
+    return [e for e in events if e["uid"] not in drop] + add
 
 
 def write_ics(events, path, stamp="20260815T000000Z"):

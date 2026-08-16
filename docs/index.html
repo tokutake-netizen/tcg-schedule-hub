@@ -102,6 +102,14 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .close{position:absolute;top:12px;right:14px;border:none;background:transparent;font-size:20px;color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:40px}
 .legend{font-size:11px;color:var(--muted);margin:8px 0 0}
+.picklist{max-height:230px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0 2px;background:var(--panel)}
+.pick{display:flex;align-items:center;gap:7px;padding:5px 8px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.pick:last-child{border-bottom:none}
+.pick:hover{background:rgba(47,109,246,.06)}
+.pick input{width:auto;margin:0;flex:0 0 auto}
+.pick .pd{color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.pick .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:100%;resize:vertical}
 </style>
 </head>
 <body>
@@ -353,22 +361,55 @@ function renderMaster(){
     }).join("") + `</tbody></table>`;
 }
 
-/* ---------- 再販の手入力（ドロップダウン方式） ---------- */
+/* ---------- 再販の手入力（複数選択＋自由記入） ---------- */
+let restockPick = new Set();      // 選択中の商品ID
+function restockList(){
+  const k = $("#r_title").value;
+  const q = ($("#r_filter").value || "").trim().toLowerCase();
+  const items = D.products
+    .filter(p => p.event_type !== "restock")
+    .filter(p => !k || p.title_key === k)
+    .filter(p => !q || (p.product_name + " " + (p.code||"") + " " + (p.category||"")).toLowerCase().includes(q))
+    .sort((a,b) => a.release_date > b.release_date ? -1 : 1);
+  $("#r_list").innerHTML = items.length ? items.map(p => {
+    const t = TITLES[p.title_key] || {};
+    return `<label class="pick"><input type="checkbox" value="${p.id}" ${restockPick.has(p.id)?"checked":""}>
+      <span class="badge" style="background:${t.color}">${esc(t.short||"")}</span>
+      <span class="pd">${p.release_date}</span>
+      <span class="pn">${esc(p.code?"["+p.code+"] ":"")}${esc(p.product_name)}</span></label>`;
+  }).join("") : `<div style="padding:10px;color:var(--muted);font-size:12px">該当する商品がありません</div>`;
+  $("#r_list").querySelectorAll("input[type=checkbox]").forEach(c => c.onchange = () => {
+    c.checked ? restockPick.add(c.value) : restockPick.delete(c.value);
+    updatePickCount();
+  });
+  updatePickCount();
+}
+function updatePickCount(){
+  const free = ($("#r_free").value || "").split("\n").map(x=>x.trim()).filter(Boolean).length;
+  $("#r_count").textContent = "選択中 " + restockPick.size + " 点" + (free ? "（＋自由記入 " + free + " 点）" : "");
+  $("#r_count").style.color = (restockPick.size + free) ? "var(--accent)" : "var(--muted)";
+}
+
 function openRestock(){
+  restockPick = new Set();
   const titlesWith = D.meta.titles.filter(t => D.products.some(p => p.title_key === t.key));
   $("#dbody").innerHTML = `
     <span class="badge" style="background:var(--ok)">再販の登録</span>
     <h2>再販スケジュールを追加</h2>
-    <p class="legend" style="margin-top:0">どの商品が・いつ再販されるかを、登録済みの商品マスター（過去商品を含む）から選んで登録します。</p>
+    <p class="legend" style="margin-top:0">再販は複数商品がまとめて出ることが多いため、<b>商品は何点でも選べます</b>。
+      マスターに無いものは自由記入欄に1行1商品で足してください。</p>
     <div class="form">
-      <label class="wide">① タイトル
-        <select id="r_title"><option value="">— 選択してください —</option>
+      <label class="wide">① タイトルで絞り込み（任意・複数タイトルをまたいで選べます）
+        <select id="r_title"><option value="">すべてのタイトル</option>
           ${titlesWith.map(t=>`<option value="${t.key}">${esc(t.name)}</option>`).join("")}</select></label>
-      <label class="wide">② 再販される商品
-        <select id="r_prod" disabled><option value="">先にタイトルを選択</option></select></label>
-      <label class="wide" id="r_newwrap" style="display:none">商品名（マスターに無い場合はこちらに入力）
-        <input type="text" id="r_new" placeholder="例: ブースターパック 〇〇【OP-XX】 再販分"></label>
-      <label>③ 再販日<input type="date" id="r_date"></label>
+      <label class="wide">② 再販される商品（複数選択可） <span id="r_count" class="sub">選択中 0 点</span>
+        <input type="text" id="r_filter" placeholder="商品名・型番で絞り込み…"></label>
+    </div>
+    <div id="r_list" class="picklist"></div>
+    <div class="form">
+      <label class="wide">マスターに無い商品（1行に1商品）
+        <textarea id="r_free" rows="3" placeholder="ブースターパック 〇〇【OP-XX】&#10;スタートデッキ △△"></textarea></label>
+      <label>③ 再販日（全商品共通）<input type="date" id="r_date"></label>
       <label>日付の確度
         <select id="r_prec"><option value="day">確定（日付まで）</option>
           <option value="month">月内・日未定</option><option value="tbd">未定（仮置き）</option></select></label>
@@ -377,15 +418,18 @@ function openRestock(){
           <option value="medium" selected>問屋・流通からの連絡</option>
           <option value="low">未確定の噂ベース</option></select></label>
       <label class="wide">情報ソース（任意）<input type="text" id="r_src" placeholder="公式URL や「〇〇卸 田中さん 8/15 TEL」など"></label>
-      <label class="wide">備考（任意）<input type="text" id="r_note" placeholder="数量限定 / 初回のみ特典なし など"></label>
+      <label class="wide">備考（任意・全商品に付きます）<input type="text" id="r_note" placeholder="数量限定 / 初回のみ特典なし など"></label>
+      <label class="wide" style="flex-direction:row;align-items:center;gap:6px">
+        <input type="checkbox" id="r_merge" checked style="width:auto">
+        Googleカレンダーには<b>1件にまとめて</b>登録する（明細は予定の詳細に記載）</label>
     </div>
-    <h3 style="font-size:13px;margin:16px 0 4px">入荷（仕入）予定も同時に登録する（任意）</h3>
+    <h3 style="font-size:13px;margin:16px 0 4px">入荷（仕入）予定も同時に登録する（任意・選んだ全商品に同じ内容が入ります）</h3>
     <div class="form">
       <label class="wide">仕入先<input type="text" id="r_sup" list="suplist" placeholder="〇〇卸(株)">
         <datalist id="suplist">${(D.meta.suppliers||[]).map(s=>`<option value="${esc(s)}">`).join("")}</datalist></label>
       <label>入荷予定日<input type="date" id="r_adate"></label>
       <label>単位<select id="r_unit"><option>BOX</option><option>CT</option><option>個</option><option>パック</option></select></label>
-      <label>数量<input type="number" id="r_qty" min="0" step="1"></label>
+      <label>数量（1商品あたり）<input type="number" id="r_qty" min="0" step="1"></label>
       <label>仕入単価(円)<input type="number" id="r_cost" min="0" step="1"></label>
     </div>
     <button id="r_add" style="margin-top:10px;width:100%;font-weight:700">再販スケジュールを登録</button>
@@ -393,58 +437,77 @@ function openRestock(){
       <code>python3 tools/build.py</code> → push で、ビュアーとGoogleカレンダーの両方に反映されます。</div>`;
   $("#drawer").classList.add("on"); $("#backdrop").classList.add("on"); openId = null;
 
-  const sel = $("#r_prod");
-  $("#r_title").onchange = e => {
-    const k = e.target.value;
-    if (!k){ sel.disabled = true; sel.innerHTML = `<option value="">先にタイトルを選択</option>`; return; }
-    const items = D.products.filter(p => p.title_key === k && p.event_type !== "restock")
-      .sort((a,b)=>a.release_date>b.release_date?-1:1);
-    sel.disabled = false;
-    sel.innerHTML = `<option value="">— 商品を選択 —</option>` + items.map(p =>
-      `<option value="${p.id}">${esc(p.release_date)}　${esc(p.code?"["+p.code+"] ":"")}${esc(p.product_name)}</option>`
-    ).join("") + `<option value="__new__">＋ マスターに無い商品を手入力</option>`;
-    $("#r_newwrap").style.display = "none";
-  };
-  sel.onchange = () => { $("#r_newwrap").style.display = sel.value === "__new__" ? "" : "none"; };
+  $("#r_title").onchange = restockList;
+  $("#r_filter").oninput = restockList;
+  $("#r_free").oninput = updatePickCount;
+  restockList();
 
   $("#r_add").onclick = () => {
-    const tk = $("#r_title").value, base = sel.value, dt = $("#r_date").value;
-    if (!tk || !base || !dt){ alert("タイトル・商品・再販日は必須です"); return; }
-    const src = D.products.find(p => p.id === base);
-    const name = base === "__new__" ? $("#r_new").value.trim() : (src ? src.product_name : "");
-    if (!name){ alert("商品名を入力してください"); return; }
+    const dt = $("#r_date").value;
+    const picked = [...restockPick];
+    const freeNames = ($("#r_free").value || "").split("\n").map(x => x.trim()).filter(Boolean);
+    if (!dt){ alert("再販日を入力してください"); return; }
+    if (!picked.length && !freeNames.length){ alert("商品を1点以上選ぶか、自由記入欄に入力してください"); return; }
+    const freeTitle = $("#r_title").value;
+    if (freeNames.length && !freeTitle){
+      alert("自由記入の商品を登録するには、①でタイトルを選んでください"); return; }
 
-    let id = "restock-" + (base === "__new__" ? tk : base) + "-" + dt.replace(/-/g,"");
-    let n = 2; while (D.products.some(p => p.id === id)) id = id + "-" + (n++);
-    const rec = {
-      id, title_key: tk,
-      product_name: name + "（再販）",
-      code: src ? src.code : null,
-      category: src ? src.category : "再販",
-      release_date: dt,
-      date_precision: $("#r_prec").value,
-      event_type: "restock",
-      msrp: src ? src.msrp : null,
-      source_url: $("#r_src").value.trim(),
-      confidence: $("#r_conf").value,
-      note: [$("#r_note").value.trim(), src ? "初回発売日: " + src.release_date : ""].filter(Boolean).join(" / "),
-      status: "情報収集",
-      procurements: [],
-    };
+    const stamp = dt.replace(/-/g, "");
+    let batch = "rs" + stamp;
+    let bn = 2; while (D.products.some(p => p.batch === batch)) batch = "rs" + stamp + "-" + (bn++);
+    const merge = $("#r_merge").checked;
     const sup = $("#r_sup").value.trim(), adt = $("#r_adate").value;
-    if (sup && adt){
-      rec.procurements.push({supplier: sup, arrival_date: adt, unit: $("#r_unit").value,
-        quantity: $("#r_qty").value===""?null:Number($("#r_qty").value),
-        unit_cost: $("#r_cost").value===""?null:Number($("#r_cost").value),
-        status: "打診中", note: ""});
-      rec.status = "発注検討";
-    }
-    D.products.push(rec);
-    D.products.sort((a,b)=>a.release_date<b.release_date?-1:1);
+    const noteBase = $("#r_note").value.trim();
+
+    const entries = picked.map(id => {
+      const src = D.products.find(p => p.id === id);
+      return {key: id, title_key: src.title_key, name: src.product_name,
+              code: src.code || null, category: src.category || "再販",
+              msrp: src.msrp || null, first: src.release_date};
+    }).concat(freeNames.map((nm, i) => ({
+      key: "new" + i, title_key: freeTitle, name: nm,
+      code: null, category: "再販", msrp: null, first: null})));
+
+    const added = [];
+    entries.forEach(e => {
+      let id = "restock-" + e.key + "-" + stamp;
+      let n = 2; while (D.products.some(p => p.id === id)) id = id + "-" + (n++);
+      const rec = {
+        id, title_key: e.title_key,
+        product_name: e.name + "（再販）",
+        code: e.code, category: e.category,
+        release_date: dt,
+        date_precision: $("#r_prec").value,
+        event_type: "restock",
+        msrp: e.msrp,
+        source_url: $("#r_src").value.trim(),
+        confidence: $("#r_conf").value,
+        note: [noteBase, e.first ? "初回発売日: " + e.first : ""].filter(Boolean).join(" / "),
+        status: "情報収集",
+        batch: batch,
+        merge_calendar: merge,
+        procurements: [],
+      };
+      if (sup && adt){
+        rec.procurements.push({supplier: sup, arrival_date: adt, unit: $("#r_unit").value,
+          quantity: $("#r_qty").value === "" ? null : Number($("#r_qty").value),
+          unit_cost: $("#r_cost").value === "" ? null : Number($("#r_cost").value),
+          status: "打診中", note: ""});
+        rec.status = "発注検討";
+      }
+      D.products.push(rec);
+      added.push(rec.product_name);
+    });
+
+    D.products.sort((a,b) => a.release_date < b.release_date ? -1 : 1);
     dirty = true; closeDrawer();
     view = "list"; [...$("#tabs").children].forEach(x => x.classList.toggle("on", x.dataset.v === "list"));
+    query = ""; $("#q").value = "";
     render();
-    alert("再販「" + rec.product_name + "」を " + dt + " で登録しました。\n右上の「JSON書き出し」で保存してください。");
+    alert(dt + " の再販として " + added.length + " 点を登録しました。\n" +
+          added.slice(0, 8).map(n => "・" + n).join("\n") +
+          (added.length > 8 ? "\n…ほか " + (added.length - 8) + " 点" : "") +
+          "\n\n右上の「JSON書き出し」で保存してください。");
   };
 }
 $("#addRestock").onclick = openRestock;

@@ -15,10 +15,12 @@ import os
 import re
 import sys
 import hashlib
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "schedule.json")
+# 仕入先・仕入単価などの機微データはこちらに分離する（.gitignore 済み・公開リポジトリに載らない）
+LOCAL = os.path.join(ROOT, "data", "procurement.local.json")
 DOCS = os.path.join(ROOT, "docs")
 BUILD = os.path.join(ROOT, "build")
 
@@ -30,11 +32,47 @@ VALID_CONFIDENCE = {"high", "medium", "low"}
 
 def load():
     with open(SRC, encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    merge_local_procurements(data)
+    return data
+
+
+def merge_local_procurements(data):
+    """data/procurement.local.json があれば入荷（仕入）予定をマージする。
+
+    schedule.json には仕入先・仕入単価を書かない運用にすることで、
+    公開リポジトリに取引条件が載らないようにしている。
+    """
+    if not os.path.exists(LOCAL):
+        return 0
+    with open(LOCAL, encoding="utf-8") as f:
+        local = json.load(f)
+    by_id = {p["id"]: p for p in data["products"]}
+    n = 0
+    for pid, rows in (local.get("procurements") or local).items():
+        if pid not in by_id or not isinstance(rows, list):
+            continue
+        cur = by_id[pid].setdefault("procurements", [])
+        for r in rows:
+            hit = next((x for x in cur if x.get("supplier") == r.get("supplier")
+                        and x.get("arrival_date") == r.get("arrival_date")), None)
+            if hit:
+                hit.update(r)
+            else:
+                cur.append(r)
+            n += 1
+        cur.sort(key=lambda x: (x.get("arrival_date") or "", x.get("supplier") or ""))
+    sup = set(data["meta"].get("suppliers") or [])
+    for p in data["products"]:
+        for pr in p.get("procurements") or []:
+            if pr.get("supplier"):
+                sup.add(pr["supplier"])
+    data["meta"]["suppliers"] = sorted(sup)
+    return n
 
 
 def validate(data):
-    errors = []
+    errors, warnings = [], []
     title_keys = {t["key"] for t in data["meta"]["titles"]}
     statuses = set(data["meta"]["statuses"])
     seen_ids = set()
@@ -66,8 +104,8 @@ def validate(data):
                 errors.append("%s: arrival_date が YYYY-MM-DD ではありません: %r" % (tag, pr.get("arrival_date")))
             if (not p.get("archived") and pr.get("arrival_date") and p.get("release_date")
                     and pr["arrival_date"] > p["release_date"]):
-                errors.append("%s: 入荷日が発売日より後です（要確認）" % tag)
-    return errors
+                warnings.append("%s: 入荷日が発売日より後です（入荷遅延なら問題ありません）" % tag)
+    return errors, warnings
 
 
 # ---------------------------------------------------------------- ICS
@@ -96,7 +134,7 @@ def fold(line):
     return "\r\n".join(out)
 
 
-def _arrival_event(p, pr, short):
+def _arrival_event(p, pr, short, idx=0):
     qty = pr.get("quantity")
     unit = pr.get("unit") or ""
     cost = pr.get("unit_cost")
@@ -115,8 +153,9 @@ def _arrival_event(p, pr, short):
     if pr.get("note"):
         lines.append("備考: %s" % pr["note"])
     return {
-        "uid": "arrival-%s-%s@tcg-schedule-hub" % (
-            p["id"], hashlib.md5(("%s|%s" % (pr["supplier"], pr["arrival_date"])).encode("utf-8")).hexdigest()[:8]),
+        "uid": "arrival-%s-%d-%s@tcg-schedule-hub" % (
+            p["id"], idx,
+            hashlib.md5(("%s|%s" % (pr["supplier"], pr["arrival_date"])).encode("utf-8")).hexdigest()[:8]),
         "product_id": p["id"],
         "kind": "arrival",
         "date": pr["arrival_date"],
@@ -136,8 +175,8 @@ def build_events(data):
         # 過去商品（マスター用アーカイブ）は発売イベントをカレンダーに出さない。
         # ただし入荷予定が入っていればそれは出す。
         if p.get("archived") and p.get("event_type") != "restock":
-            for pr in p.get("procurements") or []:
-                events.append(_arrival_event(p, pr, short))
+            for i, pr in enumerate(p.get("procurements") or []):
+                events.append(_arrival_event(p, pr, short, i))
             continue
         kind = "発売" if p["event_type"] == "release" else "再販"
         prec = {"day": "", "month": "（月内・日付未確定）", "tbd": "（日付未定・仮）"}[p["date_precision"]]
@@ -166,8 +205,8 @@ def build_events(data):
             "location": "",
         })
 
-        for pr in p.get("procurements") or []:
-            events.append(_arrival_event(p, pr, short))
+        for i, pr in enumerate(p.get("procurements") or []):
+            events.append(_arrival_event(p, pr, short, i))
     events = _merge_restock_batches(data, events, titles)
     events.sort(key=lambda e: (e["date"], e["kind"], e["summary"]))
     return events
@@ -178,10 +217,11 @@ def _merge_restock_batches(data, events, titles):
     batches = {}
     for p in data["products"]:
         if p.get("event_type") == "restock" and p.get("batch") and p.get("merge_calendar"):
-            batches.setdefault(p["batch"], []).append(p)
+            # 日付もキーに含める。ロット内の一部だけ日付を直しても取りこぼさない
+            batches.setdefault((p["batch"], p["release_date"]), []).append(p)
 
     drop, add = set(), []
-    for batch, items in batches.items():
+    for (batch, bdate), items in batches.items():
         if len(items) < 2:
             continue
         items.sort(key=lambda p: (p["title_key"], p["product_name"]))
@@ -208,7 +248,7 @@ def _merge_restock_batches(data, events, titles):
             lines.append("出典: %s" % head["source_url"])
 
         add.append({
-            "uid": "restock-batch-%s@tcg-schedule-hub" % batch,
+            "uid": "restock-batch-%s-%s@tcg-schedule-hub" % (batch, bdate.replace("-", "")),
             "product_id": head["id"],
             "kind": "release",
             "date": head["release_date"],
@@ -221,7 +261,8 @@ def _merge_restock_batches(data, events, titles):
     return [e for e in events if e["uid"] not in drop] + add
 
 
-def write_ics(events, path, stamp="20260815T000000Z"):
+def write_ics(events, path, stamp=None):
+    stamp = stamp or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = ["BEGIN:VCALENDAR", "VERSION:2.0",
            "PRODID:-//tcg-schedule-hub//JP//JA",
            "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
@@ -248,7 +289,9 @@ def write_ics(events, path, stamp="20260815T000000Z"):
 
 def main():
     data = load()
-    errors = validate(data)
+    errors, warnings = validate(data)
+    for w in warnings:
+        print("  ! 警告: " + w, file=sys.stderr)
     if errors:
         print("バリデーションエラー:", file=sys.stderr)
         for e in errors:
@@ -267,7 +310,8 @@ def main():
     # 単体配布用（データを埋め込んだ1ファイル版。メール添付やローカル閲覧用）
     with open(os.path.join(DOCS, "index.html"), encoding="utf-8") as f:
         html = f.read()
-    inline = "<script>window.TCG_DATA = %s;</script>" % json.dumps(data, ensure_ascii=False)
+    inline = ("<script>window.TCG_DATA = %s;</script>"
+              % json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     with open(os.path.join(BUILD, "viewer_standalone.html"), "w", encoding="utf-8") as f:
         f.write(html.replace('<script src="data.js"></script>', inline))
 
@@ -277,6 +321,8 @@ def main():
         json.dump(events, f, ensure_ascii=False, indent=2)
 
     n_arr = sum(1 for e in events if e["kind"] == "arrival")
+    if os.path.exists(LOCAL):
+        print("  (data/procurement.local.json をマージしました)")
     print("OK: 商品 %d件 / イベント %d件（発売・再販 %d、入荷 %d）"
           % (len(data["products"]), len(events), len(events) - n_arr, n_arr))
     print("  -> docs/data.js")

@@ -5,3 +5,6 @@ __pycache__/
 /入荷予定.csv
 /商品.csv
 /*.local.csv
+
+# 仕入先・仕入単価などの機微データ（公開リポジトリに置かない）
+data/procurement.local.json

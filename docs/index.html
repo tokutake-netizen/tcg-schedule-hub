@@ -73,7 +73,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* calendar */
 .calhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .cal .dow{background:var(--chip);padding:6px;text-align:center;font-size:11px;color:var(--muted);font-weight:700}
 .cell{background:var(--panel);min-height:104px;padding:5px 6px}
 .cell.other{background:var(--chip);opacity:.55}
@@ -151,6 +151,7 @@ const TITLES = {}; D.meta.titles.forEach(t => TITLES[t.key] = t);
 const STATUSES = D.meta.statuses;
 const PROC_STATUSES = ["打診中","見積待ち","発注済","確定","入荷済","見送り"];
 const TODAY = new Date(new Date().toDateString());
+let TODAY_ISO = "";
 let view = "board";
 let hidden = new Set();
 let query = "";
@@ -159,6 +160,7 @@ let calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
+const safeUrl = u => /^https?:\/\//i.test(String(u||"").trim()) ? String(u).trim() : "";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const d2 = n => String(n).padStart(2,"0");
 const iso = d => d.getFullYear()+"-"+d2(d.getMonth()+1)+"-"+d2(d.getDate());
@@ -166,6 +168,9 @@ const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y
 const days = s => Math.round((parse(s) - TODAY) / 86400000);
 const yen = n => (n == null || isNaN(n)) ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
 const wd = ["日","月","火","水","木","金","土"];
+const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+const byDateAsc  = (a,b) => cmp(a.release_date, b.release_date) || cmp(a.id, b.id);
+const byDateDesc = (a,b) => cmp(b.release_date, a.release_date) || cmp(a.id, b.id);
 function fmt(s){ const d = parse(s); return (d.getMonth()+1)+"/"+d.getDate()+"("+wd[d.getDay()]+")"; }
 function dchip(s){
   const n = days(s);
@@ -217,7 +222,7 @@ function renderKpis(){
   const tbd = v.filter(p => p.date_precision !== "day" || p.confidence === "low").length;
   const K = [["登録商品", v.length, ""],["7日以内の発売", in7, ""],["30日以内の発売", in30, ""],
              ["14日以内の入荷", arrSoon, ""],["入荷予定 件数", arr, ""],
-             ["想定仕入総額", yen(cost), ""],["日付未確定・要確認", tbd, ""]];
+             ["未入荷の想定仕入額", yen(cost), ""],["日付未確定・要確認", tbd, ""]];
   $("#kpis").innerHTML = K.map(([l,n]) => `<div class="kpi"><div class="n">${typeof n==="number"?n:n}</div><div class="l">${l}</div></div>`).join("");
 }
 
@@ -255,7 +260,7 @@ function renderBoard(){
        <div class="tabs"><button data-g="status" class="${groupBy==="status"?"on":""}">ステータス別</button>
          <button data-g="month" class="${groupBy==="month"?"on":""}">発売月別</button></div></div>` +
     `<div class="board">` + cols.map(([label, items, dropKey]) => {
-      items = items.slice().sort((a,b)=>a.release_date<b.release_date?-1:1);
+      items = items.slice().sort(byDateAsc);
       return `<div class="col" ${dropKey!==null?`data-s="${esc(dropKey)}"`:""}>
         <div class="colhead">${esc(label)}<span class="count">${items.length}</span></div>
         ${items.map(cardHtml).join("") || '<div style="font-size:11px;color:var(--muted);padding:6px">なし</div>'}
@@ -274,19 +279,21 @@ function wireBoard(){
     c.addEventListener("click", () => openDrawer(c.dataset.id));
   });
   document.querySelectorAll(".col").forEach(col => {
+    if (col.dataset.s === undefined) return;   // 発売月別ビューは移動不可
     col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("drag"); });
     col.addEventListener("dragleave", () => col.classList.remove("drag"));
     col.addEventListener("drop", e => {
       e.preventDefault(); col.classList.remove("drag");
       const p = D.products.find(x => x.id === dragId);
-      if (p && p.status !== col.dataset.s){ p.status = col.dataset.s; dirty = true; render(); }
+      if (!p || col.dataset.s === undefined) return;
+      if (p.status !== col.dataset.s){ p.status = col.dataset.s; dirty = true; render(); }
     });
   });
 }
 
 /* ---------- list ---------- */
 function renderList(){
-  const v = visible().slice().sort((a,b)=>a.release_date<b.release_date?-1:1);
+  const v = visible().slice().sort(byDateAsc);
   $("#view").innerHTML = `<table><thead><tr>
     <th>発売日</th><th></th><th>タイトル</th><th>商品名</th><th>種別</th>
     <th>希望小売価格</th><th>入荷予定</th><th>状況</th><th>出典</th></tr></thead><tbody>` +
@@ -300,7 +307,7 @@ function renderList(){
         <td>${esc(p.msrp||"—")}</td>
         <td>${a?`${a.arrival_date}<br><span class="pill">${esc(a.supplier)}</span>`:"—"}</td>
         <td>${esc(p.status)}</td>
-        <td>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式</a>`:""}</td>
+        <td>${safeUrl(p.source_url)?`<a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener">公式</a>`:esc(p.source_url||"")}</td>
       </tr>`}).join("") + `</tbody></table>`;
   document.querySelectorAll("tbody tr").forEach(r => r.onclick = e => {
     if (e.target.tagName !== "A") openDrawer(r.dataset.id);
@@ -311,7 +318,7 @@ function renderList(){
 function renderProc(){
   const rows = [];
   visible().forEach(p => (p.procurements||[]).forEach(pr => rows.push({p, pr})));
-  rows.sort((a,b)=>a.pr.arrival_date<b.pr.arrival_date?-1:1);
+  rows.sort((a,b)=> a.pr.arrival_date<b.pr.arrival_date?-1:a.pr.arrival_date>b.pr.arrival_date?1:0);
   const bySup = {};
   rows.forEach(({pr}) => { if (pr.status === "見送り") return;
     bySup[pr.supplier] = (bySup[pr.supplier]||0) + (procTotal(pr)||0); });
@@ -345,7 +352,7 @@ function renderProc(){
 
 /* ---------- 商品マスター ---------- */
 function renderMaster(){
-  const v = allProducts().slice().sort((a,b)=>a.release_date>b.release_date?-1:1);
+  const v = allProducts().slice().sort(byDateDesc);
   $("#view").innerHTML = `<p class="legend" style="margin:0 0 8px">
       過去に発売された商品を含む全 ${v.length} 件のマスターです。ここから「再販を登録」で対象商品を選べます。</p>
     <table><thead><tr><th>発売日</th><th>タイトル</th><th>型番</th><th>商品名</th><th>種別</th>
@@ -357,7 +364,7 @@ function renderMaster(){
         <td>${esc(p.product_name)}</td><td>${esc(p.category||"")}</td>
         <td>${esc(p.msrp||"—")}</td>
         <td>${p.event_type==="restock"?'<span class="pill ok">再販</span>':p.archived?'<span class="pill">発売済</span>':'<span class="pill warn">今後発売</span>'}</td>
-        <td>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式</a>`:""}</td></tr>`;
+        <td>${safeUrl(p.source_url)?`<a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener">公式</a>`:esc(p.source_url||"")}</td></tr>`;
     }).join("") + `</tbody></table>`;
 }
 
@@ -370,13 +377,18 @@ function restockList(){
     .filter(p => p.event_type !== "restock")
     .filter(p => !k || p.title_key === k)
     .filter(p => !q || (p.product_name + " " + (p.code||"") + " " + (p.category||"")).toLowerCase().includes(q))
-    .sort((a,b) => a.release_date > b.release_date ? -1 : 1);
+    .sort((a,b) => {
+      // 再販対象は「すでに発売済の商品」が普通。発売済を先に、その中で新しい順
+      const ap = a.release_date <= TODAY_ISO ? 0 : 1, bp = b.release_date <= TODAY_ISO ? 0 : 1;
+      return (ap - bp) || cmp(b.release_date, a.release_date) || cmp(a.id, b.id);
+    });
   $("#r_list").innerHTML = items.length ? items.map(p => {
     const t = TITLES[p.title_key] || {};
     return `<label class="pick"><input type="checkbox" value="${p.id}" ${restockPick.has(p.id)?"checked":""}>
       <span class="badge" style="background:${t.color}">${esc(t.short||"")}</span>
       <span class="pd">${p.release_date}</span>
-      <span class="pn">${esc(p.code?"["+p.code+"] ":"")}${esc(p.product_name)}</span></label>`;
+      <span class="pn">${esc(p.code?"["+p.code+"] ":"")}${esc(p.product_name)}
+        ${p.release_date > TODAY_ISO ? '<span class="pill warn">未発売</span>' : ""}</span></label>`;
   }).join("") : `<div style="padding:10px;color:var(--muted);font-size:12px">該当する商品がありません</div>`;
   $("#r_list").querySelectorAll("input[type=checkbox]").forEach(c => c.onchange = () => {
     c.checked ? restockPick.add(c.value) : restockPick.delete(c.value);
@@ -384,10 +396,23 @@ function restockList(){
   });
   updatePickCount();
 }
+function renderPickChips(){
+  const box = $("#r_chips"); if (!box) return;
+  box.innerHTML = [...restockPick].map(id => {
+    const p = D.products.find(x => x.id === id); if (!p) return "";
+    const t = TITLES[p.title_key] || {};
+    return `<span class="chip" data-rm="${id}" title="クリックで解除"
+      style="border-color:${t.color}"><span class="dot" style="background:${t.color}"></span>${esc(p.product_name)} ×</span>`;
+  }).join("");
+  box.querySelectorAll("[data-rm]").forEach(c => c.onclick = () => {
+    restockPick.delete(c.dataset.rm); restockList();
+  });
+}
 function updatePickCount(){
   const free = ($("#r_free").value || "").split("\n").map(x=>x.trim()).filter(Boolean).length;
   $("#r_count").textContent = "選択中 " + restockPick.size + " 点" + (free ? "（＋自由記入 " + free + " 点）" : "");
   $("#r_count").style.color = (restockPick.size + free) ? "var(--accent)" : "var(--muted)";
+  renderPickChips();
 }
 
 function openRestock(){
@@ -406,6 +431,7 @@ function openRestock(){
         <input type="text" id="r_filter" placeholder="商品名・型番で絞り込み…"></label>
     </div>
     <div id="r_list" class="picklist"></div>
+    <div id="r_chips" style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 0"></div>
     <div class="form">
       <label class="wide">マスターに無い商品（1行に1商品）
         <textarea id="r_free" rows="3" placeholder="ブースターパック 〇〇【OP-XX】&#10;スタートデッキ △△"></textarea></label>
@@ -470,8 +496,9 @@ function openRestock(){
 
     const added = [];
     entries.forEach(e => {
-      let id = "restock-" + e.key + "-" + stamp;
-      let n = 2; while (D.products.some(p => p.id === id)) id = id + "-" + (n++);
+      const base = "restock-" + e.key + "-" + stamp;
+      let id = base, n = 2;
+      while (D.products.some(p => p.id === id)) id = base + "-" + (n++);
       const rec = {
         id, title_key: e.title_key,
         product_name: e.name + "（再販）",
@@ -499,7 +526,7 @@ function openRestock(){
       added.push(rec.product_name);
     });
 
-    D.products.sort((a,b) => a.release_date < b.release_date ? -1 : 1);
+    D.products.sort(byDateAsc);
     dirty = true; closeDrawer();
     view = "list"; [...$("#tabs").children].forEach(x => x.classList.toggle("on", x.dataset.v === "list"));
     query = ""; $("#q").value = "";
@@ -560,7 +587,9 @@ function openDrawer(id){
   const p = D.products.find(x => x.id === id); if (!p) return;
   openId = id;
   const t = TITLES[p.title_key]||{};
-  const prs = (p.procurements||[]).slice().sort((a,b)=>a.arrival_date<b.arrival_date?-1:1);
+  (p.procurements||[]).sort((a,b)=> (a.arrival_date||"") < (b.arrival_date||"") ? -1
+                                  : (a.arrival_date||"") > (b.arrival_date||"") ? 1 : 0);
+  const prs = p.procurements || [];
   $("#dbody").innerHTML = `
     <span class="badge" style="background:${t.color}">${esc(t.name||"")}</span>
     <h2>${esc(p.product_name)}</h2>
@@ -571,7 +600,7 @@ function openDrawer(id){
       <div>確度</div><div>${p.confidence}</div>
       <div>ステータス</div><div><select id="st">${STATUSES.map(s=>`<option ${s===p.status?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
       <div>備考</div><div>${esc(p.note||"—")}</div>
-      <div>出典</div><div>${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">公式ページ</a>`:"—"}</div>
+      <div>出典</div><div>${safeUrl(p.source_url)?`<a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener">公式ページ</a>`:esc(p.source_url||"—")}</div>
     </div>
     <h3 style="font-size:13px;margin:14px 0 4px">入荷（仕入）予定</h3>
     ${prs.length ? prs.map((pr,i)=>{
@@ -621,14 +650,36 @@ function closeDrawer(){ $("#drawer").classList.remove("on"); $("#backdrop").clas
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 /* ---------- export ---------- */
-$("#export").onclick = () => {
-  const sup = new Set();
-  D.products.forEach(p => (p.procurements||[]).forEach(pr => pr.supplier && sup.add(pr.supplier)));
-  D.meta.suppliers = [...sup].sort();
-  const blob = new Blob([JSON.stringify(D, null, 2) + "\n"], {type:"application/json"});
+function download(name, obj){
+  const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], {type:"application/json"});
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "schedule.json"; a.click();
-  URL.revokeObjectURL(a.href); dirty = false;
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+$("#export").onclick = () => {
+  const pad = n => String(n).padStart(2,"0");
+  const now = new Date();
+  D.meta.updated_at = now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  D.meta.updated_at_full = D.meta.updated_at + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+
+  // 仕入先・仕入単価などの機微データは別ファイルへ分離する
+  const local = {};
+  const pub = JSON.parse(JSON.stringify(D));
+  const sup = new Set();
+  pub.products.forEach(p => {
+    const prs = p.procurements || [];
+    if (prs.length){ local[p.id] = prs; prs.forEach(x => x.supplier && sup.add(x.supplier)); }
+    p.procurements = [];
+  });
+  pub.meta.suppliers = [];
+  download("schedule.json", pub);
+  const n = Object.keys(local).length;
+  if (n) download("procurement.local.json", {procurements: local});
+  dirty = false;
+  alert("schedule.json を書き出しました。" + (n
+    ? "\n入荷（仕入）データは procurement.local.json に分けて書き出しました（" + n + "商品分）。\n"
+      + "こちらは公開リポジトリに置かず、data/ に置いて社内で共有してください。"
+    : ""));
 };
 window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue = ""; } });
 
@@ -648,6 +699,7 @@ function render(){
   else if (view === "master") renderMaster();
   else renderProc();
 }
+TODAY_ISO = iso(TODAY);
 $("#updated").textContent = "データ更新日 " + D.meta.updated_at
   + "／今後の予定 " + D.products.filter(p=>!p.archived).length + "件"
   + "・商品マスター " + D.products.length + "件";

@@ -5,7 +5,7 @@ schedule.json → Notion「TCG 商品マスター」DB へ自動同期（upsert�
 
 「管理ID」プロパティを突合キーにして、
   - Notion に無い商品 … 新規ページ作成
-  - 既にある商品     … 変更があったプロパティだけ更新
+  - 既にある商品     … プロパティを上書き更新（差分比較はしない）
 を行う。何度実行しても重複しない。
 
 事前準備:
@@ -35,7 +35,7 @@ DS_ID = os.environ.get("NOTION_DATA_SOURCE_ID", "84020cb5-89d5-482d-a55f-edf9b3a
 API = "https://api.notion.com/v1"
 VERSION = "2022-06-28"
 
-TITLE_NAME = {
+TITLE_NAME_FALLBACK = {
     "pokemon": "ポケモンカードゲーム",
     "yugioh": "遊戯王OCG",
     "yugioh-rush": "遊戯王ラッシュデュエル",
@@ -47,6 +47,7 @@ TITLE_NAME = {
     "shadowverse": "Shadowverse EVOLVE",
     "vanguard": "カードファイト!! ヴァンガード",
 }
+TITLE_NAME = dict(TITLE_NAME_FALLBACK)
 PRECISION = {"day": "確定", "month": "月内・日未定", "tbd": "未定"}
 CONFIDENCE = {"high": "公式一次情報", "medium": "要確認", "low": "未確定情報"}
 
@@ -62,6 +63,13 @@ def req(method, path, body=None):
         try:
             with urllib.request.urlopen(r, timeout=60) as res:
                 return json.loads(res.read().decode("utf-8"))
+        except urllib.error.URLError as e:
+            if not isinstance(e, urllib.error.HTTPError):
+                if attempt < 4:
+                    time.sleep(2 ** attempt)
+                    continue
+                raise SystemExit("Notionに接続できませんでした（ネットワークを確認してください）: %s" % e.reason)
+            raise
         except urllib.error.HTTPError as e:
             if e.code in (429, 502, 503) and attempt < 4:
                 time.sleep(2 ** attempt)
@@ -131,6 +139,12 @@ def main():
 
     with open(SRC, encoding="utf-8") as f:
         data = json.load(f)
+    # meta.titles を正として補完（schedule.json にタイトルを足しても落ちないように）
+    for t in data["meta"]["titles"]:
+        TITLE_NAME.setdefault(t["key"], t["name"])
+    missing = sorted({p["title_key"] for p in data["products"]} - set(TITLE_NAME))
+    if missing:
+        raise SystemExit("meta.titles に定義の無い title_key があります: %s" % ", ".join(missing))
 
     if dry and not TOKEN:
         print("[dry-run] %d 商品を同期対象として検出しました（トークン未設定のため差分照合はスキップ）"

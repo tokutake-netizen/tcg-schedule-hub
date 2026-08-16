@@ -43,6 +43,14 @@ Googleカレンダー → 「他のカレンダー」の **＋ → URLで追加*
 
 ---
 
+## ⚠️ 公開前の確認
+
+Public リポジトリにする場合、**仕入先・仕入単価は絶対に `data/schedule.json` に書かないでください。**
+ビュアーの「JSON書き出し」は仕入情報を `data/procurement.local.json`（.gitignore 済み）へ
+自動的に分離します。この2ファイル構成のまま運用すれば、公開されるのは発売・再販スケジュールだけです。
+
+`git status` に `procurement.local.json` が出ていないことを、初回 push の前に確認してください。
+
 ## 補足: リポジトリを Private にしたい場合
 
 `gh repo create tcg-schedule-hub --private --source=. --remote=origin --push`

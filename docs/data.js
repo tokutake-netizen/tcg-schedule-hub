@@ -2964,7 +2964,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "4周年弾。本弾よりパック価格 220円→240円に改定。テーマは「エルバフ」「四皇」。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "OP-17"
   },
   {
    "id": "op-sleeve16",
@@ -2979,7 +2980,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "OP-17と同日。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "SLEEVE-16"
   },
   {
    "id": "ygorush-kp26",
@@ -2994,7 +2996,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "全70種。PREMIUM BLACK Ver.のオーバーラッシュレアあり。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "KP26"
   },
   {
    "id": "ua-56bt-gurren",
@@ -3009,7 +3012,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "UA56BT"
   },
   {
    "id": "ygo-26lp",
@@ -3024,7 +3028,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "オフィシャルトーナメントストア(OTS)限定商品。特別イラスト「死者蘇生」収録。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "26LP"
   },
   {
    "id": "op-cardcase005",
@@ -3039,7 +3044,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "ONE PIECE BASE SHOP限定。一般卸なし。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ygo-dbgv",
@@ -3054,7 +3060,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "全45種。新テーマ「セネト」等3テーマ収録。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "DBGV"
   },
   {
    "id": "ua-bleach-vol3",
@@ -3069,7 +3076,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "UA58BT"
   },
   {
    "id": "dbfw-fb11",
@@ -3084,7 +3092,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "FB11より価格改定（220円→240円）。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "FB-11"
   },
   {
    "id": "vg-persona30",
@@ -3099,7 +3108,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "pkm-futuristic-box",
@@ -3114,7 +3124,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "ポケモンセンターオンライン中心の抽選販売。一般流通枠は限定的。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "pkm-m6a",
@@ -3129,7 +3140,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "30周年記念・世界同時発売。全カードキラ仕様、新レアリティFUR収録。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "M6a"
   },
   {
    "id": "pkm-mf-premium-deck",
@@ -3144,7 +3156,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "60枚デッキ2個、プレイマット、ブリキ製ダブルデッキケース等同梱。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "dm-26rp3",
@@ -3159,7 +3172,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "DM26-RP3"
   },
   {
    "id": "ygo-sleeve-2026-09",
@@ -3174,7 +3188,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "3SKU同日。内面が黒に仕様変更。OCG／ラッシュ共用。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ua-madoka-exedra",
@@ -3189,7 +3204,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "UA59BT"
   },
   {
    "id": "ygo-yac1",
@@ -3204,7 +3220,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "全100種。MANGA-STYLE／グランドマスターレア／プリズマティックシークレットレア収録。需要高。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "YAC1"
   },
   {
    "id": "mtg-reality-fracture",
@@ -3219,7 +3236,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "日本語版あり。プレイB 1BOX30パック／コレクターB 1BOX12パック。Secret Lair Bundleは10/23（英語版のみ）。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "sve-over-the-calamity",
@@ -3234,7 +3252,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "op-flame-event",
@@ -3249,7 +3268,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "2026/10/3(土)〜10/4(日) 幕張メッセ3-6ホール。会場限定のため仕入不可、相場影響のみ要注視。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "vg-dz-bt17",
@@ -3264,7 +3284,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "VG-DZ-BT17"
   },
   {
    "id": "ygorush-cross-art",
@@ -3279,7 +3300,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "全86種。全カードがスーパーレア以上。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "pkm-cardset-9set",
@@ -3294,7 +3316,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "フシギダネ・ヒトカゲ・ゼニガメ／チコリータ・ヒノアラシ・ワニノコ／キモリ・アチャモ・ミズゴロウ／ナエトル・ヒコザル・ポッチャマ／ツタージャ・ポカブ・ミジュマル／ハリマロン・フォッコ・ケロマツ／モクロー・ニャビー・アシマリ／サルノリ・ヒバニー・メッソン／ニャオハ・ホゲータ・クワッス の全9SKU。POは9種一括の想定。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ua-57bt-steinsgate",
@@ -3309,7 +3332,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "UA57BT"
   },
   {
    "id": "dm-26ex4",
@@ -3324,7 +3348,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "公式X(@t2duema)で10/17(土)発売と告知。価格未発表。同日にラバープレイマット2種（各税込3,960円）。デュエキングは毎年需要大。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "DM26-EX4"
   },
   {
    "id": "ua-rezero-vol2",
@@ -3339,7 +3364,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "dm-kamiart-03",
@@ -3354,7 +3380,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "公式一次ページ未確認。要裏取り。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "op-eb05",
@@ -3369,7 +3396,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "公式表記は「2026.10」。10/31とする二次情報あり。日付は要確認（月末を仮置き）。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "EB-05"
   },
   {
    "id": "ygo-cg2142",
@@ -3384,7 +3412,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "2026年度第3弾。初回生産分にBOX購入特典「+1 ボーナスパック」付属。初回確保が重要。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "CG2142"
   },
   {
    "id": "ygo-chronicles-sleeve",
@@ -3399,7 +3428,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "OTS限定。商品名は発表時点で仮称。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ygo-oa-duelset",
@@ -3414,7 +3444,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "公式表記は「2026年10月」。コナミスタイル・サテライトショップ限定の受注生産のため一般卸なし。日付は月末を仮置き。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "dm-collab-plays",
@@ -3429,7 +3460,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "2026/7/27公式生配信で発表。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ygorush-jointech",
@@ -3444,7 +3476,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "全70種。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "mtg-star-trek",
@@ -3459,7 +3492,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "ユニバースビヨンド。日本語版あり。統率者デッキは惑星連邦宇宙艦隊／上陸班／クリンゴンの激情／我々はボーグ の4種。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "vg-stride-deck-premium",
@@ -3474,7 +3508,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "ブシロード公式ストア限定。一般卸なし。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "dm-dream-bolmeteus",
@@ -3489,7 +3524,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "公式Xで11/21(土)発売と告知。価格未発表。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ygo-revolution-booster",
@@ -3504,7 +3540,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "3テーマに各7種の新規＋再録。キーカードはオーバーフレーム仕様。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "sve-granblue",
@@ -3519,7 +3556,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ua-1127",
@@ -3534,7 +3572,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "2タイトル同日発売。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "op-op18",
@@ -3549,7 +3588,8 @@ window.TCG_DATA = {
    "confidence": "low",
    "note": "公式未発表。小売の予定表に「2026年11月」とあるのみ。日付は仮置き、公式発表後に要更新。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "OP-18"
   },
   {
    "id": "ygo-chronicles-deck-dx",
@@ -3564,7 +3604,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "デッキ55枚＋強化パック5枚、アクリル製パワーカウンター等同梱。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "op-magazine-021",
@@ -3579,7 +3620,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "当初2026/9/4予定だったが注文超過により12/11へ発売延期。書籍流通のため入荷ルートが別。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "ua-umamusume",
@@ -3594,7 +3636,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "ウマ娘は需要大の想定。早期発注推奨。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "dbfw-fb12",
@@ -3609,7 +3652,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "FB12は全123種。スタートデッキ「サイヤ人の王子」「地球育ちのサイヤ人」同日。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "FB-12"
   },
   {
    "id": "dm-26rp4",
@@ -3624,7 +3668,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "商品名は公式発表済み。日付は二次情報が12/19で一致するが公式商品ページ未公開。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": "DM26-RP4"
   },
   {
    "id": "mtg-nauctis",
@@ -3639,7 +3684,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "2027年スタンダードセット第1弾。日本語名は日本語報道ベース。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "op-4th-anniv-set",
@@ -3654,7 +3700,8 @@ window.TCG_DATA = {
    "confidence": "medium",
    "note": "プレミアムバンダイ抽選（申込 2026/8/3〜9/2、当選発表9月上旬、お届け2027年2月）。おひとり様1個。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   },
   {
    "id": "mtg-kamigawa-titanbreach",
@@ -3669,7 +3716,8 @@ window.TCG_DATA = {
    "confidence": "high",
    "note": "2027年スタンダードセット第2弾。日本市場では需要大の想定。",
    "status": "情報収集",
-   "procurements": []
+   "procurements": [],
+   "code": null
   }
  ]
 };

@@ -12,6 +12,7 @@
 import json
 import os
 import re
+import sys
 import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -219,6 +220,17 @@ def slug(s):
 def main():
     with open(SRC, encoding="utf-8") as f:
         data = json.load(f)
+
+    # 【重要】ここで生成される id は Notion の「管理ID」と ICS の UID の突合キーになる。
+    # 商品名を書き換えてから再実行すると別IDが振られ、Notion に重複ページ・
+    # カレンダーに重複イベントが生まれる。既にシード済みなら --force が必要。
+    if any(p.get("archived") for p in data["products"]) and "--force" not in sys.argv:
+        raise SystemExit(
+            "アーカイブ商品は既に登録済みです。\n"
+            "このスクリプトを再実行すると id が振り直され、Notion・カレンダーに重複が発生する\n"
+            "おそれがあります。商品を1件だけ直したい場合は data/schedule.json を直接編集するか、\n"
+            "tools/import_csv.py をお使いください。\n"
+            "それでも実行する場合は --force を付けてください。")
     by_id = {p["id"]: p for p in data["products"]}
     used = set(by_id)
     added = updated = 0

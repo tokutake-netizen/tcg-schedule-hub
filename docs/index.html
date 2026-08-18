@@ -2,7 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>TCG 発売・再販・入荷スケジュール</title>
 <style>
 :root{
@@ -54,12 +55,12 @@ main{padding:14px 16px 60px}
 .card:active{cursor:grabbing}
 .card .nm{font-weight:600;font-size:13px;margin:2px 0 4px;word-break:break-word}
 .card .meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.badge{font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;color:#fff}
+.badge{font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;color:#fff;white-space:nowrap;display:inline-block}
 .pill{font-size:10px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted);white-space:nowrap;display:inline-block}
 .pill.warn{color:var(--warn);border-color:var(--warn)}
 .pill.dang{color:var(--danger);border-color:var(--danger)}
 .pill.ok{color:var(--ok);border-color:var(--ok)}
-.dcount{font-weight:700;font-size:11px}
+.dcount{font-weight:700;font-size:11px;white-space:nowrap}
 .dsoon{color:var(--danger)} .dnear{color:var(--warn)} .dpast{color:var(--muted)}
 .arr{font-size:11px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--muted)}
 .arr b{color:var(--ink);font-weight:600}
@@ -102,6 +103,18 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .close{position:absolute;top:12px;right:14px;border:none;background:transparent;font-size:20px;color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:40px}
 .legend{font-size:11px;color:var(--muted);margin:8px 0 0}
+.savest{font-size:11px;color:var(--muted);white-space:nowrap}
+.savest.ok{color:var(--ok)} .savest.warn{color:var(--warn)}
+.notice{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;
+  background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa;padding:8px 16px}
+@media (prefers-color-scheme: dark){ .notice{background:#2a2118;color:#fbbf24;border-color:#4a3a22} }
+.notice button{font-size:11px;padding:3px 9px}
+.notice .msg{flex:1;min-width:180px}
+.notice[hidden]{display:none}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.scrollx::-webkit-scrollbar{height:8px}
+.scrollx::-webkit-scrollbar-thumb{background:rgba(120,130,145,.4);border-radius:99px}
+
 .picklist{max-height:230px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0 2px;background:var(--panel)}
 .pick{display:flex;align-items:center;gap:7px;padding:5px 8px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--line)}
 .pick:last-child{border-bottom:none}
@@ -110,6 +123,71 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pick .pd{color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
 .pick .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:100%;resize:vertical}
+/* ============ モバイル対応 ============ */
+@media (max-width:760px){
+  html{-webkit-text-size-adjust:100%}
+  body{font-size:15px}
+  header{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0))}
+  .hrow{gap:8px}
+  h1{font-size:14px;flex:1 1 100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #updated{flex:1 1 100%;font-size:10.5px;margin-top:-6px}
+  .spacer{display:none}
+  #q{flex:1 1 100%;width:auto!important;font-size:16px}   /* 16px = iOSの自動ズーム防止 */
+  #tabs{flex:1 1 100%}
+  .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  #view .sub{white-space:nowrap}
+  .tabs button{flex:0 0 auto;padding:8px 13px;font-size:13px}
+  #addRestock,#export,#linkLocal{flex:1 1 auto;padding:9px 10px;font-size:13px;text-align:center}
+  .savest{flex:1 1 100%;white-space:normal}
+  /* タイトル絞り込み: 折り返さず横スクロールの帯にする（10タイトルで画面が埋まるため） */
+  .chips{padding:7px 12px;gap:5px;flex-wrap:nowrap;overflow-x:auto;
+         -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{font-size:11.5px;padding:4px 10px;flex:0 0 auto}
+  main{padding:12px 12px 40px}
+
+  /* KPI: 横スクロールの帯にする */
+  .kpis{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+        margin:0 -12px 12px;padding:0 12px 4px;scrollbar-width:none}
+  .kpis::-webkit-scrollbar{display:none}
+  .kpi{flex:0 0 auto;min-width:112px;padding:9px 12px}
+  .kpi .n{font-size:19px}
+
+  /* ボード: 縦積み（スマホで横スクロールは操作しづらいため） */
+  .board{flex-direction:column;gap:10px;overflow-x:visible}
+  .col{flex:1 1 auto;width:100%;padding:8px 10px}
+  .colhead{font-size:14px;padding:2px 2px 8px}
+  .card{padding:11px 12px}
+  .card .nm{font-size:14px}
+
+  /* テーブル: 親を横スクロールさせる */
+  table{font-size:13px}
+  .scrollx table.wide{min-width:860px}
+  th,td{padding:8px 10px}
+
+  /* カレンダー: 横スクロールで各セルの幅を確保 */
+  .cal{min-width:640px}
+  .cell{min-height:78px}
+  .ev{font-size:10px}
+  .calhead{flex-wrap:wrap;gap:8px}
+  .calhead .legend{flex:1 1 100%;margin:0}
+
+  /* ドロワー: 全画面 */
+  .drawer{width:100%;padding:14px 14px calc(20px + env(safe-area-inset-bottom,0))}
+  .drawer h2{font-size:17px}
+  .kv{grid-template-columns:78px 1fr;font-size:13px}
+  .form{grid-template-columns:1fr}
+  .form input,.form select,textarea{font-size:16px;padding:9px 11px}  /* 自動ズーム防止 */
+  .picklist{max-height:44vh}
+  .pick{padding:9px 10px;font-size:13px}
+  #r_add,#f_add{padding:13px;font-size:15px}
+  .close{top:8px;right:10px;font-size:26px;padding:4px 10px}
+}
+@media (max-width:400px){
+  .kpi{min-width:100px}
+  .col{padding:7px 8px}
+}
 </style>
 </head>
 <body>
@@ -128,10 +206,13 @@ textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var
       <button data-v="master">商品マスター</button>
     </div>
     <button id="addRestock" style="font-weight:700;border-color:var(--accent);color:var(--accent)">＋ 再販を登録</button>
-    <button id="export" title="変更した内容を schedule.json 形式で書き出します">JSON書き出し</button>
+    <button id="export" title="1回目のクリックで保存先の schedule.json を選ぶと、以降は操作するたび自動で保存されます">保存</button>
+    <button id="linkLocal" hidden title="仕入データの保存先 procurement.local.json を選びます">仕入ファイルを接続</button>
+    <span class="savest" id="savest"></span>
   </div>
 </header>
 <div class="chips" id="chips"></div>
+<div class="notice" id="notice" hidden></div>
 
 <main>
   <div class="kpis" id="kpis"></div>
@@ -267,7 +348,7 @@ function renderBoard(){
       </div>`;
     }).join("") + `</div>` +
     (groupBy === "status"
-      ? `<p class="legend">カードはドラッグして列を移動できます。移動後は右上の「JSON書き出し」で保存し、リポジトリの data/schedule.json を差し替えてください。</p>`
+      ? `<p class="legend">カードはドラッグして列を移動できます。保存先を接続していれば移動と同時に data/schedule.json へ自動保存されます。</p>`
       : `<p class="legend">発売月別ビューではドラッグ移動はできません（ステータス別に切り替えてください）。</p>`);
   $("#view").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { groupBy = b.dataset.g; renderBoard(); });
   wireBoard();
@@ -286,7 +367,7 @@ function wireBoard(){
       e.preventDefault(); col.classList.remove("drag");
       const p = D.products.find(x => x.id === dragId);
       if (!p || col.dataset.s === undefined) return;
-      if (p.status !== col.dataset.s){ p.status = col.dataset.s; dirty = true; render(); }
+      if (p.status !== col.dataset.s){ p.status = col.dataset.s; touch(); render(); }
     });
   });
 }
@@ -294,7 +375,7 @@ function wireBoard(){
 /* ---------- list ---------- */
 function renderList(){
   const v = visible().slice().sort(byDateAsc);
-  $("#view").innerHTML = `<table><thead><tr>
+  $("#view").innerHTML = `<div class="scrollx"><table class="wide"><thead><tr>
     <th>発売日</th><th></th><th>タイトル</th><th>商品名</th><th>種別</th>
     <th>希望小売価格</th><th>入荷予定</th><th>状況</th><th>出典</th></tr></thead><tbody>` +
     v.map(p => { const t = TITLES[p.title_key]||{}; const a = firstArrival(p);
@@ -308,7 +389,7 @@ function renderList(){
         <td>${a?`${a.arrival_date}<br><span class="pill">${esc(a.supplier)}</span>`:"—"}</td>
         <td>${esc(p.status)}</td>
         <td>${safeUrl(p.source_url)?`<a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener">公式</a>`:esc(p.source_url||"")}</td>
-      </tr>`}).join("") + `</tbody></table>`;
+      </tr>`}).join("") + `</tbody></table></div>`;
   document.querySelectorAll("tbody tr").forEach(r => r.onclick = e => {
     if (e.target.tagName !== "A") openDrawer(r.dataset.id);
   });
@@ -328,7 +409,7 @@ function renderProc(){
       入荷予定はまだ登録されていません。<br>
       商品カードを開いて「入荷予定を追加」するか、<code>templates/入荷予定_テンプレート.csv</code> を埋めて<br>
       <code>python3 tools/import_csv.py 入荷予定.csv</code> で一括取り込みしてください。</div>` :
-    `<table><thead><tr><th>入荷予定日</th><th></th><th>正規発売日</th><th>前倒し</th><th>タイトル</th>
+    `<div class="scrollx"><table class="wide"><thead><tr><th>入荷予定日</th><th></th><th>正規発売日</th><th>前倒し</th><th>タイトル</th>
       <th>商品名</th><th>仕入先</th><th class="n">数量</th><th class="n">仕入単価</th><th class="n">仕入額</th><th>状況</th><th>備考</th>
       </tr></thead><tbody>` +
     rows.map(({p,pr}) => { const t = TITLES[p.title_key]||{};
@@ -342,11 +423,11 @@ function renderProc(){
         <td class="n">${pr.quantity!=null?pr.quantity+esc(pr.unit||""):"—"}</td>
         <td class="n">${yen(pr.unit_cost)}</td><td class="n">${yen(procTotal(pr))}</td>
         <td>${esc(pr.status||"")}</td><td style="color:var(--muted)">${esc(pr.note||"")}</td></tr>`;
-    }).join("") + `</tbody></table>`)
+    }).join("") + `</tbody></table></div>`)
     + (sup.length ? `<h3 style="font-size:13px;margin:18px 0 6px">仕入先別 想定仕入額（見送りを除く）</h3>
-       <table><tbody>` + sup.map(([s,v]) =>
+       <div class="scrollx"><table><tbody>` + sup.map(([s,v]) =>
         `<tr><td>${esc(s)}</td><td class="n">${yen(v)}</td></tr>`).join("") +
-        `<tr style="font-weight:700"><td>合計</td><td class="n">${yen(sup.reduce((a,b)=>a+b[1],0))}</td></tr></tbody></table>` : "");
+        `<tr style="font-weight:700"><td>合計</td><td class="n">${yen(sup.reduce((a,b)=>a+b[1],0))}</td></tr></tbody></table></div>` : "");
   document.querySelectorAll("tbody tr[data-id]").forEach(r => r.onclick = () => openDrawer(r.dataset.id));
 }
 
@@ -355,7 +436,7 @@ function renderMaster(){
   const v = allProducts().slice().sort(byDateDesc);
   $("#view").innerHTML = `<p class="legend" style="margin:0 0 8px">
       過去に発売された商品を含む全 ${v.length} 件のマスターです。ここから「再販を登録」で対象商品を選べます。</p>
-    <table><thead><tr><th>発売日</th><th>タイトル</th><th>型番</th><th>商品名</th><th>種別</th>
+    <div class="scrollx"><table class="wide"><thead><tr><th>発売日</th><th>タイトル</th><th>型番</th><th>商品名</th><th>種別</th>
       <th>希望小売価格</th><th>区分</th><th>出典</th></tr></thead><tbody>` +
     v.map(p => { const t = TITLES[p.title_key]||{};
       return `<tr><td style="white-space:nowrap">${p.release_date}</td>
@@ -365,7 +446,7 @@ function renderMaster(){
         <td>${esc(p.msrp||"—")}</td>
         <td>${p.event_type==="restock"?'<span class="pill ok">再販</span>':p.archived?'<span class="pill">発売済</span>':'<span class="pill warn">今後発売</span>'}</td>
         <td>${safeUrl(p.source_url)?`<a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener">公式</a>`:esc(p.source_url||"")}</td></tr>`;
-    }).join("") + `</tbody></table>`;
+    }).join("") + `</tbody></table></div>`;
 }
 
 /* ---------- 再販の手入力（複数選択＋自由記入） ---------- */
@@ -459,8 +540,8 @@ function openRestock(){
       <label>仕入単価(円)<input type="number" id="r_cost" min="0" step="1"></label>
     </div>
     <button id="r_add" style="margin-top:10px;width:100%;font-weight:700">再販スケジュールを登録</button>
-    <div class="hint">登録後、右上の<b>「JSON書き出し」</b>→ リポジトリの <code>data/schedule.json</code> を差し替え →
-      <code>python3 tools/build.py</code> → push で、ビュアーとGoogleカレンダーの両方に反映されます。</div>`;
+    <div class="hint">登録すると <code>data/schedule.json</code> へ自動保存されます（初回のみ右上の<b>「保存」</b>で保存先を選択）。
+      そのあと <code>python3 tools/build.py</code> → push で、ビュアーとGoogleカレンダーの両方に反映されます。</div>`;
   $("#drawer").classList.add("on"); $("#backdrop").classList.add("on"); openId = null;
 
   $("#r_title").onchange = restockList;
@@ -527,14 +608,14 @@ function openRestock(){
     });
 
     D.products.sort(byDateAsc);
-    dirty = true; closeDrawer();
+    touch(); closeDrawer();
     view = "list"; [...$("#tabs").children].forEach(x => x.classList.toggle("on", x.dataset.v === "list"));
     query = ""; $("#q").value = "";
     render();
     alert(dt + " の再販として " + added.length + " 点を登録しました。\n" +
           added.slice(0, 8).map(n => "・" + n).join("\n") +
           (added.length > 8 ? "\n…ほか " + (added.length - 8) + " 点" : "") +
-          "\n\n右上の「JSON書き出し」で保存してください。");
+          (fhPub ? "\n\n保存先ファイルへ自動保存されます。" : "\n\n右上の「保存」を押してください。"));
   };
 }
 $("#addRestock").onclick = openRestock;
@@ -558,7 +639,7 @@ function renderCal(){
   let html = `<div class="calhead"><button id="prev">◀</button>
     <strong style="font-size:15px">${y}年${m+1}月</strong>
     <button id="next">▶</button><button id="tdy">今月</button>
-    <span class="legend">■=発売/再販　斜線=入荷（法人先行入荷）</span></div><div class="cal">`;
+    <span class="legend">■=発売/再販　斜線=入荷（法人先行入荷）</span></div><div class="scrollx"><div class="cal">`;
   html += wd.map(d=>`<div class="dow">${d}</div>`).join("");
   for (let i = 0; i < 42; i++){
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i);
@@ -573,7 +654,7 @@ function renderCal(){
       return `<div class="ev ${e.kind}" data-id="${e.p.id}" style="background-color:${t.color}" title="${esc(e.label+"｜"+txt)}">${esc(txt)}</div>`;
     }).join("") + `</div>`;
   }
-  html += `</div>`;
+  html += `</div></div>`;
   $("#view").innerHTML = html;
   $("#prev").onclick = () => { calCursor = new Date(y, m-1, 1); renderCal(); };
   $("#next").onclick = () => { calCursor = new Date(y, m+1, 1); renderCal(); };
@@ -626,11 +707,11 @@ function openDrawer(id){
       <label class="wide">備考<input type="text" id="f_note" placeholder="1CT=24BOX / 着荷後即検品 など"></label>
     </div>
     <button id="f_add" style="margin-top:8px;width:100%;font-weight:700">この入荷予定を追加</button>
-    <div class="hint">追加・変更はこの画面上（メモリ内）に保持されます。作業が終わったら右上の
-      <b>「JSON書き出し」</b>でファイルを保存し、リポジトリの <code>data/schedule.json</code> を差し替えて
+    <div class="hint">追加・変更は操作するたびに自動保存されます（初回のみ右上の<b>「保存」</b>で保存先を選択）。
+      仕入データは <code>data/procurement.local.json</code> に分けて保存され、公開されません。作業後に
       <code>python3 tools/build.py</code> を実行 → Googleカレンダーに反映されます。</div>`;
   $("#drawer").classList.add("on"); $("#backdrop").classList.add("on");
-  $("#st").onchange = e => { p.status = e.target.value; dirty = true; render(); openDrawer(id); };
+  $("#st").onchange = e => { p.status = e.target.value; touch(); render(); openDrawer(id); };
   $("#f_add").onclick = () => {
     const sup = $("#f_sup").value.trim(), dt = $("#f_date").value;
     if (!sup || !dt){ alert("仕入先と入荷予定日は必須です"); return; }
@@ -640,47 +721,162 @@ function openDrawer(id){
       unit_cost: $("#f_cost").value===""?null:Number($("#f_cost").value),
       status: $("#f_st").value, note: $("#f_note").value.trim()});
     if (p.status === "情報収集") p.status = "発注検討";
-    dirty = true; render(); openDrawer(id);
+    touch(); render(); openDrawer(id);
   };
   $("#dbody").querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-    p.procurements.splice(Number(b.dataset.del), 1); dirty = true; render(); openDrawer(id);
+    p.procurements.splice(Number(b.dataset.del), 1); touch(); render(); openDrawer(id);
   });
 }
 function closeDrawer(){ $("#drawer").classList.remove("on"); $("#backdrop").classList.remove("on"); openId = null; }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
-/* ---------- export ---------- */
+/* ---------- 保存（自動保存対応） ----------
+   1回目の「保存」で保存先ファイル（data/schedule.json）を選ぶと、
+   以降は操作するたびに同じファイルへ自動で書き込みます（Chrome / Edge）。
+   ファイル選択に対応していないブラウザ（Safari / Firefox / スマホ）では
+   「保存」でダウンロードする従来方式になり、編集内容はブラウザ内の下書きとして自動保存されます。 */
+const CAN_FS   = typeof window.showSaveFilePicker === "function";
+const DRAFT_KEY = "tcg-schedule-hub:draft:v1";
+const BASE = String(D.meta.updated_at_full || D.meta.updated_at || "");
+let fhPub = null, fhLocal = null, saveTimer = null, saving = false;
+
+const safe = fn => { try { return fn(); } catch (e) { return null; } };
+const saveDraft  = () => safe(() => localStorage.setItem(DRAFT_KEY,
+  JSON.stringify({base: BASE, at: Date.now(), products: D.products})));
+const clearDraft = () => safe(() => localStorage.removeItem(DRAFT_KEY));
+const hhmm = () => { const n = new Date(); return d2(n.getHours()) + ":" + d2(n.getMinutes()); };
+
+/* 変更を記録して自動保存を予約する（各操作から呼ばれる） */
+function touch(){
+  dirty = true;
+  saveDraft();
+  setStat();
+  if (!fhPub) return;                 // 保存先未接続 → 下書きのみ
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => doSave(true), 800);
+}
+
+function setStat(msg, cls){
+  const el = $("#savest"); if (!el) return;
+  if (msg != null){ el.textContent = msg; el.className = "savest " + (cls || ""); return; }
+  if (saving){ el.textContent = "保存中…"; el.className = "savest"; return; }
+  if (dirty){
+    el.textContent = fhPub ? "未保存（まもなく自動保存）"
+                           : (CAN_FS ? "未保存 — 「保存」で保存先を選ぶと自動保存になります"
+                                     : "未保存（下書きはこのブラウザに自動保存済み）");
+    el.className = "savest warn";
+  } else {
+    el.textContent = fhPub ? "自動保存 ON" : "";
+    el.className = "savest ok";
+  }
+}
+
+function setUpdatedLabel(){
+  $("#updated").textContent = "データ更新日 " + D.meta.updated_at
+    + "／今後の予定 " + D.products.filter(p => !p.archived).length + "件"
+    + "・商品マスター " + D.products.length + "件";
+}
+
 function download(name, obj){
   const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = name; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-$("#export").onclick = () => {
-  const pad = n => String(n).padStart(2,"0");
-  const now = new Date();
-  D.meta.updated_at = now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
-  D.meta.updated_at_full = D.meta.updated_at + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
 
-  // 仕入先・仕入単価などの機微データは別ファイルへ分離する
+/* 公開用と仕入用にデータを分ける（仕入情報は schedule.json に含めない） */
+function payload(){
+  const now = new Date();
+  D.meta.updated_at = now.getFullYear() + "-" + d2(now.getMonth()+1) + "-" + d2(now.getDate());
+  D.meta.updated_at_full = D.meta.updated_at + " " + d2(now.getHours()) + ":" + d2(now.getMinutes());
   const local = {};
   const pub = JSON.parse(JSON.stringify(D));
-  const sup = new Set();
   pub.products.forEach(p => {
     const prs = p.procurements || [];
-    if (prs.length){ local[p.id] = prs; prs.forEach(x => x.supplier && sup.add(x.supplier)); }
+    if (prs.length) local[p.id] = prs;
     p.procurements = [];
   });
   pub.meta.suppliers = [];
-  download("schedule.json", pub);
-  const n = Object.keys(local).length;
-  if (n) download("procurement.local.json", {procurements: local});
-  dirty = false;
-  alert("schedule.json を書き出しました。" + (n
-    ? "\n入荷（仕入）データは procurement.local.json に分けて書き出しました（" + n + "商品分）。\n"
-      + "こちらは公開リポジトリに置かず、data/ に置いて社内で共有してください。"
-    : ""));
-};
+  return {pub, local, n: Object.keys(local).length};
+}
+
+async function grant(fh){
+  if (!fh.queryPermission) return true;
+  let st = await fh.queryPermission({mode:"readwrite"});
+  if (st !== "granted") st = await fh.requestPermission({mode:"readwrite"});
+  return st === "granted";
+}
+async function writeTo(fh, obj){
+  if (!(await grant(fh))) throw new Error("ファイルへの書き込みが許可されませんでした");
+  const w = await fh.createWritable();
+  await w.write(JSON.stringify(obj, null, 2) + "\n");
+  await w.close();
+}
+const pickFile = name => window.showSaveFilePicker({
+  suggestedName: name,
+  types: [{description: "JSON", accept: {"application/json": [".json"]}}]
+});
+
+async function doSave(auto){
+  if (saving) return;
+  saving = true; setStat();
+  try{
+    if (!fhPub && CAN_FS && !auto) fhPub = await pickFile("schedule.json");   // 初回だけ選ぶ
+    const {pub, local, n} = payload();
+
+    if (fhPub){
+      await writeTo(fhPub, pub);
+      let pending = false;
+      if (n){
+        if (!fhLocal && !auto){ try { fhLocal = await pickFile("procurement.local.json"); } catch(e){} }
+        if (fhLocal) await writeTo(fhLocal, {procurements: local}); else pending = true;
+      }
+      dirty = pending;
+      if (pending) { saveDraft(); }
+      else clearDraft();
+      setStat(pending ? "schedule.json のみ自動保存（仕入ファイル未接続）" : hhmm() + " 自動保存しました",
+              pending ? "warn" : "ok");
+    } else {
+      download("schedule.json", pub);
+      if (n) download("procurement.local.json", {procurements: local});
+      dirty = false; clearDraft();
+      setStat(hhmm() + " 保存しました", "ok");
+    }
+    $("#linkLocal").hidden = !(n && !fhLocal);
+    setUpdatedLabel();
+  } catch(e){
+    if (e && e.name === "AbortError") setStat();                       // ファイル選択をキャンセル
+    else setStat("保存できませんでした: " + ((e && e.message) || e), "warn");
+  } finally { saving = false; }
+}
+
+$("#export").onclick    = () => doSave(false);
+$("#linkLocal").onclick = () => doSave(false);
+
+/* ---------- 未保存の下書きの復元 ---------- */
+function notice(msg, withDiscard){
+  const el = $("#notice"); if (!el) return;
+  el.innerHTML = '<span class="msg"></span>'
+    + (withDiscard ? '<button id="ndiscard">下書きを破棄して読み込み直す</button>' : '')
+    + '<button id="nclose">閉じる</button>';
+  el.querySelector(".msg").textContent = msg;
+  el.hidden = false;
+  $("#nclose").onclick = () => { el.hidden = true; };
+  if (withDiscard) $("#ndiscard").onclick = () => { clearDraft(); location.reload(); };
+}
+(function restoreDraft(){
+  const d = safe(() => JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"));
+  if (!d || !Array.isArray(d.products)) return;
+  if (d.base !== BASE){       // データ本体が更新済み＝他の人の変更を巻き戻さないよう破棄する
+    clearDraft();
+    notice("この端末に残っていた未保存の下書きは、データ本体が更新されていたため破棄しました。");
+    return;
+  }
+  D.products = d.products;
+  dirty = true;
+  notice("前回の未保存の編集を復元しました（" + new Date(d.at).toLocaleString("ja-JP") + "）。", true);
+})();
+
 window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue = ""; } });
 
 /* ---------- boot ---------- */
@@ -700,10 +896,8 @@ function render(){
   else renderProc();
 }
 TODAY_ISO = iso(TODAY);
-$("#updated").textContent = "データ更新日 " + D.meta.updated_at
-  + "／今後の予定 " + D.products.filter(p=>!p.archived).length + "件"
-  + "・商品マスター " + D.products.length + "件";
-renderChips(); render();
+setUpdatedLabel();
+renderChips(); render(); setStat();
 </script>
 </body>
 </html>
